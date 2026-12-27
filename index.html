@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheapSite - ඔබේ ඕනෑම දෙයක් පහසුවෙන් විකුණන්න හෝ මිලදී ගන්න</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #fbbf24;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lang-box {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .lang-select {
+            background: white;
+            color: var(--text-dark);
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-post-ad {
+            background-color: #fbbf24;
+            color: #111827;
+            border: none;
+            padding: 9px 16px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-post-ad:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-admin {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-admin:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Admin Banner */
+        .admin-bar {
+            background: #111827;
+            color: white;
+            padding: 12px 5%;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #374151;
+            color: #d1d5db;
+        }
+
+        .tab-btn.active {
+            background: #fbbf24;
+            color: #111827;
+        }
+
+        .btn-settings {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-logout {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-section input, .search-section select {
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-section input {
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .search-section select {
+            flex: 1;
+            min-width: 160px;
+            background: white;
+        }
+
+        /* Ad Grid */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .ad-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+        }
+
+        .ad-card.pending-card {
+            border-color: var(--warning-color);
+        }
+
+        .ad-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .ad-img-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .ad-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background-color: #e5e7eb;
+            display: block;
+        }
+
+        .photo-count-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(17, 24, 39, 0.8);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 4px 9px;
+            border-radius: 6px;
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.65);
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--warning-color);
+            color: #111827;
+            font-weight: bold;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* Thumbnail Strip on Card */
+        .thumb-strip {
+            display: flex;
+            gap: 6px;
+            padding: 8px 12px 0;
+            background: #f9fafb;
+        }
+
+        .thumb-item {
+            width: 56px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid #e5e7eb;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .thumb-item:hover {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .ad-content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ad-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .ad-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .ad-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 6px;
+        }
+
+        .ad-location {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .ad-desc {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 12px;
+        }
+
+        .ad-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .admin-controls-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-approve {
+            flex: 1;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-delete {
+            flex: 1;
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        /* 4 Photo Upload Grid in Form */
+        .photo-upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .photo-slot {
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px dashed #94a3b8;
+            font-size: 0.82rem;
+        }
+
+        .photo-slot span {
+            display: block;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .photo-slot input[type="file"] {
+            padding: 4px;
+            font-size: 0.78rem;
+            border: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .notice-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 10px;
+            font-size: 0.85rem;
+            color: #92400e;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+
+        /* Bank Payment Card in Modal */
+        .bank-card {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .bank-card h4 {
+            color: #166534;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .bank-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed #bbf7d0;
+            font-size: 0.92rem;
+        }
+
+        .bank-row:last-child {
+            border-bottom: none;
+        }
+
+        .copy-acc-btn {
+            background: #166534;
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        /* Gallery Lightbox Modal */
+        .gallery-modal-box {
+            background: #111827;
+            padding: 18px;
+            border-radius: 12px;
+            max-width: 92vw;
+            max-height: 92vh;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .gallery-main-img {
+            max-width: 85vw;
+            max-height: 68vh;
+            border-radius: 8px;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .gallery-caption {
+            margin: 8px 0;
+            font-weight: bold;
+            color: #fbbf24;
+            font-size: 1rem;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-thumb {
+            width: 72px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0.7;
+        }
+
+        .gallery-thumb.active {
+            border-color: #fbbf24;
+            opacity: 1;
+        }
+
+        .gallery-close {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .empty-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: #1f2937;
+            color: #9ca3af;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Cheap<span>Site</span></div>
+        <div class="header-controls">
+            <div class="lang-box">
+                <span>🌐</span>
+                <select id="langSelect" class="lang-select" onchange="window.changeLanguage(this.value)">
+                    <option value="si">සිංහල</option>
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+            </div>
+            <button class="btn-post-ad" id="btnPostAd" onclick="window.openPostModal()">+ දැන්වීමක් දමන්න</button>
+            <button class="btn-admin" id="btnAdminLogin" onclick="window.openLoginModal()">🔒 Admin</button>
+        </div>
+    </header>
+
+    <!-- Admin Control Bar -->
+    <div class="admin-bar" id="adminBar">
+        <div>
+            <strong>🛡️ Admin Panel</strong> (<span id="adminEmailDisplay"></span>)
+        </div>
+        <div class="admin-tabs">
+            <button class="tab-btn active" id="tabPending" onclick="window.switchAdminTab('pending')">
+                ⏳ Pending (<span id="pendingCount">0</span>)
+            </button>
+            <button class="tab-btn" id="tabApproved" onclick="window.switchAdminTab('approved')">
+                ✅ Approved (<span id="approvedCount">0</span>)
+            </button>
+            <button class="btn-settings" onclick="window.openBankSettingsModal()">🏦 බැංකු සහ ගාස්තු සැකසුම්</button>
+        </div>
+        <button class="btn-logout" onclick="window.adminLogout()">Logout</button>
+    </div>
+
+    <div class="search-section">
+        <input type="text" id="searchInput" placeholder="ඔබ සොයන්නේ කුමක්ද? (උදා: කාර්, ඉඩම්, දුරකථන...)" onkeyup="window.filterAds()">
+        <select id="categoryFilter" onchange="window.filterAds()">
+            <option value="all" id="optAll">සියලුම වර්ග</option>
+            <option value="vehicles" id="optVehicles">වාහන</option>
+            <option value="property" id="optProperty">ඉඩම් හා නිවාස</option>
+            <option value="electronics" id="optElectronics">ඉලෙක්ට්‍රොනික</option>
+            <option value="other" id="optOther">වෙනත්</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div class="ads-grid" id="adsGrid">
+            <div class="empty-msg" id="loadingMsg">දැන්වීම් පූරණය වෙමින් පවතී...</div>
+        </div>
+    </div>
+
+    <!-- Post Ad Modal -->
+    <div class="modal" id="adModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">නව දැන්වීමක් පළ කරන්න</h3>
+                <span class="close-btn" onclick="window.closeModal('adModal')">&times;</span>
+            </div>
+
+            <!-- Step 1: Ad Submission Form -->
+            <div id="adFormStep">
+                <div class="notice-box" id="approvalNotice">
+                    ℹ️ ඔබගේ දැන්වීම Submit කළ පසු, ගාස්තුව ගෙවා WhatsApp හරහා රිසිට්පත යොමු කළ සැණින් දැන්වීම පළ වනු ඇත.
+                </div>
+                <form id="adForm" onsubmit="window.submitAd(event)">
+                    <div class="form-group">
+                        <label id="lblTitle">භාණ්ඩයේ / සේවාවේ නම:</label>
+                        <input type="text" id="adTitle" required placeholder="උදා: Toyota Vitz 2018">
+                    </div>
+                    <div class="form-group">
+                        <label id="lblCategory">වර්ගය:</label>
+                        <select id="adCategory" required>
+                            <option value="vehicles" id="formOptVehicles">වාහන</option>
+                            <option value="property" id="formOptProperty">ඉඩම් හා නිවාස</option>
+                            <option value="electronics" id="formOptElectronics">ඉලෙක්ට්‍රොනික</option>
+                            <option value="other" id="formOptOther">වෙනත්</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblPrice">මිල (රුපියල්):</label>
+                        <input type="number" id="adPrice" required placeholder="උදා: 4500000">
+                    </div>
+                    <div class="form-group">
+                        <label id="lblLocation">ප්‍රදේශය:</label>
+                        <input type="text" id="adLocation" required placeholder="උදා: අනුරාධපුර / කොළඹ">
+                    </div>
+                    <div class="form-group">
+                        <label id="lblPhone">ඔබගේ WhatsApp දුරකථන අංකය (94 සමඟ):</label>
+                        <input type="tel" id="adPhone" required placeholder="උදා: 94771234567">
+                    </div>
+
+                    <!-- 4 Photo Upload Slots -->
+                    <div class="form-group">
+                        <label id="lblImage">ඡායාරූප 4ක් දක්වා එකතු කරන්න (පළමු ඡායාරූපය අනිවාර්යයි):</label>
+                        <div class="photo-upload-grid">
+                            <div class="photo-slot">
+                                <span id="slot1Lbl">1. ඉදිරිපස පෙනුම (Front) *</span>
+                                <input type="file" id="adImage1" accept="image/*" required>
+                            </div>
+                            <div class="photo-slot">
+                                <span id="slot2Lbl">2. පැති පෙනුම (Side)</span>
+                                <input type="file" id="adImage2" accept="image/*">
+                            </div>
+                            <div class="photo-slot">
+                                <span id="slot3Lbl">3. පිටුපස පෙනුම (Rear)</span>
+                                <input type="file" id="adImage3" accept="image/*">
+                            </div>
+                            <div class="photo-slot">
+                                <span id="slot4Lbl">4. ඇතුළත පෙනුම (Interior)</span>
+                                <input type="file" id="adImage4" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lblDesc">විස්තරය:</label>
+                        <textarea id="adDesc" rows="3" required placeholder="භාණ්ඩය පිළිබඳ කෙටි විස්තරයක්..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnSubmitAd">දැන්වීම යොමු කර ගෙවීම් විස්තර ලබාගන්න ➡️</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Payment & WhatsApp Receipt Instructions -->
+            <div id="paymentStep" style="display: none;">
+                <div style="text-align: center; margin-bottom: 12px;">
+                    <span style="font-size: 2.5rem;">✅</span>
+                    <h3 style="color: #166534;">දැන්වීම සාර්ථකව යොමු විය!</h3>
+                    <p style="font-size: 0.9rem; color: #4b5563;">
+                        ඔබගේ දැන්වීම අනුමත කර වෙබ් අඩවියේ පළ කිරීම සඳහා පහත බැංකු ගිණුමට ගාස්තුව ගෙවා රිසිට්පත WhatsApp කරන්න.
+                    </p>
+                </div>
+
+                <div class="bank-card">
+                    <h4>🏦 බැංකු ගිණුම් විස්තර (Bank Details)</h4>
+                    <div class="bank-row">
+                        <span>දැන්වීම් ගාස්තුව (Ad Fee):</span>
+                        <strong id="dispAdFee" style="color: #dc2626;">රු. 500 (මාස 3ක් සඳහා)</strong>
+                    </div>
+                    <div class="bank-row">
+                        <span>බැංකුව (Bank):</span>
+                        <strong id="dispBankName">Bank of Ceylon (BOC)</strong>
+                    </div>
+                    <div class="bank-row">
+                        <span>ශාඛාව (Branch):</span>
+                        <strong id="dispBankBranch">Anuradhapura</strong>
+                    </div>
+                    <div class="bank-row">
+                        <span>ගිණුමේ නම (Name):</span>
+                        <strong id="dispAccName">R.B. Wijesinghe</strong>
+                    </div>
+                    <div class="bank-row">
+                        <span>ගිණුම් අංකය (Account No):</span>
+                        <div>
+                            <strong id="dispAccNo">0000000000</strong>
+                            <button type="button" class="copy-acc-btn" onclick="window.copyAccountNumber()">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <a id="btnSendReceiptWhatsApp" href="#" target="_blank" class="btn-whatsapp" style="padding: 13px; font-size: 1rem;">
+                    📲 ගෙවීම් රිසිට්පත WhatsApp කරන්න
+                </a>
+                <button type="button" onclick="window.closeModal('adModal')" style="width:100%; margin-top:10px; padding:10px; background:#e5e7eb; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">
+                    වසන්න (Close)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Bank & Fee Settings Modal -->
+    <div class="modal" id="bankSettingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🏦 බැංකු ගිණුම් සහ ගාස්තු සැකසුම්</h3>
+                <span class="close-btn" onclick="window.closeModal('bankSettingsModal')">&times;</span>
+            </div>
+            <form onsubmit="window.saveBankSettings(event)">
+                <div class="form-group">
+                    <label>දැන්වීම් ගාස්තුව සහ කාලය (උදා: රු. 500 - මාස 3ක් සඳහා):</label>
+                    <input type="text" id="setAdFee" required>
+                </div>
+                <div class="form-group">
+                    <label>බැංකුවේ නම (Bank Name):</label>
+                    <input type="text" id="setBankName" required>
+                </div>
+                <div class="form-group">
+                    <label>ශාඛාව (Branch):</label>
+                    <input type="text" id="setBankBranch" required>
+                </div>
+                <div class="form-group">
+                    <label>ගිණුම් හිමියාගේ නම (Account Holder Name):</label>
+                    <input type="text" id="setAccName" required>
+                </div>
+                <div class="form-group">
+                    <label>ගිණුම් අංකය (Account Number):</label>
+                    <input type="text" id="setAccNo" required>
+                </div>
+                <div class="form-group">
+                    <label>රිසිට්පත් එවිය යුතු ඔබගේ WhatsApp අංකය (94 සමඟ):</label>
+                    <input type="tel" id="setAdminWhatsapp" required placeholder="94771234567">
+                </div>
+                <button type="submit" class="btn-submit" id="btnSaveBank">සැකසුම් සුරකින්න (Save Settings)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" style="max-width: 380px;">
+            <div class="modal-header">
+                <h3>🔐 Admin Login</h3>
+                <span class="close-btn" onclick="window.closeModal('loginModal')">&times;</span>
+            </div>
+            <form onsubmit="window.adminLogin(event)">
+                <div class="form-group">
+                    <label>Admin Email:</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="adminPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit" id="btnLoginSubmit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Multi-Photo Gallery Lightbox Modal -->
+    <div class="modal" id="galleryModal" onclick="if(event.target === this) window.closeModal('galleryModal')">
+        <div class="gallery-modal-box">
+            <span class="gallery-close" onclick="window.closeModal('galleryModal')">&times;</span>
+            <div class="gallery-caption" id="galleryCaption">1. ඉදිරිපස පෙනුම (Front)</div>
+            <img id="galleryMainImg" class="gallery-main-img" src="" alt="Gallery Image">
+            <div class="gallery-thumbs" id="galleryThumbs"></div>
+        </div>
+    </div>
+
+    <footer id="footerText">
+        &copy; 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි.
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+            authDomain: "wijesingheapp.firebaseapp.com",
+            databaseURL: "https://wijesingheapp-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "wijesingheapp",
+            storageBucket: "wijesingheapp.firebasestorage.app",
+            messagingSenderId: "791191649732",
+            appId: "1:791191649732:web:ffb77cbad39f61bd717891",
+            measurementId: "G-Y5YP574NBY"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let allAds = [];
+        let isAdmin = false;
+        let currentAdminTab = 'pending';
+        let currentLang = localStorage.getItem('cheapSiteLang') || 'si';
+
+        let bankSettings = {
+            adFee: "රු. 500 (මාස 3ක් සඳහා)",
+            bankName: "Bank of Ceylon (BOC)",
+            branch: "Anuradhapura",
+            accName: "R.B. Wijesinghe",
+            accNo: "0000000000",
+            adminWhatsapp: "94770000000"
+        };
+
+        const translations = {
+            si: {
+                postAdBtn: "+ දැන්වීමක් දමන්න",
+                searchPlaceholder: "ඔබ සොයන්නේ කුමක්ද? (උදා: කාර්, ඉඩම්, දුරකථන...)",
+                optAll: "සියලුම වර්ග",
+                vehicles: "වාහන",
+                property: "ඉඩම් හා නිවාස",
+                electronics: "ඉලෙක්ට්‍රොනික",
+                other: "වෙනත්",
+                modalTitle: "නව දැන්වීමක් පළ කරන්න",
+                approvalNotice: "ℹ️ ඔබගේ දැන්වීම Submit කළ පසු, ගාස්තුව ගෙවා WhatsApp හරහා රිසිට්පත යොමු කළ සැණින් දැන්වීම පළ වනු ඇත.",
+                lblTitle: "භාණ්ඩයේ / සේවාවේ නම:",
+                lblCategory: "වර්ගය:",
+                lblPrice: "මිල (රුපියල්):",
+                lblLocation: "ප්‍රදේශය:",
+                lblPhone: "ඔබගේ WhatsApp දුරකථන අංකය (94 සමඟ):",
+                lblImage: "ඡායාරූප 4ක් දක්වා එකතු කරන්න (පළමු ඡායාරූපය අනිවාර්යයි):",
+                slot1: "1. ඉදිරිපස පෙනුම *",
+                slot2: "2. පැති පෙනුම",
+                slot3: "3. පිටුපස පෙනුම",
+                slot4: "4. ඇතුළත පෙනුම",
+                lblDesc: "විස්තරය:",
+                btnSubmit: "දැන්වීම යොමු කර ගෙවීම් විස්තර ලබාගන්න ➡️",
+                submitting: "ඡායාරූප සකසා යොමු වෙමින් පවතී...",
+                currency: "රු.",
+                whatsappBtn: "WhatsApp කරන්න",
+                noAds: "දැන්වීම් කිසිවක් හමු නොවීය.",
+                zoomHint: "🔍 ඡායාරූප විශාල කර බලන්න",
+                footer: "© 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි."
+            },
+            en: {
+                postAdBtn: "+ Post an Ad",
+                searchPlaceholder: "What are you looking for? (e.g., Car, Land, Phone...)",
+                optAll: "All Categories",
+                vehicles: "Vehicles",
+                property: "Property & Land",
+                electronics: "Electronics",
+                other: "Other",
+                modalTitle: "Post a New Ad",
+                approvalNotice: "ℹ️ After submitting your ad, make the payment and send the receipt via WhatsApp for quick approval.",
+                lblTitle: "Item / Service Title:",
+                lblCategory: "Category:",
+                lblPrice: "Price (Rs.):",
+                lblLocation: "Location:",
+                lblPhone: "Your WhatsApp Number (with 94):",
+                lblImage: "Upload up to 4 Photos (Photo 1 is required):",
+                slot1: "1. Front View *",
+                slot2: "2. Side View",
+                slot3: "3. Rear View",
+                slot4: "4. Interior View",
+                lblDesc: "Description:",
+                btnSubmit: "Submit Ad & View Payment Details ➡️",
+                submitting: "Compressing photos & submitting...",
+                currency: "Rs.",
+                whatsappBtn: "Chat on WhatsApp",
+                noAds: "No advertisements found.",
+                zoomHint: "🔍 View all photos",
+                footer: "© 2026 CheapSite.lk - All Rights Reserved."
+            },
+            ta: {
+                postAdBtn: "+ விளம்பரம் இடுங்கள்",
+                searchPlaceholder: "நீங்கள் எதைத் தேடுகிறீர்கள்? (உதா: கார், காணி, தொலைபேசி...)",
+                optAll: "அனைத்து வகைகளும்",
+                vehicles: "வாகனங்கள்",
+                property: "காணி மற்றும் வீடுகள்",
+                electronics: "மின்னணுவியல்",
+                other: "மற்றவை",
+                modalTitle: "புதிய விளம்பரத்தை இடுங்கள்",
+                approvalNotice: "ℹ️ விளம்பரத்தை சமர்ப்பித்த பிறகு, கட்டணத்தைச் செலுத்தி WhatsApp மூலம் ரசீதை அனுப்பவும்.",
+                lblTitle: "பொருள் / சேவையின் பெயர்:",
+                lblCategory: "வகை:",
+                lblPrice: "விலை (ரூபாய்):",
+                lblLocation: "இடம்:",
+                lblPhone: "உங்கள் WhatsApp எண் (94 உடன்):",
+                lblImage: "4 புகைப்படங்கள் வரை பதிவேற்றவும் (முதல் படம் அவசியம்):",
+                slot1: "1. முன்பக்கத் தோற்றம் *",
+                slot2: "2. பக்கவாட்டுத் தோற்றம்",
+                slot3: "3. பின்பக்கத் தோற்றம்",
+                slot4: "4. உட்புறத் தோற்றம்",
+                lblDesc: "விளக்கம்:",
+                btnSubmit: "சமர்ப்பித்து கட்டண விவரங்களைப் பெறுக ➡️",
+                submitting: "சமர்ப்பிக்கப்படுகிறது...",
+                currency: "ரூ.",
+                whatsappBtn: "WhatsApp செய்யவும்",
+                noAds: "விளம்பரங்கள் எதுவும் கிடைக்கவில்லை.",
+                zoomHint: "🔍 படங்களைப் பெரிதாக்குக",
+                footer: "© 2026 CheapSite.lk - அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+            }
+        };
+
+        async function loadBankSettings() {
+            try {
+                const docRef = doc(db, "settings", "payment");
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    bankSettings = { ...bankSettings, ...docSnap.data() };
+                }
+                updateBankDisplayUI();
+            } catch (e) {
+                updateBankDisplayUI();
+            }
+        }
+
+        function updateBankDisplayUI() {
+            document.getElementById('dispAdFee').textContent = bankSettings.adFee;
+            document.getElementById('dispBankName').textContent = bankSettings.bankName;
+            document.getElementById('dispBankBranch').textContent = bankSettings.branch;
+            document.getElementById('dispAccName').textContent = bankSettings.accName;
+            document.getElementById('dispAccNo').textContent = bankSettings.accNo;
+        }
+
+        window.openBankSettingsModal = function() {
+            document.getElementById('setAdFee').value = bankSettings.adFee;
+            document.getElementById('setBankName').value = bankSettings.bankName;
+            document.getElementById('setBankBranch').value = bankSettings.branch;
+            document.getElementById('setAccName').value = bankSettings.accName;
+            document.getElementById('setAccNo').value = bankSettings.accNo;
+            document.getElementById('setAdminWhatsapp').value = bankSettings.adminWhatsapp;
+            document.getElementById('bankSettingsModal').style.display = 'flex';
+        };
+
+        window.saveBankSettings = async function(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+            const btn = document.getElementById('btnSaveBank');
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+
+            try {
+                const updated = {
+                    adFee: document.getElementById('setAdFee').value.trim(),
+                    bankName: document.getElementById('setBankName').value.trim(),
+                    branch: document.getElementById('setBankBranch').value.trim(),
+                    accName: document.getElementById('setAccName').value.trim(),
+                    accNo: document.getElementById('setAccNo').value.trim(),
+                    adminWhatsapp: document.getElementById('setAdminWhatsapp').value.replace(/[^0-9]/g, '')
+                };
+                await setDoc(doc(db, "settings", "payment"), updated);
+                bankSettings = updated;
+                updateBankDisplayUI();
+                alert("බැංකු සහ ගාස්තු විස්තර සාර්ථකව සුරැකුණි!");
+                window.closeModal('bankSettingsModal');
+            } catch (error) {
+                alert("Save Error: " + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "සැකසුම් සුරකින්න (Save Settings)";
+            }
+        };
+
+        window.copyAccountNumber = function() {
+            navigator.clipboard.writeText(bankSettings.accNo);
+            alert("ගිණුම් අංකය Copy විය: " + bankSettings.accNo);
+        };
+
+        // Optimized compression so 4 photos easily fit within Firestore's 1MB document limit (~120KB per image)
+        function compressImage(file, maxWidth = 720, quality = 0.65) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = (err) => reject(err);
+                };
+                reader.onerror = (err) => reject(err);
+            });
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                isAdmin = true;
+                document.getElementById('adminBar').style.display = 'flex';
+                document.getElementById('adminEmailDisplay').textContent = user.email;
+                document.getElementById('btnAdminLogin').style.display = 'none';
+            } else {
+                isAdmin = false;
+                document.getElementById('adminBar').style.display = 'none';
+                document.getElementById('btnAdminLogin').style.display = 'inline-block';
+            }
+            window.filterAds();
+        });
+
+        async function loadAdsFromFirebase() {
+            try {
+                const q = query(collection(db, "ads"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                allAds = [];
+                querySnapshot.forEach((docSnap) => {
+                    allAds.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                updateCounts();
+                window.filterAds();
+            } catch (error) {
+                console.error("Error loading ads:", error);
+                document.getElementById('adsGrid').innerHTML = `<div class="empty-msg">දත්ත ලබා ගැනීමේ දෝෂයකි: ${error.message}</div>`;
+            }
+        }
+
+        function updateCounts() {
+            const pending = allAds.filter(a => a.status === 'pending').length;
+            const approved = allAds.filter(a => a.status === 'approved').length;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('approvedCount').textContent = approved;
+        }
+
+        // Submit Ad with up to 4 Photos
+        window.submitAd = async function(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const btn = document.getElementById('btnSubmitAd');
+            btn.disabled = true;
+            btn.textContent = t.submitting;
+
+            try {
+                const title = document.getElementById('adTitle').value.trim();
+                const category = document.getElementById('adCategory').value;
+                const price = document.getElementById('adPrice').value.trim();
+                const location = document.getElementById('adLocation').value.trim();
+                const phone = document.getElementById('adPhone').value.replace(/[^0-9]/g, '');
+                const desc = document.getElementById('adDesc').value.trim();
+
+                const fileInputs = ['adImage1', 'adImage2', 'adImage3', 'adImage4'];
+                const imagesArray = [];
+
+                for (const inputId of fileInputs) {
+                    const inputEl = document.getElementById(inputId);
+                    if (inputEl.files && inputEl.files[0]) {
+                        const compressed = await compressImage(inputEl.files[0]);
+                        imagesArray.push(compressed);
+                    }
+                }
+
+                const docRef = await addDoc(collection(db, "ads"), {
+                    title,
+                    category,
+                    price,
+                    location,
+                    phone,
+                    desc,
+                    image: imagesArray[0] || "",
+                    images: imagesArray,
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                });
+
+                const waText = encodeURIComponent(
+                    `ආයුබෝවන් CheapSite Admin!
+` +
+                    `මම අලුත් දැන්වීමක් යොමු කළා (ඡායාරූප ${imagesArray.length}ක් සමඟ).
+` +
+                    `📌 දැන්වීම: ${title}
+` +
+                    `🆔 Ad ID: ${docRef.id}
+` +
+                    `📞 මගේ අංකය: ${phone}
+` +
+                    `ගෙවීම් රිසිට්පත (Payment Receipt) පහතින් එවමි.`
+                );
+                document.getElementById('btnSendReceiptWhatsApp').href = `https://wa.me/${bankSettings.adminWhatsapp}?text=${waText}`;
+
+                document.getElementById('adForm').reset();
+                document.getElementById('adFormStep').style.display = 'none';
+                document.getElementById('paymentStep').style.display = 'block';
+
+                await loadAdsFromFirebase();
+            } catch (error) {
+                alert("දෝෂයකි (Error): " + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = t.btnSubmit;
+            }
+        };
+
+        window.approveAd = async function(adId) {
+            if (!isAdmin) return;
+            try {
+                await updateDoc(doc(db, "ads", adId), { status: "approved" });
+                await loadAdsFromFirebase();
+            } catch (error) {
+                alert("Approve Error: " + error.message);
+            }
+        };
+
+        window.deleteAd = async function(adId) {
+            if (!isAdmin) return;
+            if (confirm("මෙම දැන්වීම සම්පූර්ණයෙන්ම ඉවත් කිරීමට (Delete) ඔබට විශ්වාසද?")) {
+                try {
+                    await deleteDoc(doc(db, "ads", adId));
+                    await loadAdsFromFirebase();
+                } catch (error) {
+                    alert("Delete Error: " + error.message);
+                }
+            }
+        };
+
+        window.adminLogin = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            const btn = document.getElementById('btnLoginSubmit');
+            btn.disabled = true;
+            btn.textContent = "Logging in...";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.closeModal('loginModal');
+                document.getElementById('adminPassword').value = "";
+            } catch (error) {
+                alert("Login අසාර්ථකයි! Email හෝ Password වැරදියි.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Login";
+            }
+        };
+
+        window.adminLogout = async function() {
+            await signOut(auth);
+        };
+
+        window.switchAdminTab = function(tab) {
+            currentAdminTab = tab;
+            document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
+            document.getElementById('tabApproved').classList.toggle('active', tab === 'approved');
+            window.filterAds();
+        };
+
+        window.filterAds = function() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+
+            const filtered = allAds.filter(ad => {
+                if (!isAdmin && ad.status !== 'approved') return false;
+                if (isAdmin && ad.status !== currentAdminTab) return false;
+
+                const matchesSearch = (ad.title || "").toLowerCase().includes(searchTerm) ||
+                                      (ad.location || "").toLowerCase().includes(searchTerm) ||
+                                      (ad.desc || "").toLowerCase().includes(searchTerm);
+                const matchesCategory = category === 'all' || ad.category === category;
+                return matchesSearch && matchesCategory;
+            });
+
+            renderAds(filtered);
+        };
+
+        function getAdImages(ad) {
+            if (Array.isArray(ad.images) && ad.images.length > 0) {
+                return ad.images;
+            }
+            return ad.image ? [ad.image] : [];
+        }
+
+        function renderAds(adsToRender) {
+            const grid = document.getElementById('adsGrid');
+            const t = translations[currentLang];
+            grid.innerHTML = '';
+
+            if (adsToRender.length === 0) {
+                grid.innerHTML = `<div class="empty-msg">${t.noAds}</div>`;
+                return;
+            }
+
+            adsToRender.forEach(ad => {
+                const formattedPrice = Number(String(ad.price).replace(/,/g, '')).toLocaleString();
+                const catLabel = t[ad.category] || ad.category;
+                const whatsappMsg = encodeURIComponent(`ආයුබෝවන්! CheapSite හි පළ කර ඇති "${ad.title}" (${t.currency} ${formattedPrice}) දැන්වීම පිළිබඳව විමසීමට කැමතියි.`);
+                const isPending = ad.status === 'pending';
+                const imgs = getAdImages(ad);
+                const coverImg = imgs[0] || "";
+
+                // Thumbnail strip if multiple photos exist
+                let thumbStripHTML = '';
+                if (imgs.length > 1) {
+                    const thumbs = imgs.map((src, idx) =>
+                        `<img src="${src}" class="thumb-item" onclick="window.openGallery('${ad.id}', ${idx})" title="Photo ${idx + 1}">`
+                    ).join('');
+                    thumbStripHTML = `<div class="thumb-strip">${thumbs}</div>`;
+                }
+
+                let adminButtonsHTML = '';
+                if (isAdmin) {
+                    adminButtonsHTML = `
+                        <div class="admin-controls-row">
+                            ${isPending ? `<button class="btn-approve" onclick="window.approveAd('${ad.id}')">✅ Approve (පළ කරන්න)</button>` : ''}
+                            <button class="btn-delete" onclick="window.deleteAd('${ad.id}')">🗑️ Delete (ඉවත් කරන්න)</button>
+                        </div>
+                    `;
+                }
+
+                const card = document.createElement('div');
+                card.className = `ad-card ${isPending ? 'pending-card' : ''}`;
+                card.innerHTML = `
+                    <div class="ad-img-wrapper" onclick="window.openGallery('${ad.id}', 0)">
+                        ${isPending ? '<span class="status-badge">⏳ අනුමැතිය අවශ්‍යයි</span>' : ''}
+                        <span class="photo-count-badge">📷 ${imgs.length}</span>
+                        <img src="${coverImg}" alt="${ad.title}" class="ad-img">
+                        <span class="zoom-hint">${t.zoomHint}</span>
+                    </div>
+                    ${thumbStripHTML}
+                    <div class="ad-content">
+                        <div>
+                            <div class="ad-category">${catLabel}</div>
+                            <div class="ad-title">${ad.title}</div>
+                            <div class="ad-price">${t.currency} ${formattedPrice}</div>
+                            <div class="ad-location">📍 ${ad.location} | 📞 ${ad.phone}</div>
+                            <p class="ad-desc">${ad.desc}</p>
+                        </div>
+                        <div class="ad-actions">
+                            <a href="https://wa.me/${ad.phone}?text=${whatsappMsg}" target="_blank" class="btn-whatsapp">${t.whatsappBtn}</a>
+                            ${adminButtonsHTML}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Open Multi-Photo Lightbox Gallery
+        window.openGallery = function(adId, startIndex = 0) {
+            const ad = allAds.find(a => a.id === adId);
+            if (!ad) return;
+            const imgs = getAdImages(ad);
+            if (imgs.length === 0) return;
+
+            const labels = ["1. ඉදිරිපස පෙනුම (Front)", "2. පැති පෙනුම (Side)", "3. පිටුපස පෙනුම (Rear)", "4. ඇතුළත පෙනුම (Interior)"];
+            const thumbsContainer = document.getElementById('galleryThumbs');
+            thumbsContainer.innerHTML = '';
+
+            const showPhoto = (index) => {
+                document.getElementById('galleryMainImg').src = imgs[index];
+                document.getElementById('galleryCaption').textContent = `${ad.title} — ${labels[index] || 'Photo ' + (index + 1)} (${index + 1}/${imgs.length})`;
+                document.querySelectorAll('.gallery-thumb').forEach((el, i) => {
+                    el.classList.toggle('active', i === index);
+                });
+            };
+
+            imgs.forEach((src, i) => {
+                const imgEl = document.createElement('img');
+                imgEl.src = src;
+                imgEl.className = 'gallery-thumb';
+                imgEl.onclick = () => showPhoto(i);
+                thumbsContainer.appendChild(imgEl);
+            });
+
+            showPhoto(startIndex);
+            document.getElementById('galleryModal').style.display = 'flex';
+        };
+
+        window.openPostModal = function() {
+            document.getElementById('adFormStep').style.display = 'block';
+            document.getElementById('paymentStep').style.display = 'none';
+            document.getElementById('adModal').style.display = 'flex';
+        };
+
+        window.openLoginModal = function() {
+            document.getElementById('loginModal').style.display = 'flex';
+        };
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        };
+
+        window.changeLanguage = function(lang) {
+            currentLang = lang;
+            localStorage.setItem('cheapSiteLang', lang);
+            document.getElementById('langSelect').value = lang;
+            const t = translations[lang];
+
+            document.getElementById('btnPostAd').textContent = t.postAdBtn;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('optAll').textContent = t.optAll;
+            document.getElementById('optVehicles').textContent = t.vehicles;
+            document.getElementById('optProperty').textContent = t.property;
+            document.getElementById('optElectronics').textContent = t.electronics;
+            document.getElementById('optOther').textContent = t.other;
+
+            document.getElementById('modalTitle').textContent = t.modalTitle;
+            document.getElementById('approvalNotice').textContent = t.approvalNotice;
+            document.getElementById('lblTitle').textContent = t.lblTitle;
+            document.getElementById('lblCategory').textContent = t.lblCategory;
+            document.getElementById('formOptVehicles').textContent = t.vehicles;
+            document.getElementById('formOptProperty').textContent = t.property;
+            document.getElementById('formOptElectronics').textContent = t.electronics;
+            document.getElementById('formOptOther').textContent = t.other;
+            document.getElementById('lblPrice').textContent = t.lblPrice;
+            document.getElementById('lblLocation').textContent = t.lblLocation;
+            document.getElementById('lblPhone').textContent = t.lblPhone;
+            document.getElementById('lblImage').textContent = t.lblImage;
+            document.getElementById('slot1Lbl').textContent = t.slot1;
+            document.getElementById('slot2Lbl').textContent = t.slot2;
+            document.getElementById('slot3Lbl').textContent = t.slot3;
+            document.getElementById('slot4Lbl').textContent = t.slot4;
+            document.getElementById('lblDesc').textContent = t.lblDesc;
+            document.getElementById('btnSubmitAd').textContent = t.btnSubmit;
+            document.getElementById('footerText').textContent = t.footer;
+
+            window.filterAds();
+        };
+
+        // Initialize
+        window.changeLanguage(currentLang);
+        loadBankSettings();
+        loadAdsFromFirebase();
+    </script>
+</body>
+</html>
