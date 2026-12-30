@@ -1,916 +1,803 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CheapSite.lk - අඩුම මිලට දැන්වීම් පළ කරන්න</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f3f4f6;
-            color: #1f2937;
-            line-height: 1.6;
-        }
-        header {
-            background: linear-gradient(135deg, #1e3a8a, #2563eb);
-            color: #ffffff;
-            padding: 20px 15px;
-            text-align: center;
-        }
-        header h1 {
-            font-size: 28px;
-            margin-bottom: 5px;
-        }
-        header p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 20px auto;
-            padding: 0 15px;
-        }
-
-        /* මිල ගණන් පුවරුව */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .price-card {
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            border-top: 4px solid #1e3a8a;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-        }
-        .price-card.p-elec { border-top-color: #f59e0b; }
-        .price-card.p-mat  { border-top-color: #db2777; }
-        .price-card.p-help { border-top-color: #059669; }
-        .price-card h3 { font-size: 15px; margin-bottom: 5px; }
-        .price-card .amount { font-size: 20px; font-weight: bold; color: #1e3a8a; }
-        .price-card.p-elec .amount { color: #d97706; }
-        .price-card.p-mat .amount  { color: #db2777; }
-        .price-card.p-help .amount { color: #059669; }
-        .price-card small { display: block; color: #6b7280; font-size: 12px; margin-top: 4px; }
-
-        /* පටිති (Navigation Tabs) */
-        .nav-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 10px;
-        }
-        .nav-btn {
-            background: #ffffff;
-            border: 1px solid #d1d5db;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #1f2937;
-            cursor: pointer;
-        }
-        .nav-btn:hover {
-            background: #e0e7ff;
-        }
-        .nav-btn.active {
-            background: #1e3a8a;
-            color: #ffffff;
-            border-color: #1e3a8a;
-        }
-
-        /* පිටු කොටස් */
-        .page-section {
-            display: none;
-        }
-        .page-section.active {
-            display: block;
-        }
-
-        .card {
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            margin-bottom: 20px;
-        }
-        .card h2 {
-            font-size: 20px;
-            color: #1e3a8a;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 8px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
-        }
-        .form-group {
-            margin-bottom: 12px;
-        }
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-
-        .extra-box {
-            background: #f8fafc;
-            border: 1px dashed #94a3b8;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            display: none;
-        }
-        .extra-box.show {
-            display: block;
-        }
-        .extra-box h4 {
-            margin-bottom: 10px;
-            color: #1e293b;
-        }
-
-        .fee-box {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 10px;
-            padding: 15px;
-            margin: 15px 0;
-        }
-        .fee-box.free {
-            background: #ecfdf5;
-            border-color: #a7f3d0;
-        }
-        .fee-text {
-            font-size: 18px;
-            font-weight: bold;
-            color: #1e3a8a;
-        }
-        .fee-box.free .fee-text {
-            color: #059669;
-        }
-        .bank-details {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed #93c5fd;
-            font-size: 14px;
-        }
-
-        .btn {
-            background: #1e3a8a;
-            color: #ffffff;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-block;
-            text-decoration: none;
-        }
-        .btn:hover { background: #1d4ed8; }
-        .btn-green { background: #059669; }
-        .btn-red   { background: #dc2626; }
-        .btn-wa    { background: #25d366; color: #fff; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-block; }
-        .btn-sm    { padding: 6px 12px; font-size: 13px; }
-
-        .alert-box {
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            display: none;
-        }
-        .alert-box.show { display: block; }
-        .alert-success { background: #ecfdf5; border: 2px solid #10b981; color: #065f46; }
-        .alert-error   { background: #fef2f2; border: 2px solid #ef4444; color: #991b1b; }
-
-        .filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-        .filter-row select, .filter-row input {
-            max-width: 260px;
-        }
-
-        .ads-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px;
-        }
-        .ad-card {
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1px solid #e5e7eb;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .ad-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 14px;
-            background: #f9fafb;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        .badge {
-            background: #1e3a8a;
-            color: #ffffff;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 13px;
-        }
-        .badge.mat  { background: #db2777; }
-        .badge.help { background: #059669; }
-        .cat-name { font-size: 12px; color: #6b7280; font-weight: 600; }
-        .ad-img { width: 100%; height: 180px; object-fit: cover; background: #e5e7eb; }
-        .ad-content { padding: 14px; }
-        .ad-title { font-size: 17px; font-weight: bold; margin-bottom: 5px; }
-        .ad-price { font-size: 17px; font-weight: bold; color: #059669; margin-bottom: 6px; }
-        .ad-meta { font-size: 13px; color: #6b7280; margin-bottom: 8px; }
-        .ad-desc { font-size: 14px; color: #374151; margin-bottom: 10px; }
-        .mat-info {
-            background: #fdf2f8;
-            border: 1px solid #fbcfe8;
-            padding: 8px;
-            border-radius: 8px;
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-        .ad-bottom {
-            padding: 10px 14px;
-            background: #f9fafb;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .admin-row {
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .pill {
-            padding: 2px 8px;
-            border-radius: 99px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .pill-pending  { background: #fef3c7; color: #92400e; }
-        .pill-approved { background: #d1fae5; color: #065f46; }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #6b7280;
-            font-size: 13px;
-            margin-top: 30px;
-            border-top: 1px solid #e5e7eb;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CheapSite.lk - ඔබේ ඕනෑම දෙයක් පහසුවෙන් විකුණන්න හෝ මිලදී ගන්න</title>
+<style>
+:root { --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#f59e0b; --success:#10b981; --danger:#ef4444; --bg:#f3f4f6; --card:#ffffff; --text:#1f2937; --muted:#6b7280; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Tahoma,sans-serif; }
+body { background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; padding:12px 4%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); gap:10px; }
+.logo { font-size:1.7rem; font-weight:800; cursor:pointer; }
+.logo span { color:var(--accent); }
+.nav-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#google_translate_element { background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:6px; }
+.goog-te-gadget { color:white !important; font-size:0.8rem !important; }
+.goog-te-gadget select { background:white; color:var(--text); border:none; padding:3px 6px; border-radius:4px; font-weight:600; cursor:pointer; }
+.btn { border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; transition:0.2s; font-size:0.9rem; display:inline-flex; align-items:center; gap:5px; text-decoration:none; }
+.btn-post { background:var(--accent); color:#111827; }
+.btn-post:hover { background:#d97706; }
+.btn-admin { background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); }
+.main-nav { background:#1e293b; padding:8px 4%; display:flex; gap:8px; overflow-x:auto; white-space:nowrap; border-bottom:2px solid var(--accent); scrollbar-width:none; }
+.main-nav::-webkit-scrollbar { display:none; }
+.nav-item { color:#e2e8f0; text-decoration:none; padding:6px 14px; border-radius:20px; font-size:0.85rem; font-weight:700; background:rgba(255,255,255,0.08); transition:0.2s; display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+.nav-item:hover, .nav-item.active { background:var(--accent); color:#111827; }
+.admin-bar { display:none; background:#111827; color:white; padding:10px 4%; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid var(--accent); }
+.admin-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+.tab-btn { background:#374151; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+.tab-btn.active { background:var(--accent); color:#111827; }
+.filter-container { max-width:1200px; margin:20px auto; padding:15px; background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.main-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.filter-container input, .filter-container select { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem; outline:none; }
+.sub-filters { display:none; margin-top:12px; border-top:1px dashed #d1d5db; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:8px; }
+.filter-actions { display:flex; justify-content:flex-end; margin-top:10px; gap:10px; }
+.container { max-width:1200px; margin:0 auto 50px; padding:0 15px; }
+.section-title { font-size:1.2rem; font-weight:700; margin-bottom:15px; display:flex; align-items:center; gap:8px; }
+.ads-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:20px; }
+.ad-card { background:var(--card); border-radius:12px; overflow:hidden; box-shadow:0 3px 8px rgba(0,0,0,0.06); display:flex; flex-direction:column; position:relative; border:1px solid #e5e7eb; transition:0.2s; }
+.ad-card:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.1); }
+.ad-card.featured { border:2px solid var(--accent); background:#fffbeb; }
+.badge-featured { position:absolute; top:10px; left:10px; background:var(--accent); color:#111827; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:800; z-index:2; }
+.badge-pending { position:absolute; top:10px; right:10px; background:var(--danger); color:white; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:700; z-index:2; }
+.badge-id { background:#1e293b; color:#f8fafc; padding:2px 7px; border-radius:4px; font-size:0.75rem; font-weight:800; letter-spacing:0.5px; }
+.ad-img-wrap { position:relative; width:100%; height:200px; background:#e5e7eb; cursor:pointer; }
+.ad-img { width:100%; height:100%; object-fit:cover; }
+.photo-count { position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.7); color:white; padding:2px 8px; border-radius:12px; font-size:0.75rem; }
+.ad-body { padding:15px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between; }
+.ad-meta-top { display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--primary); font-weight:700; margin-bottom:6px; }
+.ad-title { font-size:1.15rem; font-weight:700; margin-bottom:6px; color:#111827; }
+.ad-price { font-size:1.25rem; font-weight:800; color:var(--success); margin-bottom:8px; }
+.specs-box { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.spec-tag { background:#e0e7ff; color:#1e40af; font-size:0.75rem; padding:2px 8px; border-radius:5px; font-weight:600; }
+.ad-loc { font-size:0.85rem; color:var(--muted); margin-bottom:8px; }
+.ad-desc { font-size:0.85rem; color:#4b5563; margin-bottom:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.contact-btns { display:grid; grid-template-columns:1fr 1fr auto; gap:6px; }
+.btn-wa { background:#25D366; color:white; justify-content:center; padding:8px; font-size:0.85rem; }
+.btn-call { background:var(--primary); color:white; justify-content:center; padding:8px; font-size:0.85rem; }
+.btn-share { background:#e5e7eb; color:var(--text); justify-content:center; padding:8px 10px; font-size:0.85rem; }
+.admin-controls { margin-top:10px; padding-top:10px; border-top:1px solid #e5e7eb; display:flex; flex-wrap:wrap; gap:6px; }
+.admin-controls button { flex:1; padding:6px; font-size:0.8rem; border:none; border-radius:5px; cursor:pointer; font-weight:700; color:white; }
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:2000; justify-content:center; align-items:center; padding:15px; }
+.modal-box { background:white; width:100%; max-width:560px; max-height:90vh; overflow-y:auto; border-radius:12px; padding:22px; position:relative; }
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #e5e7eb; padding-bottom:10px; }
+.close-modal { font-size:1.5rem; cursor:pointer; color:var(--muted); font-weight:bold; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.form-group { margin-bottom:12px; }
+.form-group.full { grid-column:1 / -1; }
+.form-group label { display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px; color:#374151; }
+.form-group input, .form-group select, .form-group textarea { width:100%; padding:9px 11px; border:1px solid #d1d5db; border-radius:7px; font-size:0.9rem; }
+.dynamic-fields { display:none; grid-column:1 / -1; background:#f0f9ff; padding:12px; border-radius:8px; border:1px solid #bae6fd; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+.photo-inputs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.photo-slot { border:1px dashed #9ca3af; padding:8px; border-radius:6px; font-size:0.8rem; background:#f9fafb; }
+.pay-card { border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:12px; background:#f8fafc; }
+.pay-card h4 { margin-bottom:8px; color:#0f172a; font-size:0.98rem; display:flex; align-items:center; gap:6px; }
+.bank-box { background:#ecfdf5; border:1px solid #10b981; padding:12px; border-radius:8px; margin:8px 0; }
+.bank-row { display:flex; justify-content:space-between; margin-bottom:5px; font-size:0.88rem; border-bottom:1px dashed #a7f3d0; padding-bottom:3px; }
+.ref-alert { background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:10px; border-radius:8px; font-size:0.85rem; font-weight:700; margin:10px 0; }
+.btn-payhere { background:#2563eb; color:white; width:100%; justify-content:center; padding:12px; font-size:0.95rem; }
+.btn-payhere:hover { background:#1d4ed8; }
+.gallery-img { width:100%; max-height:60vh; object-fit:contain; background:#000; border-radius:8px; }
+.gallery-thumbs { display:flex; gap:8px; margin-top:10px; justify-content:center; flex-wrap:wrap; }
+.gallery-thumbs img { width:70px; height:55px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid transparent; }
+.gallery-thumbs img.active { border-color:var(--primary); }
+footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px; font-size:0.88rem; margin-top:40px; }
+.footer-links { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; margin-bottom:10px; }
+.footer-links a { color:#e5e7eb; text-decoration:none; font-weight:600; }
+.footer-links a:hover { color:var(--accent); }
+@media (max-width:600px) { .form-grid, .dynamic-fields, .photo-inputs { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
 
 <header>
-    <h1>CheapSite.lk</h1>
-    <p>ශ්‍රී ලංකාවේ අඩුම මිලට විශ්වාසනීයව දැන්වීම් පළ කරන්න</p>
+    <div class="logo" onclick="resetFilters()">Cheap<span>Site</span>.lk</div>
+    <div class="nav-right">
+        <div id="google_translate_element"></div>
+        <button class="btn btn-post" onclick="openPostModal()">+ දැන්වීමක් දමන්න</button>
+        <button class="btn btn-admin" id="adminLoginBtn" onclick="openLoginModal()">🔒 Admin</button>
+    </div>
 </header>
 
+<nav class="main-nav">
+    <a href="./index.html" onclick="resetFilters(); return false;" class="nav-item active">🏠 ප්‍රධාන පිටුව</a>
+    <a href="./software.html" class="nav-item">💻 මෘදුකාංග (Software)</a>
+    <a href="./music.html" class="nav-item">🎵 ගීත හා සංගීතය</a>
+    <a href="./books.html" class="nav-item">📚 පොත්පත් (Books)</a>
+    <a href="./creations.html" class="nav-item">🎨 නිර්මාණ (Art/Media)</a>
+    <a href="./matrimony.html" class="nav-item">💍 මංගල යෝජනා</a>
+    <a href="./jobs.html" class="nav-item">💼 රැකියා (Jobs)</a>
+    <a href="./help.html" class="nav-item">🤝 උදව් උපකාර (Free)</a>
+</nav>
+
+<div class="admin-bar" id="adminBar">
+    <div class="admin-tabs">
+        <button class="tab-btn active" id="tabApproved" onclick="switchAdminTab('approved')">✅ අනුමත දැන්වීම්</button>
+        <button class="tab-btn" id="tabPending" onclick="switchAdminTab('pending')">⏳ අනුමැතියට ඇති දැන්වීම් (<span id="pendingCount">0</span>)</button>
+        <button class="tab-btn" style="background:#2563eb;" onclick="openBankSettingsModal()">🏦 බැංකු, PayHere සහ ගාස්තු සැකසුම්</button>
+        <a href="./admin.html" class="tab-btn" style="background:#10b981;">⚙️ සම්පූර්ණ Admin පුවරුව</a>
+    </div>
+    <button class="btn" style="background:#ef4444; color:white; padding:6px 12px;" onclick="adminLogout()">Logout</button>
+</div>
+
 <div class="container">
-    <!-- මිල ගණන් පුවරුව -->
-    <div class="pricing-grid">
-        <div class="price-card">
-            <h3>වාහන / ඉඩම් සහ නිවාස</h3>
-            <div class="amount">රු. 500</div>
-            <small>සියලුම වාහන, ඉඩම් සහ ගෙවල් දැන්වීම්</small>
-        </div>
-        <div class="price-card p-elec">
-            <h3>විදුලි උපකරණ / පරිගණක / අනෙකුත්</h3>
-            <div class="amount">රු. 200</div>
-            <small>දුරකථන, පරිගණක, ගෘහ උපකරණ හා වෙනත්</small>
-        </div>
-        <div class="price-card p-mat">
-            <h3>මංගල යෝජනා (F / M අංක)</h3>
-            <div class="amount">රු. 1,500</div>
-            <small>මනාලියන් (F) සහ මනාලයන් (M) සඳහා</small>
-        </div>
-        <div class="price-card p-help">
-            <h3>උදව් / සමාජ සේවා (R / H අංක)</h3>
-            <div class="amount">නොමිලේ (Free)</div>
-            <small>සමාජ සත්කාර (H) සහ උදව් ඉල්ලීම් (R)</small>
-        </div>
-    </div>
-
-    <!-- ප්‍රධාන පටිති (Buttons) -->
-    <div class="nav-bar">
-        <button type="button" id="btn-browse" class="nav-btn active">දැන්වීම් බලන්න</button>
-        <button type="button" id="btn-post" class="nav-btn">+ නව දැන්වීමක් දමන්න</button>
-        <button type="button" id="btn-admin" class="nav-btn">ඇඩ්මින් පාලනය (Admin)</button>
-    </div>
-
-    <!-- පණිවිඩ පෙන්වන කොටස -->
-    <div id="globalSuccess" class="alert-box alert-success"></div>
-
-    <!-- 1. දැන්වීම් බලන්න පිටුව -->
-    <div id="page-browse" class="page-section active">
-        <div class="filter-row">
-            <select id="filterCat">
-                <option value="all">සියලුම අංශ (All Categories)</option>
-                <option value="vehicles">වාහන (Vehicles) - රු. 500</option>
-                <option value="property">ඉඩම් සහ නිවාස (Property) - රු. 500</option>
-                <option value="electronics">විදුලි උපකරණ / පරිගණක - රු. 200</option>
-                <option value="other">අනෙකුත් දැන්වීම් - රු. 200</option>
-                <option value="matrimony">මංගල යෝජනා (F/M) - රු. 1,500</option>
-                <option value="help">උදව් / සමාජ සේවා (R/H) - නොමිලේ</option>
+    <div class="filter-container">
+        <div class="main-filters">
+            <input type="text" id="fKeyword" placeholder="සොයන්න (උදා: V-1001, Vitz, ඉඩමක්, TV...)" onkeyup="applyFilters()">
+            <select id="fCategory" onchange="onFilterCategoryChange()">
+                <option value="all">සියලුම වර්ග (All Categories)</option>
+                <option value="Vehicles">වාහන (Vehicles)</option>
+                <option value="Property">ඉඩම් හා නිවාස (Property)</option>
+                <option value="Electronics">විදුලි උපකරණ (Electronics)</option>
+                <option value="Other">වෙනත් (Other)</option>
             </select>
-            <input type="text" id="searchBox" placeholder="නගරය, යොමු අංකය (F-101, H-101) හෝ වචනයක්...">
+            <select id="fDistrict" onchange="applyFilters()">
+                <option value="all">සියලුම දිස්ත්‍රික්ක (All Districts)</option>
+            </select>
+            <input type="number" id="fMaxPrice" placeholder="උපරිම මිල (Max Price Rs.)" onkeyup="applyFilters()">
         </div>
-        <div id="adsList" class="ads-grid"></div>
+
+        <div class="sub-filters" id="vehicleFilters">
+            <select id="fvType" onchange="applyFilters()">
+                <option value="">වාහන වර්ගය (All Types)</option>
+                <option value="Car">Car</option><option value="Van">Van</option><option value="SUV / Jeep">SUV / Jeep</option>
+                <option value="Motorbike">Motorbike</option><option value="Three-Wheeler">Three-Wheeler</option><option value="Lorry / Bus">Lorry / Bus</option>
+            </select>
+            <input type="text" id="fvMake" placeholder="Make (උදා: Toyota, Honda)" onkeyup="applyFilters()">
+            <input type="text" id="fvModel" placeholder="Model (උදා: Vitz, Aqua)" onkeyup="applyFilters()">
+            <input type="number" id="fvYear" placeholder="වර්ෂය (Year උදා: 2018)" onkeyup="applyFilters()">
+            <input type="number" id="fvMaxMileage" placeholder="උපරිම ධාවනය (Max km)" onkeyup="applyFilters()">
+        </div>
+
+        <div class="sub-filters" id="electronicsFilters">
+            <select id="feType" onchange="applyFilters()">
+                <option value="">උපකරණ වර්ගය (All Types)</option>
+                <option value="Mobile Phone">Mobile Phone</option><option value="Laptop / Computer">Laptop / Computer</option>
+                <option value="TV / Audio">TV / Audio</option><option value="Refrigerator / Washing Machine">Fridge / Washing Machine</option>
+                <option value="AC / Fan">AC / Fan</option><option value="Other Electronic">Other Electronic</option>
+            </select>
+            <input type="text" id="feModel" placeholder="Model / Brand (උදා: Samsung, LG)" onkeyup="applyFilters()">
+            <input type="number" id="feYear" placeholder="මිලදී ගත් වර්ෂය (Purchased Year)" onkeyup="applyFilters()">
+        </div>
+
+        <div class="filter-actions">
+            <button class="btn" style="background:#e5e7eb; color:#374151; font-size:0.8rem;" onclick="resetFilters()">🔄 Filters ඉවත් කරන්න</button>
+        </div>
     </div>
 
-    <!-- 2. නව දැන්වීමක් දමන්න පිටුව -->
-    <div id="page-post" class="page-section">
-        <div class="card">
-            <h2>නව දැන්වීමක් ඇතුළත් කරන්න</h2>
-            <div id="postError" class="alert-box alert-error"></div>
+    <div class="section-title" id="gridHeading">📢 නවතම දැන්වීම්</div>
+    <div class="ads-grid" id="adsGrid">
+        <p style="grid-column:1/-1; text-align:center; padding:30px;">දැන්වීම් පූරණය වෙමින් පවතී...</p>
+    </div>
+</div>
 
+<div class="modal" id="postModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="postModalTitle">නව දැන්වීමක් පළ කරන්න</h3>
+            <span class="close-modal" onclick="closeModal('postModal')">&times;</span>
+        </div>
+
+        <form id="adForm" onsubmit="submitAd(event)">
             <div class="form-grid">
-                <div class="form-group">
-                    <label for="inCat">දැන්වීම් අංශය තෝරන්න *</label>
-                    <select id="inCat">
-                        <option value="vehicles">වාහන (Vehicles) - රු. 500</option>
-                        <option value="property">ඉඩම් සහ නිවාස (Property) - රු. 500</option>
-                        <option value="electronics">විදුලි උපකරණ / පරිගණක - රු. 200</option>
-                        <option value="other">අනෙකුත් දැන්වීම් - රු. 200</option>
-                        <option value="matrimony">මංගල යෝජනා (Matrimony) - රු. 1,500</option>
-                        <option value="help">උදව් / සමාජ සේවා (Help / Social Service) - නොමිලේ</option>
+                <div class="form-group full">
+                    <label>දැන්වීමේ ප්‍රධාන වර්ගය (Category) *</label>
+                    <select id="adCategory" required onchange="onFormCategoryChange()">
+                        <option value="Vehicles">වාහන (Vehicles) - අංකය: V-1001...</option>
+                        <option value="Property">ඉඩම් හා නිවාස (Property) - අංකය: L-1001...</option>
+                        <option value="Electronics">විදුලි උපකරණ (Electronics) - අංකය: E-1001...</option>
+                        <option value="Other">වෙනත් (Other) - අංකය: O-1001...</option>
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="inDistrict">දිස්ත්‍රික්කය / නගරය *</label>
-                    <input type="text" id="inDistrict" placeholder="උදා: අනුරාධපුර, කොළඹ, මහනුවර">
+                <div class="dynamic-fields" id="formVehicleFields" style="display:grid;">
+                    <div class="form-group"><label>වාහන වර්ගය *</label><select id="vType"><option value="Car">Car</option><option value="Van">Van</option><option value="SUV / Jeep">SUV / Jeep</option><option value="Motorbike">Motorbike</option><option value="Three-Wheeler">Three-Wheeler</option><option value="Lorry / Bus">Lorry / Bus</option></select></div>
+                    <div class="form-group"><label>නිෂ්පාදකයා (Make) *</label><input type="text" id="vMake" placeholder="උදා: Toyota"></div>
+                    <div class="form-group"><label>මාදිලිය (Model) *</label><input type="text" id="vModel" placeholder="උදා: Vitz"></div>
+                    <div class="form-group"><label>නිෂ්පාදිත වර්ෂය (Year) *</label><input type="number" id="vYear" placeholder="උදා: 2018"></div>
+                    <div class="form-group full"><label>ධාවනය කර ඇති දුර (km) *</label><input type="number" id="vMileage" placeholder="උදා: 45000"></div>
                 </div>
+
+                <div class="dynamic-fields" id="formElectronicsFields">
+                    <div class="form-group"><label>උපකරණ වර්ගය *</label><select id="eType"><option value="Mobile Phone">Mobile Phone</option><option value="Laptop / Computer">Laptop / Computer</option><option value="TV / Audio">TV / Audio</option><option value="Refrigerator / Washing Machine">Fridge / Washing Machine</option><option value="AC / Fan">AC / Fan</option><option value="Other Electronic">Other Electronic</option></select></div>
+                    <div class="form-group"><label>මාදිලිය (Model / Brand) *</label><input type="text" id="eModel" placeholder="උදා: Samsung Galaxy A54"></div>
+                    <div class="form-group full"><label>මිලදී ගත් වර්ෂය *</label><input type="number" id="eYear" placeholder="උදා: 2023"></div>
+                </div>
+
+                <div class="form-group full"><label>දැන්වීමේ සිරස්තලය (Ad Title) *</label><input type="text" id="adTitle" required placeholder="උදා: Toyota Vitz 2018 හොඳම තත්ත්වයේ"></div>
+                <div class="form-group"><label>මිල (රුපියල් - Price) *</label><input type="number" id="adPrice" required placeholder="උදා: 6500000"></div>
+                <div class="form-group"><label>දිස්ත්‍රික්කය *</label><select id="adDistrict" required></select></div>
+                <div class="form-group"><label>නගරය / ප්‍රදේශය *</label><input type="text" id="adCity" required placeholder="උදා: අනුරාධපුර"></div>
+                <div class="form-group"><label>දුරකථන / WhatsApp අංකය *</label><input type="tel" id="adPhone" required placeholder="උදා: 0771234567"></div>
 
                 <div class="form-group full">
-                    <label for="inTitle">දැන්වීමේ ශීර්ෂය (Title) *</label>
-                    <input type="text" id="inTitle" placeholder="උදා: Toyota Vitz 2018 / බෞද්ධ ගොවි මනාලියක් / වෛද්‍ය ආධාර">
+                    <label>ඡායාරූප 4ක් දක්වා ඇතුළත් කරන්න:</label>
+                    <div class="photo-inputs">
+                        <div class="photo-slot">1. ප්‍රධාන:<input type="file" id="img1" accept="image/*"></div>
+                        <div class="photo-slot">2. පැති පෙනුම:<input type="file" id="img2" accept="image/*"></div>
+                        <div class="photo-slot">3. පිටුපස:<input type="file" id="img3" accept="image/*"></div>
+                        <div class="photo-slot">4. ඇතුළත:<input type="file" id="img4" accept="image/*"></div>
+                    </div>
                 </div>
 
-                <div class="form-group" id="boxPrice">
-                    <label for="inPrice">මිල (රුපියල්)</label>
-                    <input type="text" id="inPrice" placeholder="උදා: රු. 4,500,000">
-                </div>
-
-                <div class="form-group">
-                    <label for="inPhone">දුරකථන / WhatsApp අංකය *</label>
-                    <input type="tel" id="inPhone" placeholder="07XXXXXXXX">
-                </div>
+                <div class="form-group full"><label>අමතර විස්තර:</label><textarea id="adDesc" rows="3" placeholder="භාණ්ඩය පිළිබඳ විස්තර..."></textarea></div>
             </div>
 
-            <!-- මංගල යෝජනා විශේෂ කොටස -->
-            <div id="boxMatrimony" class="extra-box">
-                <h4>මංගල යෝජනා විස්තර (F / M යොමු අංකය ස්වයංක්‍රීයව ලැබේ)</h4>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="matGender">පාර්ශවය (අංකය සඳහා) *</label>
-                        <select id="matGender">
-                            <option value="F">මනාලියක් (Female - F අංකය)</option>
-                            <option value="M">මනාලයෙක් (Male - M අංකය)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="matAge">වයස සහ උස</label>
-                        <input type="text" id="matAge" placeholder="උදා: වයස 27, උස 5' 4&quot;">
-                    </div>
-                    <div class="form-group">
-                        <label for="matReligion">ආගම සහ කුලය</label>
-                        <input type="text" id="matReligion" placeholder="උදා: බෞද්ධ / ගොවි">
-                    </div>
-                    <div class="form-group">
-                        <label for="matJob">රැකියාව සහ අධ්‍යාපනය</label>
-                        <input type="text" id="matJob" placeholder="උදා: උපාධිධාරී ගුරුවරියක්">
-                    </div>
-                    <div class="form-group">
-                        <label for="matIncome">මාසික ආදායම් මට්ටම</label>
-                        <select id="matIncome">
-                            <option value="රු. 100,000 ට අඩු">රු. 100,000 ට අඩු</option>
-                            <option value="රු. 100,000 - 500,000 අතර">රු. 100,000 - 500,000 අතර</option>
-                            <option value="රු. 500,000 ට වැඩි">රු. 500,000 ට වැඩි</option>
-                            <option value="සඳහන් නොකරයි">සඳහන් නොකරයි</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="matBirth">උපන් ස්ථානය සහ වේලාව (කේන්දර සඳහා)</label>
-                        <input type="text" id="matBirth" placeholder="උදා: අනුරාධපුර, පෙ.ව. 08.15">
-                    </div>
-                    <div class="form-group full">
-                        <label for="matDoc">උප්පැන්න සහතික පිටපත / කේන්දර පිටපත (තහවුරු කිරීම සඳහා)</label>
-                        <input type="file" id="matDoc" accept="image/*,.pdf">
-                    </div>
+            <button type="submit" id="submitBtn" class="btn btn-post" style="width:100%; justify-content:center; padding:12px; font-size:1rem;">දැන්වීම යොමු කරන්න (Submit Ad)</button>
+        </form>
+
+        <div id="paymentStep" style="display:none;">
+            <div style="background:#dbeafe; color:#1e40af; padding:12px; border-radius:8px; font-weight:700; margin-bottom:10px; text-align:center;">
+                ✅ ඔබගේ දැන්වීම සාර්ථකව යොමු විය!<br>
+                <span style="font-size:1.1rem; color:#111827;">ඔබගේ දැන්වීම් අංකය (Ad No): <span id="generatedAdCode" style="background:#f59e0b; padding:2px 8px; border-radius:5px;"></span></span>
+            </div>
+
+            <div class="ref-alert">
+                ⚠️ වැදගත්: ඔබ කුමන ක්‍රමයකින් මුදල් ගෙව්වත්, ගෙවීම් විස්තරයේ (Reference / Remarks) හෝ රිසිට්පතේ ඔබගේ දැන්වීම් අංකය (<b id="refCodeHighlight"></b>) අනිවාර්යයෙන්ම සඳහන් කරන්න.
+            </div>
+
+            <div class="pay-card">
+                <h4>💳 1. බැංකු කාඩ්පතින් ගෙවීම (Visa / MasterCard - PayHere)</h4>
+                <p style="font-size:0.83rem; color:#4b5563; margin-bottom:8px;">ඔබගේ ක්‍රෙඩිට් හෝ ඩෙබිට් කාඩ්පත මගින් ක්ෂණිකව ගාස්තුව ගෙවන්න. Reference ලෙස ඔබගේ අංකය ස්වයංක්‍රීයව ඇතුළත් වේ.</p>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" class="btn btn-payhere" onclick="payWithPayHere('normal')">💳 සාමාන්‍ය දැන්වීමක් ගෙවන්න</button>
+                    <button type="button" class="btn btn-post" style="justify-content:center;" onclick="payWithPayHere('featured')">⭐ Top Ad ගෙවන්න</button>
                 </div>
             </div>
 
-            <!-- උදව් / සමාජ සේවා විශේෂ කොටස -->
-            <div id="boxHelp" class="extra-box">
-                <h4>උදව් / සමාජ සේවා වර්ගය (R / H යොමු අංකය ස්වයංක්‍රීයව ලැබේ)</h4>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="helpType">දැන්වීම් වර්ගය *</label>
-                        <select id="helpType">
-                            <option value="R">උදව් ඉල්ලීමක් (Request Help - R අංකය)</option>
-                            <option value="H">උදව් කිරීමක් / සමාජ සේවයක් (Helping / Social Service - H අංකය)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="helpAccount">ආධාර ගිණුම් විස්තර (ඇත්නම්)</label>
-                        <input type="text" id="helpAccount" placeholder="බැංකුව, ශාඛාව සහ ගිණුම් අංකය">
-                    </div>
-                </div>
+            <div class="pay-card">
+                <h4>🏦 2. ඔන්ලයින් බෑන්ක් ට්‍රාන්ස්ෆර් / බැංකු තැන්පතු</h4>
+                <p style="font-size:0.83rem; color:#4b5563;">පහත ගිණුමට Online Transfer කර Reference තීරුවට <b id="refCodeBank"></b> යොදන්න. නැතහොත් බැංකු රිසිට්පතේ එම අංකය ලියා WhatsApp කරන්න.</p>
+                <div class="bank-box" id="paymentBankDetails"></div>
+                <a id="waReceiptLink" href="#" target="_blank" class="btn btn-wa" style="width:100%; padding:11px; font-size:0.95rem;">
+                    📲 රිසිට්පත / Transfer Screenshot WhatsApp කරන්න
+                </a>
             </div>
 
-            <div class="form-group full">
-                <label for="inDesc">සම්පූර්ණ විස්තරය *</label>
-                <textarea id="inDesc" rows="4" placeholder="ඔබේ දැන්වීමේ සියලු විස්තර පැහැදිලිව සඳහන් කරන්න..."></textarea>
-            </div>
-
-            <div class="form-group full">
-                <label for="inImage">ඡායාරූපයක් එක් කරන්න (විකල්ප)</label>
-                <input type="file" id="inImage" accept="image/*">
-            </div>
-
-            <!-- ගාස්තු විස්තර පෙට්ටිය -->
-            <div id="feeBox" class="fee-box">
-                <div>දැන්වීම් ගාස්තුව: <span id="feeDisplay" class="fee-text">රු. 500</span></div>
-                <div id="bankBox" class="bank-details">
-                    <strong>ගෙවීම් කළ යුතු බැංකු ගිණුම:</strong><br>
-                    බැංකුව: <b>ලංකා බැංකුව (Bank of Ceylon) - අනුරාධපුර නගර ශාඛාව</b><br>
-                    ගිණුම් අංකය: <b>76747462</b><br>
-                    ගිණුම් හිමියා: <b>ඩබ්.එම්.ආර්.බී. විජේසිංහ</b><br>
-                    <small style="color:#1e40af;">* මුදල් තැන්පත් කළ රිසිට්පත ඔබට ලැබෙන යොමු අංකය සමඟ WhatsApp හරහා එවූ පසු දැන්වීම අනුමත කෙරේ.</small>
-                </div>
-            </div>
-
-            <button type="button" id="btnSubmitAd" class="btn">දැන්වීම ඉදිරිපත් කරන්න</button>
-        </div>
-    </div>
-
-    <!-- 3. ඇඩ්මින් පාලනය පිටුව -->
-    <div id="page-admin" class="page-section">
-        <div class="card">
-            <h2>ඇඩ්මින් පාලන පුවරුව (Admin Panel)</h2>
-            <p style="margin-bottom: 14px; color: #6b7280; font-size: 14px;">
-                අලුතින් ඇතුළත් කරන දැන්වීම් මෙහි <b>Pending</b> ලෙස දිස්වේ. <b>Approve කරන්න</b> බොත්තම එබූ සැණින් දැන්වීම වෙබ් අඩවියේ ප්‍රසිද්ධ වේ.
-            </p>
-            <div id="adminList"></div>
+            <button class="btn" style="width:100%; justify-content:center; margin-top:5px; background:#e5e7eb;" onclick="closeModal('postModal')">වසන්න (Close)</button>
         </div>
     </div>
 </div>
 
+<div class="modal" id="loginModal">
+    <div class="modal-box" style="max-width:400px;">
+        <div class="modal-header"><h3>🔒 Admin Login</h3><span class="close-modal" onclick="closeModal('loginModal')">&times;</span></div>
+        <form onsubmit="adminLogin(event)">
+            <div class="form-group"><label>Admin Email:</label><input type="email" id="adminEmail" required></div>
+            <div class="form-group"><label>Password:</label><input type="password" id="adminPassword" required></div>
+            <button type="submit" class="btn btn-post" style="width:100%; justify-content:center; padding:10px;">Login වන්න</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="bankSettingsModal">
+    <div class="modal-box" style="max-width:460px;">
+        <div class="modal-header"><h3>🏦 බැංකු, PayHere සහ ගාස්තු සැකසුම්</h3><span class="close-modal" onclick="closeModal('bankSettingsModal')">&times;</span></div>
+        <form onsubmit="saveBankSettings(event)">
+            <div class="form-grid">
+                <div class="form-group"><label>සාමාන්‍ය ගාස්තුව (Rs.):</label><input type="number" id="setAdFeeAmount" required placeholder="500"></div>
+                <div class="form-group"><label>Featured ගාස්තුව (Rs.):</label><input type="number" id="setFeaturedFeeAmount" required placeholder="1500"></div>
+            </div>
+            <div class="form-group"><label>PayHere Merchant ID (අනුමත වූ පසු දමන්න):</label><input type="text" id="setPayhereId" placeholder="උදා: 122XXXX"></div>
+            <div class="form-group"><label>බැංකුවේ නම:</label><input type="text" id="setBankName" required></div>
+            <div class="form-group"><label>ශාඛාව:</label><input type="text" id="setBranch" required></div>
+            <div class="form-group"><label>ගිණුම් හිමියාගේ නම:</label><input type="text" id="setAccName" required></div>
+            <div class="form-group"><label>ගිණුම් අංකය:</label><input type="text" id="setAccNo" required></div>
+            <div class="form-group"><label>Admin WhatsApp අංකය (94 සමඟ):</label><input type="text" id="setWhatsapp" required></div>
+            <button type="submit" class="btn btn-post" style="width:100%; justify-content:center; padding:10px;">සැකසුම් සුරකින්න</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="galleryModal">
+    <div class="modal-box" style="max-width:700px; text-align:center;">
+        <div class="modal-header"><h3 id="galleryTitle">ඡායාරූප</h3><span class="close-modal" onclick="closeModal('galleryModal')">&times;</span></div>
+        <img id="mainGalleryImg" class="gallery-img" src="" alt="Ad Photo">
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+</div>
+
 <footer>
-    &copy; 2026 CheapSite.lk | සියලුම හිමිකම් ඇවිරිණි.
+    <div class="footer-links">
+        <a href="./policies.html#terms">Terms & Conditions</a> |
+        <a href="./policies.html#privacy">Privacy Policy</a> |
+        <a href="./policies.html#refund">Refund Policy</a>
+    </div>
+    &copy; 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි.
 </footer>
 
-<script>
-(function() {
-    var ADMIN_WHATSAPP = "94700000000";
+<script type="text/javascript" src="https://www.payhere.lk/lib/payhere.js"></script>
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({ pageLanguage:'si', includedLanguages:'si,en,ta,hi,ar,zh-CN,ja,ko', layout:google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay:false }, 'google_translate_element');
+    }
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-    var CAT_INFO = {
-        vehicles:    { name: "වාහන (Vehicles)", fee: 500, feeText: "රු. 500" },
-        property:    { name: "ඉඩම් සහ නිවාස (Property)", fee: 500, feeText: "රු. 500" },
-        electronics: { name: "විදුලි උපකරණ / පරිගණක", fee: 200, feeText: "රු. 200" },
-        other:       { name: "අනෙකුත් දැන්වීම්", fee: 200, feeText: "රු. 200" },
-        matrimony:   { name: "මංගල යෝජනා (Matrimony)", fee: 1500, feeText: "රු. 1,500" },
-        help:        { name: "උදව් / සමාජ සේවා", fee: 0, feeText: "නොමිලේ (Free)" }
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, getDoc, setDoc, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+        authDomain: "wijesingheapp.firebaseapp.com",
+        databaseURL: "https://wijesingheapp-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "wijesingheapp",
+        storageBucket: "wijesingheapp.firebasestorage.app",
+        messagingSenderId: "791191649732",
+        appId: "1:791191649732:web:ffb77cbad39f61bd717891"
     };
 
-    var ADS_DATA = [
-        {
-            id: 1,
-            refCode: "AD-101",
-            category: "vehicles",
-            title: "Toyota Vitz 2018 Safety Edition",
-            district: "අනුරාධපුර",
-            price: "රු. 6,450,000",
-            phone: "0712345678",
-            desc: "පළමු අයිතිකරු, ඉතා හොඳ ධාවන තත්ත්වයේ පවතී. පරීක්ෂා කිරීමෙන් පසු මිල ගණන් සාකච්ඡා කළ හැක.",
-            feeText: "රු. 500",
-            status: "approved",
-            image: ""
-        },
-        {
-            id: 2,
-            refCode: "F-101",
-            category: "matrimony",
-            title: "බෞද්ධ ගොවි උපාධිධාරී මනාලියක්",
-            district: "කුරුණෑගල",
-            price: "",
-            phone: "0771234567",
-            desc: "වැදගත් පවුලක 1998 උපන් රජයේ ගුරුවරියක් සඳහා සුදුසු සහකරුවෙකු දෙමව්පියන් සොයයි.",
-            matrimony: {
-                gender: "F",
-                age: "වයස 28, උස 5' 3"",
-                religion: "බෞද්ධ / ගොවි",
-                job: "රජයේ ගුරුවරියක්",
-                income: "රු. 100,000 ට අඩු",
-                birth: "කුරුණෑගල, පෙ.ව. 06.30"
-            },
-            feeText: "රු. 1,500",
-            status: "approved",
-            image: ""
-        },
-        {
-            id: 3,
-            refCode: "H-101",
-            category: "help",
-            title: "පාසල් දරුවන් සඳහා නොමිලේ පොත්පත් බෙදාදීමේ වැඩසටහන",
-            district: "අනුරාධපුර",
-            price: "",
-            phone: "0759876543",
-            desc: "දුෂ්කර පාසල් දරුවන් 100 දෙනෙකු සඳහා අභ්‍යාස පොත් සහ පාසල් උපකරණ ලබා දීමට අප සූදානම්. අවශ්‍ය පාසල් අමතන්න.",
-            helpType: "H",
-            helpAccount: "",
-            feeText: "නොමිලේ (Free)",
-            status: "approved",
-            image: ""
-        }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const districts = [
+        "Ampara (අම්පාර)", "Anuradhapura (අනුරාධපුර)", "Badulla (බදුල්ල)", "Batticaloa (මඩකලපුව)",
+        "Colombo (කොළඹ)", "Galle (ගාල්ල)", "Gampaha (ගම්පහ)", "Hambantota (හම්බන්තොට)",
+        "Jaffna (යාපනය)", "Kalutara (කළුතර)", "Kandy (මහනුවර)", "Kegalle (කෑගල්ල)",
+        "Kilinochchi (කිලිනොච්චි)", "Kurunegala (කුරුණෑගල)", "Mannar (මන්නාරම)", "Matale (මාතලේ)",
+        "Matara (මාතර)", "Monaragala (මොණරාගල)", "Mullaitivu (මුලතිව්)", "Nuwara Eliya (නුවරඑළිය)",
+        "Polonnaruwa (පොළොන්නරුව)", "Puttalam (පුත්තලම)", "Ratnapura (රත්නපුර)", "Trincomalee (ත්‍රිකුණාමලය)", "Vavuniya (වවුනියාව)"
     ];
 
-    function loadStorage() {
-        try {
-            var raw = window.localStorage.getItem("cheapsite_github_v1");
-            if (raw) {
-                var parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    ADS_DATA = parsed;
-                }
-            } else {
-                window.localStorage.setItem("cheapsite_github_v1", JSON.stringify(ADS_DATA));
-            }
-        } catch (e) {}
-    }
+    let allAds = [];
+    let isAdmin = false;
+    let currentAdminTab = 'approved';
+    let lastSubmittedAd = null;
+    let bankSettings = {
+        adFeeAmount: 500,
+        featuredFeeAmount: 1500,
+        payhereMerchantId: "",
+        bankName: "Bank of Ceylon (BOC)",
+        branch: "Anuradhapura",
+        accName: "R.B. Wijesinghe",
+        accNo: "0000000000",
+        adminWhatsapp: "94770000000"
+    };
 
-    function saveStorage() {
-        try {
-            window.localStorage.setItem("cheapsite_github_v1", JSON.stringify(ADS_DATA));
-        } catch (e) {}
-    }
-
-    function openPage(pageName) {
-        var pages = ["browse", "post", "admin"];
-        for (var i = 0; i < pages.length; i++) {
-            var p = pages[i];
-            var sec = document.getElementById("page-" + p);
-            var btn = document.getElementById("btn-" + p);
-            if (p === pageName) {
-                sec.className = "page-section active";
-                btn.className = "nav-btn active";
-            } else {
-                sec.className = "page-section";
-                btn.className = "nav-btn";
-            }
-        }
-        if (pageName === "browse") showAds();
-        if (pageName === "admin") showAdmin();
-    }
-
-    function updateFormFields() {
-        var cat = document.getElementById("inCat").value;
-        var info = CAT_INFO[cat];
-
-        document.getElementById("boxMatrimony").className = (cat === "matrimony") ? "extra-box show" : "extra-box";
-        document.getElementById("boxHelp").className = (cat === "help") ? "extra-box show" : "extra-box";
-        document.getElementById("boxPrice").style.display = (cat === "matrimony" || cat === "help") ? "none" : "block";
-
-        var feeBox = document.getElementById("feeBox");
-        var feeDisplay = document.getElementById("feeDisplay");
-        var bankBox = document.getElementById("bankBox");
-
-        feeDisplay.textContent = info.feeText;
-        if (info.fee === 0) {
-            feeBox.className = "fee-box free";
-            bankBox.style.display = "none";
-        } else {
-            feeBox.className = "fee-box";
-            bankBox.style.display = "block";
-        }
-    }
-
-    function nextRefCode(cat, subType) {
-        var prefix = "AD";
-        if (cat === "matrimony") prefix = (subType === "M") ? "M" : "F";
-        if (cat === "help") prefix = (subType === "H") ? "H" : "R";
-
-        var count = 0;
-        for (var i = 0; i < ADS_DATA.length; i++) {
-            if (ADS_DATA[i].refCode && ADS_DATA[i].refCode.indexOf(prefix + "-") === 0) {
-                count++;
-            }
-        }
-        return prefix + "-" + (101 + count);
-    }
-
-    function completeSubmission(newAd, info) {
-        ADS_DATA.unshift(newAd);
-        saveStorage();
-
-        document.getElementById("inDistrict").value = "";
-        document.getElementById("inTitle").value = "";
-        document.getElementById("inPrice").value = "";
-        document.getElementById("inPhone").value = "";
-        document.getElementById("inDesc").value = "";
-        document.getElementById("matAge").value = "";
-        document.getElementById("matReligion").value = "";
-        document.getElementById("matJob").value = "";
-        document.getElementById("matBirth").value = "";
-        document.getElementById("helpAccount").value = "";
-        try { document.getElementById("inImage").value = ""; } catch (e) {}
-        try { document.getElementById("matDoc").value = ""; } catch (e) {}
-
-        var successDiv = document.getElementById("globalSuccess");
-        if (info.fee > 0) {
-            var waMsg = encodeURIComponent(
-                "CheapSite.lk නව දැන්වීමක්!
-යොමු අංකය: " + newAd.refCode + "
-අංශය: " + info.name + "
-ගාස්තුව: " + info.feeText + "
-මුදල් ගෙවූ රිසිට්පත මෙයට අමුණා එවමි."
-            );
-            var waLink = "https://wa.me/" + ADMIN_WHATSAPP + "?text=" + waMsg;
-            successDiv.innerHTML =
-                "<strong>✅ ඔබේ දැන්වීම සාර්ථකව ඇතුළත් විය! (යොමු අංකය: " + newAd.refCode + ")</strong><br>" +
-                "ගාස්තුව (<b>" + info.feeText + "</b>) බැංකු ගිණුමට ගෙවා රිසිට්පත WhatsApp කරන්න. ඇඩ්මින් අනුමත කළ පසු දැන්වීම පළ වේ.<br><br>" +
-                "<a href='" + waLink + "' target='_blank' class='btn-wa'>📲 WhatsApp හරහා රිසිට්පත එවන්න</a> " +
-                "<button type='button' id='goAdminBtn' class='btn btn-sm' style='margin-left:8px;'>Admin පුවරුවට යන්න (Approve කිරීමට)</button>";
-        } else {
-            successDiv.innerHTML =
-                "<strong>✅ ඔබේ නොමිලේ උදව්/සමාජ සේවා දැන්වීම ඇතුළත් විය! (යොමු අංකය: " + newAd.refCode + ")</strong><br>" +
-                "ඇඩ්මින් පරීක්ෂාවෙන් පසු මෙම දැන්වීම වෙබ් අඩවියේ දිස්වනු ඇත.<br><br>" +
-                "<button type='button' id='goAdminBtn' class='btn btn-sm'>Admin පුවරුවට යන්න (Approve කිරීමට)</button>";
-        }
-        successDiv.className = "alert-box alert-success show";
-        var goAdminBtn = document.getElementById("goAdminBtn");
-        if (goAdminBtn) {
-            goAdminBtn.addEventListener("click", function() { openPage("admin"); });
-        }
-        openPage("browse");
-    }
-
-    function saveNewAd() {
-        var errDiv = document.getElementById("postError");
-        errDiv.className = "alert-box alert-error";
-
-        var cat = document.getElementById("inCat").value;
-        var district = document.getElementById("inDistrict").value.trim();
-        var title = document.getElementById("inTitle").value.trim();
-        var price = document.getElementById("inPrice").value.trim();
-        var phone = document.getElementById("inPhone").value.trim();
-        var desc = document.getElementById("inDesc").value.trim();
-
-        if (!district || !title || !phone || !desc) {
-            errDiv.textContent = "⚠️ කරුණාකර දිස්ත්‍රික්කය, දැන්වීමේ ශීර්ෂය, දුරකථන අංකය සහ විස්තරය යන සියල්ල පුරවන්න.";
-            errDiv.className = "alert-box alert-error show";
-            return;
-        }
-
-        var info = CAT_INFO[cat];
-        var subType = "";
-        if (cat === "matrimony") subType = document.getElementById("matGender").value;
-        if (cat === "help") subType = document.getElementById("helpType").value;
-
-        var refCode = nextRefCode(cat, subType);
-        var docEl = document.getElementById("matDoc");
-        var docAttached = (cat === "matrimony" && docEl && docEl.files && docEl.files.length > 0);
-
-        var newAd = {
-            id: new Date().getTime(),
-            refCode: refCode,
-            category: cat,
-            title: title,
-            district: district,
-            price: price,
-            phone: phone,
-            desc: desc,
-            feeText: info.feeText,
-            status: "pending",
-            image: ""
-        };
-
-        if (cat === "matrimony") {
-            newAd.matrimony = {
-                gender: subType,
-                age: document.getElementById("matAge").value.trim(),
-                religion: document.getElementById("matReligion").value.trim(),
-                job: document.getElementById("matJob").value.trim(),
-                income: document.getElementById("matIncome").value,
-                birth: document.getElementById("matBirth").value.trim(),
-                docAttached: docAttached
-            };
-        }
-
-        if (cat === "help") {
-            newAd.helpType = subType;
-            newAd.helpAccount = document.getElementById("helpAccount").value.trim();
-        }
-
-        var imgEl = document.getElementById("inImage");
-        if (imgEl && imgEl.files && imgEl.files[0]) {
-            try {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    newAd.image = e.target.result;
-                    completeSubmission(newAd, info);
-                };
-                reader.onerror = function() {
-                    completeSubmission(newAd, info);
-                };
-                reader.readAsDataURL(imgEl.files[0]);
-                return;
-            } catch (err) {}
-        }
-
-        completeSubmission(newAd, info);
-    }
-
-    function showAds() {
-        var container = document.getElementById("adsList");
-        var filterCat = document.getElementById("filterCat").value;
-        var q = document.getElementById("searchBox").value.toLowerCase().trim();
-
-        var html = "";
-        var count = 0;
-
-        for (var i = 0; i < ADS_DATA.length; i++) {
-            var ad = ADS_DATA[i];
-            if (ad.status !== "approved") continue;
-            if (filterCat !== "all" && ad.category !== filterCat) continue;
-            if (q) {
-                var fullText = (ad.refCode + " " + ad.title + " " + ad.district + " " + ad.desc).toLowerCase();
-                if (fullText.indexOf(q) === -1) continue;
-            }
-
-            count++;
-            var cInfo = CAT_INFO[ad.category] || { name: ad.category };
-            var badgeCls = "badge";
-            if (ad.category === "matrimony") badgeCls = "badge mat";
-            if (ad.category === "help") badgeCls = "badge help";
-
-            var extraHtml = "";
-            if (ad.category === "matrimony" && ad.matrimony) {
-                var m = ad.matrimony;
-                extraHtml =
-                    "<div class='mat-info'>" +
-                        "<div><b>වයස/උස:</b> " + (m.age || "-") + " | <b>ආගම/කුලය:</b> " + (m.religion || "-") + "</div>" +
-                        "<div><b>රැකියාව:</b> " + (m.job || "-") + "</div>" +
-                        "<div><b>ආදායම් මට්ටම:</b> " + (m.income || "-") + "</div>" +
-                        "<div><b>උපන් විස්තර:</b> " + (m.birth || "-") + "</div>" +
-                    "</div>";
-            } else if (ad.category === "help" && ad.helpAccount) {
-                extraHtml = "<div class='mat-info' style='background:#ecfdf5;border-color:#a7f3d0;'><b>ගිණුම් විස්තර:</b> " + ad.helpAccount + "</div>";
-            }
-
-            var imgHtml = ad.image ? "<img src='" + ad.image + "' class='ad-img'>" : "";
-            var priceHtml = ad.price ? "<div class='ad-price'>" + ad.price + "</div>" : "";
-            var waMsg = encodeURIComponent("CheapSite.lk හි පළ වූ (" + ad.refCode + ") "" + ad.title + "" දැන්වීම සම්බන්ධව විමසීමකි.");
-            var phoneClean = ad.phone.replace(/[^0-9]/g, "").replace(/^0/, "94");
-
-            html +=
-                "<div class='ad-card'>" +
-                    "<div>" +
-                        "<div class='ad-top'>" +
-                            "<span class='" + badgeCls + "'>" + ad.refCode + "</span>" +
-                            "<span class='cat-name'>" + cInfo.name + "</span>" +
-                        "</div>" +
-                        imgHtml +
-                        "<div class='ad-content'>" +
-                            "<div class='ad-title'>" + ad.title + "</div>" +
-                            priceHtml +
-                            "<div class='ad-meta'>📍 " + ad.district + " | 📞 " + ad.phone + "</div>" +
-                            extraHtml +
-                            "<div class='ad-desc'>" + ad.desc + "</div>" +
-                        "</div>" +
-                    "</div>" +
-                    "<div class='ad-bottom'>" +
-                        "<a href='https://wa.me/" + phoneClean + "?text=" + waMsg + "' target='_blank' class='btn-wa'>WhatsApp අමතන්න</a>" +
-                    "</div>" +
-                "</div>";
-        }
-
-        if (count === 0) {
-            container.innerHTML = "<p style='grid-column:1/-1; text-align:center; padding:30px; color:#6b7280;'>දැනට පෙන්වීමට අනුමත දැන්වීම් නොමැත.</p>";
-        } else {
-            container.innerHTML = html;
-        }
-    }
-
-    function showAdmin() {
-        var list = document.getElementById("adminList");
-        if (ADS_DATA.length === 0) {
-            list.innerHTML = "<p>දැන්වීම් කිසිවක් නොමැත.</p>";
-            return;
-        }
-
-        var html = "";
-        for (var i = 0; i < ADS_DATA.length; i++) {
-            var ad = ADS_DATA[i];
-            var isLive = (ad.status === "approved");
-            var docNote = (ad.category === "matrimony" && ad.matrimony && ad.matrimony.docAttached)
-                ? "<span style='color:#059669; font-weight:bold;'>[උප්පැන්න/කේන්දර පිටපත අමුණා ඇත]</span>"
-                : "";
-            var cName = CAT_INFO[ad.category] ? CAT_INFO[ad.category].name : ad.category;
-
-            html +=
-                "<div class='admin-row'>" +
-                    "<div>" +
-                        "<strong>[" + ad.refCode + "] " + ad.title + "</strong> " +
-                        "<span class='pill " + (isLive ? "pill-approved" : "pill-pending") + "'>" +
-                            (isLive ? "අනුමතයි (Live)" : "අනුමැතියට (Pending)") +
-                        "</span>" +
-                        "<div style='font-size:13px; color:#6b7280; margin-top:4px;'>" +
-                            "අංශය: " + cName + " | ගාස්තුව: <b>" + ad.feeText + "</b> | දුරකථන: " + ad.phone + " " + docNote +
-                        "</div>" +
-                    "</div>" +
-                    "<div style='display:flex; gap:8px;'>" +
-                        (!isLive ? "<button type='button' class='btn btn-green btn-sm' data-approve='" + ad.id + "'>Approve කරන්න</button>" : "") +
-                        "<button type='button' class='btn btn-red btn-sm' data-delete='" + ad.id + "'>මකන්න</button>" +
-                    "</div>" +
-                "</div>";
-        }
-        list.innerHTML = html;
-    }
-
-    // Event Listeners
-    document.getElementById("btn-browse").addEventListener("click", function() { openPage("browse"); });
-    document.getElementById("btn-post").addEventListener("click", function() { openPage("post"); });
-    document.getElementById("btn-admin").addEventListener("click", function() { openPage("admin"); });
-    document.getElementById("filterCat").addEventListener("change", showAds);
-    document.getElementById("searchBox").addEventListener("input", showAds);
-    document.getElementById("inCat").addEventListener("change", updateFormFields);
-    document.getElementById("btnSubmitAd").addEventListener("click", saveNewAd);
-
-    document.getElementById("adminList").addEventListener("click", function(e) {
-        var approveId = e.target.getAttribute("data-approve");
-        var deleteId = e.target.getAttribute("data-delete");
-        if (approveId) {
-            for (var i = 0; i < ADS_DATA.length; i++) {
-                if (String(ADS_DATA[i].id) === String(approveId)) {
-                    ADS_DATA[i].status = "approved";
-                }
-            }
-            saveStorage();
-            showAdmin();
-            showAds();
-        } else if (deleteId) {
-            var nextList = [];
-            for (var j = 0; j < ADS_DATA.length; j++) {
-                if (String(ADS_DATA[j].id) !== String(deleteId)) {
-                    nextList.push(ADS_DATA[j]);
-                }
-            }
-            ADS_DATA = nextList;
-            saveStorage();
-            showAdmin();
-            showAds();
-        }
+    const fDistrict = document.getElementById('fDistrict');
+    const adDistrict = document.getElementById('adDistrict');
+    districts.forEach(d => {
+        fDistrict.innerHTML += `<option value="${d}">${d}</option>`;
+        adDistrict.innerHTML += `<option value="${d}">${d}</option>`;
     });
 
-    loadStorage();
-    updateFormFields();
-    showAds();
-    showAdmin();
-})();
+    onAuthStateChanged(auth, (user) => {
+        isAdmin = !!user;
+        document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
+        document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
+        if (!isAdmin) currentAdminTab = 'approved';
+        applyFilters();
+    });
+
+    async function loadBankSettings() {
+        try {
+            const snap = await getDoc(doc(db, "settings", "bankInfo"));
+            if (snap.exists()) bankSettings = { ...bankSettings, ...snap.data() };
+        } catch (e) { console.error(e); }
+    }
+
+    async function loadAds() {
+        try {
+            const q = query(collection(db, "ads"), orderBy("createdAt", "desc"));
+            const snapshot = await getDocs(q);
+            allAds = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            updatePendingCount();
+            applyFilters();
+        } catch (e) {
+            console.error(e);
+            document.getElementById('adsGrid').innerHTML = '<p style="grid-column:1/-1; text-align:center; color:red;">දත්ත ලබාගැනීමේ දෝෂයකි.</p>';
+        }
+    }
+
+    function updatePendingCount() {
+        document.getElementById('pendingCount').innerText = allAds.filter(a => a.status === 'pending').length;
+    }
+
+    async function generateAdCode(category) {
+        const prefixMap = { 'Vehicles': 'V', 'Property': 'L', 'Electronics': 'E', 'Other': 'O' };
+        const prefix = prefixMap[category] || 'O';
+        const counterRef = doc(db, "counters", "adCounters");
+        try {
+            const nextNum = await runTransaction(db, async (transaction) => {
+                const counterDoc = await transaction.get(counterRef);
+                let current = 1000;
+                if (counterDoc.exists() && counterDoc.data()[prefix]) {
+                    current = counterDoc.data()[prefix];
+                }
+                const updated = current + 1;
+                transaction.set(counterRef, { [prefix]: updated }, { merge: true });
+                return updated;
+            });
+            return `${prefix}-${nextNum}`;
+        } catch (e) {
+            return `${prefix}-${Math.floor(1001 + Math.random() * 8999)}`;
+        }
+    }
+
+    window.onFilterCategoryChange = () => {
+        const cat = document.getElementById('fCategory').value;
+        document.getElementById('vehicleFilters').style.display = cat === 'Vehicles' ? 'grid' : 'none';
+        document.getElementById('electronicsFilters').style.display = cat === 'Electronics' ? 'grid' : 'none';
+        applyFilters();
+    };
+
+    window.onFormCategoryChange = () => {
+        const cat = document.getElementById('adCategory').value;
+        document.getElementById('formVehicleFields').style.display = cat === 'Vehicles' ? 'grid' : 'none';
+        document.getElementById('formElectronicsFields').style.display = cat === 'Electronics' ? 'grid' : 'none';
+    };
+
+    window.resetFilters = () => {
+        ['fKeyword','fMaxPrice','fvType','fvMake','fvModel','fvYear','fvMaxMileage','feType','feModel','feYear'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('fCategory').value = 'all';
+        document.getElementById('fDistrict').value = 'all';
+        onFilterCategoryChange();
+    };
+
+    window.applyFilters = () => {
+        const kw = document.getElementById('fKeyword').value.toLowerCase();
+        const cat = document.getElementById('fCategory').value;
+        const dist = document.getElementById('fDistrict').value;
+        const maxPrice = Number(document.getElementById('fMaxPrice').value);
+
+        const vType = document.getElementById('fvType').value;
+        const vMake = document.getElementById('fvMake').value.toLowerCase();
+        const vModel = document.getElementById('fvModel').value.toLowerCase();
+        const vYear = Number(document.getElementById('fvYear').value);
+        const vMaxMileage = Number(document.getElementById('fvMaxMileage').value);
+
+        const eType = document.getElementById('feType').value;
+        const eModel = document.getElementById('feModel').value.toLowerCase();
+        const eYear = Number(document.getElementById('feYear').value);
+
+        let filtered = allAds.filter(ad => {
+            if (isAdmin && currentAdminTab === 'pending') {
+                if (ad.status !== 'pending') return false;
+            } else {
+                if (ad.status !== 'approved') return false;
+            }
+
+            const textMatch = (ad.adCode || '').toLowerCase().includes(kw) ||
+                              (ad.title || '').toLowerCase().includes(kw) ||
+                              (ad.desc || '').toLowerCase().includes(kw) ||
+                              (ad.city || '').toLowerCase().includes(kw) ||
+                              (ad.vMake || '').toLowerCase().includes(kw) ||
+                              (ad.vModel || '').toLowerCase().includes(kw) ||
+                              (ad.eModel || '').toLowerCase().includes(kw);
+            if (!textMatch) return false;
+            if (cat !== 'all' && ad.category !== cat) return false;
+            if (dist !== 'all' && ad.district !== dist) return false;
+            if (maxPrice > 0 && Number(ad.price) > maxPrice) return false;
+
+            if (cat === 'Vehicles') {
+                if (vType && ad.vType !== vType) return false;
+                if (vMake && !(ad.vMake || '').toLowerCase().includes(vMake)) return false;
+                if (vModel && !(ad.vModel || '').toLowerCase().includes(vModel)) return false;
+                if (vYear > 0 && Number(ad.vYear) !== vYear) return false;
+                if (vMaxMileage > 0 && Number(ad.vMileage) > vMaxMileage) return false;
+            }
+            if (cat === 'Electronics') {
+                if (eType && ad.eType !== eType) return false;
+                if (eModel && !(ad.eModel || '').toLowerCase().includes(eModel)) return false;
+                if (eYear > 0 && Number(ad.eYear) !== eYear) return false;
+            }
+            return true;
+        });
+
+        filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        renderAds(filtered);
+    };
+
+    function renderAds(list) {
+        const grid = document.getElementById('adsGrid');
+        document.getElementById('gridHeading').innerText = (isAdmin && currentAdminTab === 'pending')
+            ? `⏳ අනුමැතිය බලාපොරොත්තුවෙන් ඇති දැන්වීම් (${list.length})`
+            : `📢 නවතම දැන්වීම් (${list.length})`;
+
+        if (list.length === 0) {
+            grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:30px; color:#6b7280;">ගැලපෙන දැන්වීම් කිසිවක් හමු නොවීය.</p>';
+            return;
+        }
+
+        grid.innerHTML = '';
+        list.forEach(ad => {
+            const imgs = (ad.images && ad.images.length > 0) ? ad.images : ['https://via.placeholder.com/400x250?text=CheapSite.lk'];
+            const codeDisplay = ad.adCode || ad.id.substring(0,6).toUpperCase();
+            let specsHtml = '';
+            if (ad.category === 'Vehicles') {
+                if (ad.vType) specsHtml += `<span class="spec-tag">🚘 ${ad.vType}</span>`;
+                if (ad.vMake || ad.vModel) specsHtml += `<span class="spec-tag">${ad.vMake || ''} ${ad.vModel || ''}</span>`;
+                if (ad.vYear) specsHtml += `<span class="spec-tag">📅 ${ad.vYear}</span>`;
+                if (ad.vMileage) specsHtml += `<span class="spec-tag">🛣️ ${Number(ad.vMileage).toLocaleString()} km</span>`;
+            } else if (ad.category === 'Electronics') {
+                if (ad.eType) specsHtml += `<span class="spec-tag">🔌 ${ad.eType}</span>`;
+                if (ad.eModel) specsHtml += `<span class="spec-tag">${ad.eModel}</span>`;
+                if (ad.eYear) specsHtml += `<span class="spec-tag">📅 ${ad.eYear}</span>`;
+            }
+
+            let cleanPhone = (ad.phone || '').replace(/[^0-9]/g, '');
+            if (cleanPhone.startsWith('0')) cleanPhone = '94' + cleanPhone.substring(1);
+            const waText = encodeURIComponent(`ආයුබෝවන්! CheapSite.lk හි [${codeDisplay}] "${ad.title}" (රු. ${Number(ad.price).toLocaleString()}) දැන්වීම ගැන විමසීමට කැමතියි.`);
+
+            const card = document.createElement('div');
+            card.className = `ad-card ${ad.featured ? 'featured' : ''}`;
+            card.innerHTML = `
+                ${ad.featured ? '<div class="badge-featured">⭐ FEATURED</div>' : ''}
+                ${ad.status === 'pending' ? '<div class="badge-pending">PENDING</div>' : ''}
+                <div class="ad-img-wrap" onclick='openGallery(${JSON.stringify(imgs)}, "${ad.title.replace(/"/g, '&quot;')}")'>
+                    <img src="${imgs[0]}" class="ad-img" alt="${ad.title}">
+                    ${imgs.length > 1 ? `<span class="photo-count">📷 ${imgs.length}</span>` : ''}
+                </div>
+                <div class="ad-body">
+                    <div>
+                        <div class="ad-meta-top">
+                            <span class="badge-id">🔖 ${codeDisplay}</span>
+                            <span>${ad.category} • ${ad.district ? ad.district.split(' ')[0] : ''}</span>
+                        </div>
+                        <div class="ad-title">${ad.title}</div>
+                        <div class="ad-price">රු. ${Number(ad.price).toLocaleString()}</div>
+                        <div class="specs-box">${specsHtml}</div>
+                        <div class="ad-loc">📍 ${ad.city || ''} ${ad.district ? '- ' + ad.district : ''}</div>
+                        <div class="ad-desc">${ad.desc || ''}</div>
+                    </div>
+                    <div>
+                        <div class="contact-btns">
+                            <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" class="btn btn-wa">WhatsApp</a>
+                            <a href="tel:${ad.phone}" class="btn btn-call">📞 Call</a>
+                            <button class="btn btn-share" onclick="shareAd('${codeDisplay}', '${ad.title.replace(/'/g, "\'")}', '${ad.price}')" title="Share">🔗</button>
+                        </div>
+                        ${isAdmin ? `
+                        <div class="admin-controls">
+                            ${ad.status === 'pending' ? `<button style="background:#10b981;" onclick="approveAd('${ad.id}')">✅ Approve</button>` : ''}
+                            <button style="background:#f59e0b; color:#111827;" onclick="toggleFeatured('${ad.id}', ${!ad.featured})">${ad.featured ? '☆ Unfeature' : '⭐ Make Top'}</button>
+                            <button style="background:#ef4444;" onclick="deleteAd('${ad.id}')">🗑️ Delete</button>
+                        </div>` : ''}
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function compressImage(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_W = 800;
+                    const scale = MAX_W / img.width;
+                    canvas.width = img.width > MAX_W ? MAX_W : img.width;
+                    canvas.height = img.width > MAX_W ? img.height * scale : img.height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.7));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    window.submitAd = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerText = "දැන්වීම් අංකය සකසමින් යොමු කරයි...";
+
+        try {
+            const images = [];
+            for (let i = 1; i <= 4; i++) {
+                const inp = document.getElementById('img' + i);
+                if (inp.files && inp.files[0]) images.push(await compressImage(inp.files[0]));
+            }
+
+            const category = document.getElementById('adCategory').value;
+            const adCode = await generateAdCode(category);
+            const title = document.getElementById('adTitle').value;
+            const price = Number(document.getElementById('adPrice').value);
+            const district = document.getElementById('adDistrict').value;
+            const city = document.getElementById('adCity').value;
+            const phone = document.getElementById('adPhone').value;
+            const desc = document.getElementById('adDesc').value;
+
+            const adData = {
+                adCode, category, title, price, district, city, phone, desc, images,
+                status: 'pending', featured: false, createdAt: serverTimestamp()
+            };
+
+            if (category === 'Vehicles') {
+                adData.vType = document.getElementById('vType').value;
+                adData.vMake = document.getElementById('vMake').value;
+                adData.vModel = document.getElementById('vModel').value;
+                adData.vYear = Number(document.getElementById('vYear').value);
+                adData.vMileage = Number(document.getElementById('vMileage').value);
+            } else if (category === 'Electronics') {
+                adData.eType = document.getElementById('eType').value;
+                adData.eModel = document.getElementById('eModel').value;
+                adData.eYear = Number(document.getElementById('eYear').value);
+            }
+
+            const docRef = await addDoc(collection(db, "ads"), adData);
+            lastSubmittedAd = { docId: docRef.id, ...adData };
+
+            document.getElementById('adForm').style.display = 'none';
+            document.getElementById('paymentStep').style.display = 'block';
+            document.getElementById('generatedAdCode').innerText = adCode;
+            document.getElementById('refCodeHighlight').innerText = adCode;
+            document.getElementById('refCodeBank').innerText = adCode;
+
+            document.getElementById('paymentBankDetails').innerHTML = `
+                <div class="bank-row"><span>Reference (අනිවාර්යයි):</span><b style="color:#d97706;">${adCode}</b></div>
+                <div class="bank-row"><span>සාමාන්‍ය ගාස්තුව:</span><b>රු. ${Number(bankSettings.adFeeAmount).toLocaleString()}</b></div>
+                <div class="bank-row"><span>Top Featured ගාස්තුව:</span><b>රු. ${Number(bankSettings.featuredFeeAmount).toLocaleString()}</b></div>
+                <div class="bank-row"><span>බැංකුව:</span><b>${bankSettings.bankName} (${bankSettings.branch})</b></div>
+                <div class="bank-row"><span>ගිණුම් නම:</span><b>${bankSettings.accName}</b></div>
+                <div class="bank-row"><span>ගිණුම් අංකය:</span><b>${bankSettings.accNo}</b></div>
+            `;
+
+            const receiptMsg = encodeURIComponent(`ආයුබෝවන්! CheapSite.lk දැන්වීම් අංකය: ${adCode} ("${title}") සඳහා ගෙවීම් සිදු කළා. Reference: ${adCode}. රිසිට්පත මෙය සමඟ එවමි.`);
+            document.getElementById('waReceiptLink').href = `https://wa.me/${bankSettings.adminWhatsapp}?text=${receiptMsg}`;
+
+            await loadAds();
+        } catch (err) {
+            alert("දෝෂයකි: " + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "දැන්වීම යොමු කරන්න (Submit Ad)";
+        }
+    };
+
+    window.payWithPayHere = (type) => {
+        if (!lastSubmittedAd) return;
+        if (!bankSettings.payhereMerchantId) {
+            alert("⚠️ PayHere Online Card Payment පහසුකම දැනට අනුමැතිය සඳහා යොමු කර ඇත. කරුණාකර පහත ඇති Online Bank Transfer හෝ බැංකු තැන්පතු ක්‍රමය භාවිතා කර Reference ලෙස " + lastSubmittedAd.adCode + " ඇතුළත් කරන්න.");
+            return;
+        }
+        const amount = type === 'featured' ? Number(bankSettings.featuredFeeAmount) : Number(bankSettings.adFeeAmount);
+        const payment = {
+            sandbox: false,
+            merchant_id: bankSettings.payhereMerchantId,
+            return_url: window.location.href,
+            cancel_url: window.location.href,
+            notify_url: window.location.href,
+            order_id: lastSubmittedAd.adCode,
+            items: `CheapSite.lk Ad (${lastSubmittedAd.adCode}) - ${type.toUpperCase()}`,
+            amount: amount.toFixed(2),
+            currency: "LKR",
+            first_name: "Customer",
+            last_name: lastSubmittedAd.adCode,
+            email: "customer@cheapsite.lk",
+            phone: lastSubmittedAd.phone,
+            address: lastSubmittedAd.city,
+            city: lastSubmittedAd.city,
+            country: "Sri Lanka"
+        };
+        payhere.onCompleted = async function onCompleted(orderId) {
+            alert("✅ ගෙවීම සාර්ථකයි! Reference අංකය: " + orderId + ". ඔබගේ දැන්වීම ඉක්මනින් ප්‍රසිද්ධ වනු ඇත.");
+            await updateDoc(doc(db, "ads", lastSubmittedAd.docId), { paymentStatus: 'paid_card', featured: type === 'featured' });
+            closeModal('postModal');
+            loadAds();
+        };
+        payhere.onDismissed = function onDismissed() { alert("ගෙවීම අවලංගු කරන ලදී."); };
+        payhere.onError = function onError(error) { alert("PayHere දෝෂයකි: " + error); };
+        payhere.startPayment(payment);
+    };
+
+    window.adminLogin = async (e) => {
+        e.preventDefault();
+        try {
+            await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
+            closeModal('loginModal');
+        } catch (err) { alert("Login අසාර්ථකයි! Email හෝ Password වැරදියි."); }
+    };
+
+    window.adminLogout = async () => { await signOut(auth); };
+
+    window.switchAdminTab = (tab) => {
+        currentAdminTab = tab;
+        document.getElementById('tabApproved').classList.toggle('active', tab === 'approved');
+        document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
+        applyFilters();
+    };
+
+    window.approveAd = async (id) => {
+        try {
+            await updateDoc(doc(db, "ads", id), { status: 'approved' });
+            alert("✅ දැන්වීම අනුමත කළා!");
+            await loadAds();
+        } catch (err) { alert("❌ දෝෂයක්: " + err.message); }
+    };
+
+    window.toggleFeatured = async (id, current) => {
+        try {
+            await updateDoc(doc(db, "ads", id), { featured: current });
+            await loadAds();
+        } catch (err) { alert("❌ දෝෂයක්: " + err.message); }
+    };
+
+    window.deleteAd = async (id) => {
+        if (confirm("මෙම දැන්වීම මකා දැමීමට විශ්වාසද?")) {
+            try {
+                await deleteDoc(doc(db, "ads", id));
+                await loadAds();
+            } catch (err) { alert("❌ දෝෂයක්: " + err.message); }
+        }
+    };
+
+    window.openBankSettingsModal = () => {
+        document.getElementById('setAdFeeAmount').value = bankSettings.adFeeAmount;
+        document.getElementById('setFeaturedFeeAmount').value = bankSettings.featuredFeeAmount;
+        document.getElementById('setPayhereId').value = bankSettings.payhereMerchantId || "";
+        document.getElementById('setBankName').value = bankSettings.bankName;
+        document.getElementById('setBranch').value = bankSettings.branch;
+        document.getElementById('setAccName').value = bankSettings.accName;
+        document.getElementById('setAccNo').value = bankSettings.accNo;
+        document.getElementById('setWhatsapp').value = bankSettings.adminWhatsapp;
+        document.getElementById('bankSettingsModal').style.display = 'flex';
+    };
+
+    window.saveBankSettings = async (e) => {
+        e.preventDefault();
+        const newSettings = {
+            adFeeAmount: Number(document.getElementById('setAdFeeAmount').value),
+            featuredFeeAmount: Number(document.getElementById('setFeaturedFeeAmount').value),
+            payhereMerchantId: document.getElementById('setPayhereId').value.trim(),
+            bankName: document.getElementById('setBankName').value,
+            branch: document.getElementById('setBranch').value,
+            accName: document.getElementById('setAccName').value,
+            accNo: document.getElementById('setAccNo').value,
+            adminWhatsapp: document.getElementById('setWhatsapp').value.replace(/[^0-9]/g, '')
+        };
+        try {
+            await setDoc(doc(db, "settings", "bankInfo"), newSettings);
+            bankSettings = newSettings;
+            alert("✅ සැකසුම් සාර්ථකව සුරැකිණි!");
+            closeModal('bankSettingsModal');
+        } catch (err) { alert("සුරැකීමේ දෝෂයකි: " + err.message); }
+    };
+
+    window.openPostModal = () => {
+        document.getElementById('adForm').reset();
+        document.getElementById('adForm').style.display = 'block';
+        document.getElementById('paymentStep').style.display = 'none';
+        onFormCategoryChange();
+        document.getElementById('postModal').style.display = 'flex';
+    };
+
+    window.openLoginModal = () => { document.getElementById('loginModal').style.display = 'flex'; };
+    window.closeModal = (id) => { document.getElementById(id).style.display = 'none'; };
+
+    window.openGallery = (imgs, title) => {
+        document.getElementById('galleryTitle').innerText = title;
+        const mainImg = document.getElementById('mainGalleryImg');
+        const thumbs = document.getElementById('galleryThumbs');
+        mainImg.src = imgs[0];
+        thumbs.innerHTML = '';
+        imgs.forEach((src, idx) => {
+            const t = document.createElement('img');
+            t.src = src;
+            if (idx === 0) t.classList.add('active');
+            t.onclick = () => {
+                mainImg.src = src;
+                thumbs.querySelectorAll('img').forEach(i => i.classList.remove('active'));
+                t.classList.add('active');
+            };
+            thumbs.appendChild(t);
+        });
+        document.getElementById('galleryModal').style.display = 'flex';
+    };
+
+    window.shareAd = (code, title, price) => {
+        const text = `[${code}] ${title} - රු. ${Number(price).toLocaleString()} | CheapSite.lk: ${window.location.href}`;
+        if (navigator.share) navigator.share({ title: 'CheapSite.lk', text, url: window.location.href });
+        else { navigator.clipboard.writeText(text); alert("දැන්වීමේ සබැඳිය (Link) Copy විය!"); }
+    };
+
+    loadBankSettings().then(() => loadAds());
 </script>
 </body>
 </html>
