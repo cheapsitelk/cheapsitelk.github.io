@@ -92,6 +92,32 @@
             align-items: center;
         }
 
+        .pkg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .pkg-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .pkg-card:hover {
+            border-color: #0b4db8;
+            background: #eff6ff;
+        }
+        .pkg-card.selected {
+            border-color: #15803d;
+            background: #ecfdf5;
+        }
+        .pkg-title { font-weight: 700; font-size: 0.92rem; color: #0f172a; margin-bottom: 3px; }
+        .pkg-price { font-weight: 800; font-size: 1.05rem; color: #15803d; margin-bottom: 4px; }
+        .pkg-desc { font-size: 0.78rem; color: #475569; }
+
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -235,7 +261,7 @@
 <header class="top-header">
     <a href="index.html" class="logo-area">CheapSite.lk</a>
     <div class="top-actions">
-        <a href="#customArtBox" class="btn btn-green">🎨 Custom නිර්මාණ ඇණවුමක් (රු. 1,000 සිට)</a>
+        <a href="#customArtBox" class="btn btn-green">🎨 නිර්මාණ පැකේජ් (රු. 300 සිට)</a>
         <a href="#sellArtBox" class="btn btn-yellow">➕ නිර්මාණයක් විකිණීමට දමන්න (10% කොමිස්)</a>
         <a href="#adminBox" class="btn btn-dark">🔒 Admin</a>
     </div>
@@ -256,9 +282,9 @@
 
     <div class="hero-card">
         <h1>🎨 CheapSite නිර්මාණ සහ මාධ්‍ය අලෙවිය (Art & Media)</h1>
-        <p>ඩිජිටල් චිත්‍ර, Logo සහ ග්‍රැෆික් ඩිසයින්, වීඩියෝ ඇනිමේෂන් සහ අත්කම් නිර්මාණ මිලදී ගන්න. ඔබේ නිර්මාණ මෙහි <strong>10% කොමිස්</strong> පදනම මත අලෙවි කර 90% ක ආදායමක් ඔබේ අතටම ලබා ගන්න.</p>
+        <p>පොඩි Photo Edit එකක සිට වෘත්තීය Logo සහ Video නිර්මාණ දක්වා ඔබට ගැළපෙන <strong>පැකේජය (රු. 300 සිට)</strong> තෝරාගන්න. ඔබේ නිර්මාණ මෙහි <strong>10% කොමිස්</strong> පදනම මත අලෙවි කර 90% ක ආදායමක් ඔබේ අතටම ලබා ගන්න.</p>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="#customArtBox" class="btn btn-green">🖌️ ඔබට අවශ්‍ය නිර්මාණයක් සාදවා ගන්න (රු. 1,000 සිට)</a>
+            <a href="#customArtBox" class="btn btn-green">📦 නිර්මාණ පැකේජ් බලන්න (රු. 300 සිට)</a>
             <a href="#sellArtBox" class="btn btn-yellow">🚀 ඔබේ නිර්මාණයක් විකුණන්න (10% කොමිස්)</a>
         </div>
     </div>
@@ -298,32 +324,57 @@
         <a href="#top" class="btn btn-blue" onclick="saveAdminSettings()">💾 සැකසුම් සුරකින්න</a>
     </div>
 
-    <!-- BOX 2: CUSTOM ART / DESIGN ORDER SERVICE -->
+    <!-- BOX 2: PACKAGE-BASED CUSTOM ART ORDER SERVICE -->
     <div class="panel-box" id="customArtBox">
         <h3>
-            <span>🎨 Custom නිර්මාණයක් සාදවා ගැනීමේ ඇණවුම (රු. 1,000 සිට)</span>
+            <span>📦 නිර්මාණ පැකේජ් තෝරාගැනීම (Custom Design Packages)</span>
             <a href="#top" class="btn btn-red">✖ වසන්න</a>
         </h3>
         <p style="font-size:0.86rem; color:#334155; margin-bottom:10px;">
-            ඔබේ ව්‍යාපාරයට Logo එකක්, YouTube Thumbnail එකක්, Facebook Post එකක්, AI චිත්‍රයක් හෝ Intro වීඩියෝවක් අප ලවා නිර්මාණය කර ගන්න.
+            ඔබේ අවශ්‍යතාවයට ගැළපෙන පැකේජය මත ක්ලික් කර තෝරාගන්න (පොඩි වැඩ වලට අඩුම ගාස්තු):
         </p>
+
+        <!-- 4 Clickable Packages -->
+        <div class="pkg-grid">
+            <div class="pkg-card selected" id="pkgCard1" onclick="selectPackage('Package 1: පොඩි සංස්කරණ / Photo Edit', 300, 'pkgCard1')">
+                <div class="pkg-title">✨ Package 1: Simple Edit</div>
+                <div class="pkg-price">රු. 300 සිට</div>
+                <div class="pkg-desc">පින්තූර පසුබිම් ඉවත් කිරීම (BG Remove), පාට සැකසීම, පොඩි වචන එකතු කිරීම්.</div>
+            </div>
+            <div class="pkg-card" id="pkgCard2" onclick="selectPackage('Package 2: Social Media Post / Thumbnail', 500, 'pkgCard2')">
+                <div class="pkg-title">📱 Package 2: Post / Cover</div>
+                <div class="pkg-price">රු. 500 සිට</div>
+                <div class="pkg-desc">Facebook / WhatsApp Post, YouTube Thumbnail, ව්‍යාපාරික දැන්වීම්.</div>
+            </div>
+            <div class="pkg-card" id="pkgCard3" onclick="selectPackage('Package 3: Logo / AI Portrait Art', 1500, 'pkgCard3')">
+                <div class="pkg-title">🎨 Package 3: Logo / AI Art</div>
+                <div class="pkg-price">රු. 1,500 සිට</div>
+                <div class="pkg-desc">ව්‍යාපාරික ලාංඡන (Logo), AI ඩිජිටල් චිත්‍ර, බැනර් සහ පොත් පිටකවර.</div>
+            </div>
+            <div class="pkg-card" id="pkgCard4" onclick="selectPackage('Package 4: Video Intro / Animation', 2000, 'pkgCard4')">
+                <div class="pkg-title">🎬 Package 4: Video / Intro</div>
+                <div class="pkg-price">රු. 2,000 සිට</div>
+                <div class="pkg-desc">YouTube Intro වීඩියෝ, Promo Reels, ඇනිමේෂන් දැන්වීම්.</div>
+            </div>
+        </div>
+
         <div class="form-grid">
             <div class="form-group">
                 <label>ඔබේ නම *</label>
                 <input type="text" id="custName" placeholder="පාරිභෝගිකයාගේ නම" oninput="updateLiveLinks()">
             </div>
             <div class="form-group">
-                <label>නිර්මාණ වර්ගය *</label>
-                <select id="custType" onchange="updateLiveLinks()">
-                    <option value="Logo / Brand Design (රු. 1,500 සිට)">Logo / Brand Design (රු. 1,500 සිට)</option>
-                    <option value="Social Media Post / Thumbnail (රු. 1,000 සිට)">Social Media Post / Thumbnail (රු. 1,000 සිට)</option>
-                    <option value="AI Digital Portrait / Art (රු. 1,200 සිට)">AI Digital Portrait / Art (රු. 1,200 සිට)</option>
-                    <option value="Video Intro / Animation (රු. 2,000 සිට)">Video Intro / Animation (රු. 2,000 සිට)</option>
+                <label>තෝරාගත් පැකේජය *</label>
+                <select id="custType" onchange="onPackageDropdownChange()">
+                    <option value="Package 1: පොඩි සංස්කරණ / Photo Edit (රු. 300 සිට)" data-price="300">Package 1: පොඩි සංස්කරණ / Photo Edit (රු. 300 සිට)</option>
+                    <option value="Package 2: Social Media Post / Thumbnail (රු. 500 සිට)" data-price="500">Package 2: Social Media Post / Thumbnail (රු. 500 සිට)</option>
+                    <option value="Package 3: Logo / AI Portrait Art (රු. 1,500 සිට)" data-price="1500">Package 3: Logo / AI Portrait Art (රු. 1,500 සිට)</option>
+                    <option value="Package 4: Video Intro / Animation (රු. 2,000 සිට)" data-price="2000">Package 4: Video Intro / Animation (රු. 2,000 සිට)</option>
                 </select>
             </div>
             <div class="form-group">
-                <label>ඔබේ ඇස්තමේන්තු මුදල (Budget Rs.)</label>
-                <input type="number" id="custBudget" value="1500" oninput="updateLiveLinks()">
+                <label>ආරම්භක ඇස්තමේන්තු මිල (Rs.)</label>
+                <input type="number" id="custBudget" value="300" oninput="updateLiveLinks()">
             </div>
         </div>
         <div class="form-group">
@@ -331,7 +382,7 @@
             <textarea id="custDesc" rows="3" placeholder="ඔබට අවශ්‍ය වර්ණ, වචන හෝ විශේෂ අදහස් මෙතැන ලියන්න..." oninput="updateLiveLinks()"></textarea>
         </div>
         <a id="waCustomArtLink" href="https://wa.me/94700000000" target="_blank" class="btn btn-whatsapp">
-            💬 WhatsApp හරහා ඇණවුම යොමු කරන්න
+            💬 තෝරාගත් පැකේජය WhatsApp හරහා ඇණවුම් කරන්න
         </a>
     </div>
 
@@ -570,6 +621,40 @@
         document.getElementById("cfgCardUrl").value = config.cardUrl || "";
     }
 
+    function selectPackage(pkgName, price, cardId) {
+        var cards = document.querySelectorAll(".pkg-card");
+        for (var i = 0; i < cards.length; i++) {
+            cards[i].classList.remove("selected");
+        }
+        document.getElementById(cardId).classList.add("selected");
+
+        var sel = document.getElementById("custType");
+        for (var j = 0; j < sel.options.length; j++) {
+            if (sel.options[j].value.indexOf(pkgName) !== -1) {
+                sel.selectedIndex = j;
+                break;
+            }
+        }
+        document.getElementById("custBudget").value = price;
+        updateLiveLinks();
+    }
+
+    function onPackageDropdownChange() {
+        var sel = document.getElementById("custType");
+        var opt = sel.options[sel.selectedIndex];
+        var price = opt.getAttribute("data-price") || 300;
+        document.getElementById("custBudget").value = price;
+
+        var cards = document.querySelectorAll(".pkg-card");
+        for (var i = 0; i < cards.length; i++) {
+            cards[i].classList.remove("selected");
+        }
+        var targetCard = document.getElementById("pkgCard" + (sel.selectedIndex + 1));
+        if (targetCard) targetCard.classList.add("selected");
+
+        updateLiveLinks();
+    }
+
     function updateCommissionPreview() {
         var price = parseFloat(document.getElementById("newArtPrice").value) || 0;
         var comm = Math.round(price * 0.10);
@@ -597,12 +682,12 @@
         var cardMsg = "💳 *CheapSite.lk - නිර්මාණයක් මිලදී ගැනීම (කාඩ්පත් ගෙවීම)*\n\n🎨 නිර්මාණය: " + selectedArt.code + " - " + selectedArt.title + "\n💰 මුදල: රු. " + selectedArt.price + "\n👤 නම: " + holder + "\n\nකරුණාකර සම්පූර්ණ නිර්මාණ ගොනුව (File/Link) එවන්න.";
         document.getElementById("waCardLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(cardMsg);
 
-        // 3. Custom Art Order Link
+        // 3. Custom Art Package Order Link
         var cName = document.getElementById("custName").value.trim() || "පාරිභෝගිකයා";
         var cType = document.getElementById("custType").value;
-        var cBud = document.getElementById("custBudget").value || "1500";
+        var cBud = document.getElementById("custBudget").value || "300";
         var cDesc = document.getElementById("custDesc").value.trim() || "";
-        var custMsg = "🖌️ *CheapSite.lk - Custom නිර්මාණ ඇණවුම*\n\n👤 නම: " + cName + "\n🎨 වර්ගය: " + cType + "\n💰 ඇස්තමේන්තු මුදල: රු. " + cBud + "\n📝 විස්තරය:\n" + cDesc;
+        var custMsg = "📦 *CheapSite.lk - නිර්මාණ පැකේජ් ඇණවුම*\n\n👤 නම: " + cName + "\n🎨 පැකේජය: " + cType + "\n💰 ඇස්තමේන්තු මුදල: රු. " + cBud + "\n📝 විස්තරය:\n" + cDesc;
         document.getElementById("waCustomArtLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(custMsg);
 
         // 4. Sell Art WhatsApp Link (with 10% commission breakdown)
@@ -642,16 +727,10 @@
 
         var comm = Math.round(price * 0.10);
         var net = price - comm;
-        var confirmMsg = "📢 කොමිස් දැනුම්දීම:
-
-" +
-            "• විකුණුම් මිල: රු. " + price + "
-" +
-            "• CheapSite කොමිස් (10%): රු. " + comm + "
-" +
-            "• ඔබට ලැබෙන ශුද්ධ මුදල (90%): රු. " + net + "
-
-" +
+        var confirmMsg = "📢 කොමිස් දැනුම්දීම:\n\n" +
+            "• විකුණුම් මිල: රු. " + price + "\n" +
+            "• CheapSite කොමිස් (10%): රු. " + comm + "\n" +
+            "• ඔබට ලැබෙන ශුද්ධ මුදල (90%): රු. " + net + "\n\n" +
             "මෙම 10% කොමිස් කොන්දේසියට එකඟව පළ කරන්නද?";
 
         if (!confirm(confirmMsg)) return;
