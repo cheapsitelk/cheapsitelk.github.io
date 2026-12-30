@@ -119,6 +119,8 @@
         .btn:hover { background: var(--primary-dark); }
         .btn-whatsapp { background: #16a34a; margin-top: 10px; }
         .btn-whatsapp:hover { background: #15803d; }
+        .btn-logout { background: #dc2626; margin-top: 10px; }
+        .btn-logout:hover { background: #991b1b; }
 
         /* Registration & Profiles Section */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
@@ -224,14 +226,21 @@
             overflow-y: auto;
         }
         .hidden { display: none; }
+        .fb-status {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
     </style>
 </head>
 <body>
 
     <!-- Live Views & Online Counter Bar -->
     <div class="live-bar">
-        <div><span class="live-dot"></span> දැන් Online: <strong id="onlineCount">24</strong></div>
-        <div>👁️ මුළු නැරඹුම් (Views): <strong id="viewsCount">1,482</strong></div>
+        <div><span class="live-dot"></span> දැන් Online: <strong id="onlineCount">1</strong></div>
+        <div>👁️ මුළු නැරඹුම් (Views): <strong id="viewsCount">...</strong></div>
     </div>
 
     <header>
@@ -340,7 +349,8 @@
     <!-- Admin Panel Modal -->
     <div id="adminModal" class="modal">
         <div class="modal-content">
-            <h3 style="color: var(--primary); margin-bottom: 15px;">⚙️ Admin පාලන පුවරුව</h3>
+            <h3 style="color: var(--primary); margin-bottom: 10px;">⚙️ Admin පාලන පුවරුව</h3>
+            <div id="fbConnectionBadge" class="fb-status" style="background:#fef3c7; color:#92400e;">⏳ Firebase සම්බන්ධතාවය පරීක්ෂා වෙමින්...</div>
             
             <div id="adminLoginArea">
                 <div class="form-group">
@@ -367,25 +377,135 @@
                     <label for="adminNewPassInput">නව Admin මුරපදය (වෙනස් කිරීමට අවශ්‍ය නම් පමණක්):</label>
                     <input type="text" id="adminNewPassInput" placeholder="නව මුරපදය ඇතුළත් කරන්න">
                 </div>
-                <button type="button" class="btn btn-whatsapp" onclick="saveAdminSettings()">වෙනස්කම් සුරකින්න (Save)</button>
+                <button type="button" class="btn btn-whatsapp" onclick="saveAdminSettings()">💾 සියලු උපකරණ සඳහා සුරකින්න (Save Live)</button>
+                <button type="button" class="btn btn-logout" onclick="logoutAdmin()">🚪 Admin Logout වන්න</button>
             </div>
 
             <button type="button" class="btn" style="background: #6b7280; margin-top: 10px;" onclick="closeAdminModal()">වසන්න</button>
         </div>
     </div>
 
+    <!-- Firebase SDKs (Compat version for easy static HTML hosting) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
     <script>
-        // Default Settings
+        // =========================================================================
+        // 🔥 ඔබගේ wijesingheapp Firebase Config විස්තර පහත කොටසට ඇතුළත් කරන්න 🔥
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "wijesingheapp.firebaseapp.com",
+            databaseURL: "https://wijesingheapp-default-rtdb.firebaseio.com",
+            projectId: "wijesingheapp",
+            storageBucket: "wijesingheapp.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Default Fallback Settings
         let currentFee = localStorage.getItem('matrimonyFee') || "2000";
         let secretCode = localStorage.getItem('matrimonySecret') || "2026";
         let adminWhatsapp = localStorage.getItem('matrimonyWhatsapp') || "94715668008";
         let adminPassword = localStorage.getItem('matrimonyAdminPass') || "Anuradhapura2027";
+        let isAdminLoggedIn = false;
+        let db = null;
+        let isFirebaseReady = false;
 
-        // Initialize Page
-        window.onload = function() {
+        // Initialize Firebase Real-time Database
+        try {
+            if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+                isFirebaseReady = true;
+                updateFbBadge(true);
+                initFirebaseLiveSync();
+            } else {
+                updateFbBadge(false);
+                initLocalFallback();
+            }
+        } catch (e) {
+            console.error("Firebase Init Error:", e);
+            updateFbBadge(false);
+            initLocalFallback();
+        }
+
+        function updateFbBadge(connected) {
+            const badge = document.getElementById('fbConnectionBadge');
+            if (connected) {
+                badge.style.background = "#dcfce7";
+                badge.style.color = "#166534";
+                badge.innerText = "🟢 Firebase Live සම්බන්ධයි (Real-time Sync Active)";
+            } else {
+                badge.style.background = "#fee2e2";
+                badge.style.color = "#991b1b";
+                badge.innerText = "⚠️ Firebase Config ඇතුළත් කර නැත (Local Mode)";
+            }
+        }
+
+        // Real-time Sync with Firebase
+        function initFirebaseLiveSync() {
+            const settingsRef = db.ref('cheapsite_marriage/settings');
+            const viewsRef = db.ref('cheapsite_marriage/stats/views');
+            const onlineRef = db.ref('cheapsite_marriage/presence');
+            const connectedRef = db.ref('.info/connected');
+
+            // 1. Sync Settings Live (Fee, Secret Code, WhatsApp, Admin Password)
+            settingsRef.on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    if (data.fee) currentFee = data.fee;
+                    if (data.secretCode) secretCode = data.secretCode;
+                    if (data.whatsapp) adminWhatsapp = data.whatsapp;
+                    if (data.adminPassword) adminPassword = data.adminPassword;
+                    updateFeeDisplay();
+                } else {
+                    // Initialize defaults in Firebase on first run
+                    settingsRef.set({
+                        fee: currentFee,
+                        secretCode: secretCode,
+                        whatsapp: adminWhatsapp,
+                        adminPassword: adminPassword
+                    });
+                }
+            });
+
+            // 2. Increment Real Page Views atomically
+            viewsRef.transaction((currentViews) => {
+                return (currentViews || 0) + 1;
+            });
+
+            // Listen to Live Total Views
+            viewsRef.on('value', (snapshot) => {
+                const totalViews = snapshot.val() || 1;
+                document.getElementById('viewsCount').innerText = Number(totalViews).toLocaleString();
+            });
+
+            // 3. Real-time Online Users Presence Tracking
+            connectedRef.on('value', (snap) => {
+                if (snap.val() === true) {
+                    const userSessionRef = onlineRef.push();
+                    userSessionRef.onDisconnect().remove();
+                    userSessionRef.set({
+                        joinedAt: firebase.database.ServerValue.TIMESTAMP
+                    });
+                }
+            });
+
+            onlineRef.on('value', (snapshot) => {
+                const onlineCount = snapshot.numChildren() || 1;
+                document.getElementById('onlineCount').innerText = onlineCount.toLocaleString();
+            });
+        }
+
+        // Local fallback if Firebase keys are not yet pasted
+        function initLocalFallback() {
             updateFeeDisplay();
-            updateCounters();
-        };
+            let views = parseInt(localStorage.getItem('matrimonyRealViews') || "0") + 1;
+            localStorage.setItem('matrimonyRealViews', views);
+            document.getElementById('viewsCount').innerText = views.toLocaleString();
+            document.getElementById('onlineCount').innerText = "1";
+        }
 
         function updateFeeDisplay() {
             let formattedFee = Number(currentFee).toLocaleString();
@@ -395,18 +515,6 @@
             document.getElementById('adminFeeInput').value = currentFee;
             document.getElementById('adminSecretCodeInput').value = secretCode;
             document.getElementById('adminWhatsappInput').value = adminWhatsapp;
-        }
-
-        // Live Views & Online Counter Logic
-        function updateCounters() {
-            let views = parseInt(localStorage.getItem('matrimonyViews') || "1482") + 1;
-            localStorage.setItem('matrimonyViews', views);
-            document.getElementById('viewsCount').innerText = views.toLocaleString();
-
-            setInterval(() => {
-                let online = Math.floor(Math.random() * (32 - 18 + 1)) + 18;
-                document.getElementById('onlineCount').innerText = online;
-            }, 5000);
         }
 
         // Secret Access Code Verification
@@ -471,6 +579,13 @@
         // Admin Modal Controls
         function openAdminModal() {
             document.getElementById('adminPassInput').value = "";
+            if (isAdminLoggedIn) {
+                document.getElementById('adminLoginArea').classList.add('hidden');
+                document.getElementById('adminControlsArea').classList.remove('hidden');
+            } else {
+                document.getElementById('adminLoginArea').classList.remove('hidden');
+                document.getElementById('adminControlsArea').classList.add('hidden');
+            }
             document.getElementById('adminModal').style.display = 'flex';
         }
         function closeAdminModal() {
@@ -479,11 +594,20 @@
         function loginAdmin() {
             let pass = document.getElementById('adminPassInput').value;
             if (pass === adminPassword) {
+                isAdminLoggedIn = true;
                 document.getElementById('adminLoginArea').classList.add('hidden');
                 document.getElementById('adminControlsArea').classList.remove('hidden');
             } else {
                 alert("Admin මුරපදය වැරදියි!");
             }
+        }
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminPassInput').value = "";
+            document.getElementById('adminControlsArea').classList.add('hidden');
+            document.getElementById('adminLoginArea').classList.remove('hidden');
+            alert("Admin ගිණුමෙන් සාර්ථකව ඉවත් විය (Logged Out)!");
+            closeAdminModal();
         }
         function saveAdminSettings() {
             currentFee = document.getElementById('adminFeeInput').value;
@@ -493,17 +617,34 @@
 
             if (newPass) {
                 adminPassword = newPass;
-                localStorage.setItem('matrimonyAdminPass', adminPassword);
                 document.getElementById('adminNewPassInput').value = "";
             }
 
+            // Save locally
             localStorage.setItem('matrimonyFee', currentFee);
             localStorage.setItem('matrimonySecret', secretCode);
             localStorage.setItem('matrimonyWhatsapp', adminWhatsapp);
+            localStorage.setItem('matrimonyAdminPass', adminPassword);
 
-            updateFeeDisplay();
-            alert("සැකසුම් සාර්ථකව සුරැකුණි!");
-            closeAdminModal();
+            // Save to Firebase Real-time Database if connected
+            if (isFirebaseReady && db) {
+                db.ref('cheapsite_marriage/settings').set({
+                    fee: currentFee,
+                    secretCode: secretCode,
+                    whatsapp: adminWhatsapp,
+                    adminPassword: adminPassword
+                }).then(() => {
+                    updateFeeDisplay();
+                    alert("Firebase හරහා සියලුම උපකරණ සඳහා සැකසුම් සජීවීව සුරැකුණි!");
+                    closeAdminModal();
+                }).catch((err) => {
+                    alert("Firebase දෝෂයකි: " + err.message);
+                });
+            } else {
+                updateFeeDisplay();
+                alert("සැකසුම් සුරැකුණි! (Firebase Config ඇතුළත් කළ පසු සියලුම උපකරණවලට සජීවීව යාවත්කාලීන වේ)");
+                closeAdminModal();
+            }
         }
     </script>
 </body>
