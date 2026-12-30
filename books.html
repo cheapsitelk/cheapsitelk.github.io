@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheapSite.lk - පොත්පත් අලෙවිය (Books & E-Books)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
+        
+        .top-header {
+            background-color: #0b4db8;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .logo-area { font-size: 1.6rem; font-weight: 800; color: white; text-decoration: none; }
+        .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+        .btn {
+            padding: 9px 15px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-green { background: #15803d; color: white; }
+        .btn-yellow { background: #eab308; color: #1e293b; }
+        .btn-dark { background: #1e293b; color: white; }
+        .btn-blue { background: #0b4db8; color: white; }
+        .btn-whatsapp { background: #22c55e; color: white; }
+        .btn-red { background: #dc2626; color: white; padding: 5px 10px; font-size: 0.8rem; }
+
+        .nav-bar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .nav-item {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+        .nav-item.active { background: #f59e0b; color: #1e293b; border-color: #d97706; }
+
+        .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
+
+        .hero-card {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .hero-card h1 { font-size: 1.45rem; margin-bottom: 6px; color: #a7f3d0; }
+        .hero-card p { font-size: 0.9rem; color: #e2e8f0; margin-bottom: 15px; }
+
+        .panel-box {
+            background: white;
+            border: 2px solid #0b4db8;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .panel-box:target, .panel-box.show {
+            display: block;
+        }
+        .panel-box h3 {
+            color: #0b4db8;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+        .form-group label { font-size: 0.84rem; font-weight: 600; color: #334155; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 9px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .radio-tab-input { display: none; }
+        .pay-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+        .pay-tab-label {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        #radioBank:checked ~ .pay-tabs label[for="radioBank"],
+        #radioCard:checked ~ .pay-tabs label[for="radioCard"] {
+            background: #0b4db8;
+            color: white;
+            border-color: #0b4db8;
+        }
+        .tab-content-bank, .tab-content-card { display: none; }
+        #radioBank:checked ~ .tab-content-bank { display: block; }
+        #radioCard:checked ~ .tab-content-card { display: block; }
+
+        .filter-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .filter-card input, .filter-card select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+        }
+        .book-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+        }
+        .preview-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: auto;
+        }
+        .price-tag { font-size: 1.15rem; font-weight: 800; color: #15803d; }
+
+        footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 15px; font-size: 0.85rem; margin-top: 30px; }
+        footer a { color: #93c5fd; text-decoration: none; margin: 0 8px; }
+    </style>
+</head>
+<body id="top">
+
+<header class="top-header">
+    <a href="index.html" class="logo-area">CheapSite.lk</a>
+    <div class="top-actions">
+        <a href="#publishServiceBox" class="btn btn-green">📖 පොතක් PDF / E-Book කරගන්න (රු. 1,500)</a>
+        <a href="#sellBookBox" class="btn btn-yellow">➕ පොතක් විකිණීමට දමන්න (10% කොමිස්)</a>
+        <a href="#adminBox" class="btn btn-dark">🔒 Admin</a>
+    </div>
+</header>
+
+<nav class="nav-bar">
+    <a href="index.html" class="nav-item">🏠 ප්‍රධාන පිටුව</a>
+    <a href="software.html" class="nav-item">💻 මෘදුකාංග (Software)</a>
+    <a href="music.html" class="nav-item">🎵 ගීත හා සංගීතය</a>
+    <a href="books.html" class="nav-item active">📚 පොත්පත් (Books)</a>
+    <a href="art.html" class="nav-item">🎨 නිර්මාණ (Art/Media)</a>
+    <a href="marriage.html" class="nav-item">💍 මංගල යෝජනා</a>
+    <a href="jobs.html" class="nav-item">💼 රැකියා (Jobs)</a>
+    <a href="help.html" class="nav-item">🛠️ උදව් උපකාර (Free)</a>
+</nav>
+
+<div class="container">
+
+    <div class="hero-card">
+        <h1>📚 CheapSite පොත්පත් සහ E-Books අලෙවිය</h1>
+        <p>නවකතා, කෙටිකතා, AI මාර්ගෝපදේශ, අධ්‍යාපනික සහ ළමා පොත් පෙරදසුන් (Sample Pages) කියවා මිලදී ගන්න. ඔබ ලියූ පොත් මෙහි <strong>10% කොමිස්</strong> පදනම මත පහසුවෙන් අලෙවි කරගන්න.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="#publishServiceBox" class="btn btn-green">📖 ඔබේ අත්පිටපත E-Book / PDF කරගන්න (Rs. 1,500)</a>
+            <a href="#sellBookBox" class="btn btn-yellow">✍️ පොතක් විකුණන්න (10% කොමිස්)</a>
+        </div>
+    </div>
+
+    <!-- BOX 1: ADMIN SETTINGS -->
+    <div class="panel-box" id="adminBox">
+        <h3>
+            <span>🛠️ Admin ගෙවීම් සහ WhatsApp සැකසුම්</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Admin WhatsApp අංකය</label>
+                <input type="text" id="cfgWhatsapp" value="94700000000" oninput="updateLiveLinks()">
+            </div>
+            <div class="form-group">
+                <label>බැංකුව (Bank Name)</label>
+                <input type="text" id="cfgBank" value="Bank of Ceylon (BOC)">
+            </div>
+            <div class="form-group">
+                <label>ගිණුම් හිමියා (Account Name)</label>
+                <input type="text" id="cfgAccName" value="R. B. Wijesinghe">
+            </div>
+            <div class="form-group">
+                <label>ගිණුම් අංකය (Account Number)</label>
+                <input type="text" id="cfgAccNo" value="0085432190">
+            </div>
+            <div class="form-group">
+                <label>ශාඛාව (Branch)</label>
+                <input type="text" id="cfgBranch" value="Anuradhapura">
+            </div>
+            <div class="form-group">
+                <label>PayHere / Card Payment Link</label>
+                <input type="url" id="cfgCardUrl" placeholder="https://payhere.lk/..." oninput="updateLiveLinks()">
+            </div>
+        </div>
+        <a href="#top" class="btn btn-blue" onclick="saveAdminSettings()">💾 සැකසුම් සුරකින්න</a>
+    </div>
+
+    <!-- BOX 2: E-BOOK FORMATTING / PUBLISHING SERVICE (RS. 1500) -->
+    <div class="panel-box" id="publishServiceBox">
+        <h3>
+            <span>📖 ඔබේ පොත PDF / E-Book ලෙස සකසා ගන්න (රු. 1,500)</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <p style="font-size:0.86rem; color:#334155; margin-bottom:10px;">
+            ඔබ ලියූ කතාව, කවි පොත හෝ දැනුම පොත ලස්සන පිටකවරයක් (Cover Design) සහිතව PDF E-Book එකක් ලෙස සකස් කර දීමට ගාස්තුව <strong>රු. 1,500/-</strong> පමණි.
+        </p>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>කතෘගේ නම *</label>
+                <input type="text" id="srvAuthor" placeholder="ඔබේ නම" oninput="updateLiveLinks()">
+            </div>
+            <div class="form-group">
+                <label>පොතේ නම *</label>
+                <input type="text" id="srvBookName" placeholder="පොතේ නම" oninput="updateLiveLinks()">
+            </div>
+            <div class="form-group">
+                <label>පොතේ වර්ගය</label>
+                <select id="srvBookCat" onchange="updateLiveLinks()">
+                    <option value="නවකතා / කෙටිකතා (Novel / Story)">නවකතා / කෙටිකතා (Novel / Story)</option>
+                    <option value="AI සහ තාක්ෂණික (Tech & AI)">AI සහ තාක්ෂණික (Tech & AI)</option>
+                    <option value="අධ්‍යාපනික / විභාග (Educational)">අධ්‍යාපනික / විභාග (Educational)</option>
+                    <option value="ළමා කතන්දර (Kids Stories)">ළමා කතන්දර (Kids Stories)</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>පොත පිළිබඳ කෙටි විස්තරයක් *</label>
+            <textarea id="srvDesc" rows="3" placeholder="පිටු ගණන හෝ අන්තර්ගතය ගැන කෙටියෙන් ලියන්න..." oninput="updateLiveLinks()"></textarea>
+        </div>
+        <a id="waBookServiceLink" href="https://wa.me/94700000000?text=%F0%9F%93%96%20CheapSite.lk%20-%20%E0%B6%B4%E0%B7%9C%E0%B6%AD%E0%B6%9A%E0%B7%8A%20PDF%20%2F%20E-Book%20%E0%B6%9A%E0%B6%BB%E0%B6%9C%E0%B7%90%E0%B6%B1%E0%B7%93%E0%B6%B8%E0%B7%9A%20%E0%B6%87%E0%B6%AB%E0%B7%80%E0%B7%94%E0%B6%B8%20(%E0%B6%BB%E0%B7%94.%201%2C500)" target="_blank" class="btn btn-whatsapp">
+            💬 WhatsApp හරහා ඇණවුම යොමු කරන්න
+        </a>
+    </div>
+
+    <!-- BOX 3: SELL A BOOK (10% COMMISSION) -->
+    <div class="panel-box" id="sellBookBox">
+        <h3>
+            <span>✍️ ඔබේ පොත විකිණීමට දමන්න (10% කොමිස්)</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>පොතේ නම *</label>
+                <input type="text" id="newBookTitle" placeholder="උදා: AI මගින් මුදල් උපයමු" oninput="updateLiveLinks()">
+            </div>
+            <div class="form-group">
+                <label>කතෘගේ නම (Author) *</label>
+                <input type="text" id="newBookAuthor" placeholder="ඔබේ නම" oninput="updateLiveLinks()">
+            </div>
+            <div class="form-group">
+                <label>පොතේ ආකාරය *</label>
+                <select id="newBookType" onchange="updateLiveLinks()">
+                    <option value="ebook">📱 PDF / E-Book (Download)</option>
+                    <option value="printed">📦 මුද්‍රිත පොත (Courier Delivery)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>මිල (රුපියල් - Rs.) *</label>
+                <input type="number" id="newBookPrice" value="1200" oninput="updateLiveLinks()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>පොතේ පෙරදසුන (Sample Excerpt - පළමු පේළි 4 පමණක් පෙන්වයි) *</label>
+            <textarea id="newBookPreview" rows="3" placeholder="පාඨකයාට කියවීමට පොතේ හැඳින්වීම හෝ පළමු පරිච්ඡේදයෙන් කොටසක් මෙතැන ලියන්න..." oninput="updateLiveLinks()"></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="#top" class="btn btn-yellow" onclick="publishNewBook()">🚀 පිටුවට පළ කරන්න</a>
+            <a id="waSellBookLink" href="https://wa.me/94700000000?text=%E2%9C%8D%EF%B8%8F%20CheapSite.lk%20-%20%E0%B6%B4%E0%B7%9C%E0%B6%AD%E0%B6%9A%E0%B7%8A%20%E0%B7%80%E0%B7%92%E0%B6%9A%E0%B7%92%E0%B6%AB%E0%B7%93%E0%B6%B8%E0%B6%A7%20%E0%B6%BA%E0%B7%9C%E0%B6%B8%E0%B7%94%20%E0%B6%9A%E0%B7%92%E0%B6%BB%E0%B7%93%E0%B6%B8" target="_blank" class="btn btn-whatsapp">
+                💬 පොතේ PDF ගොනුව WhatsApp හරහා Admin ට එවන්න
+            </a>
+        </div>
+    </div>
+
+    <!-- BOX 4: CHECKOUT / BUY BOOK -->
+    <div class="panel-box" id="checkoutBox">
+        <h3>
+            <span>💳 පොත මිලදී ගැනීම (Checkout)</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <div id="checkoutSummary" style="background:#eff6ff; padding:10px; border-radius:8px; margin-bottom:12px;">
+            <strong>තෝරාගත් පොත:</strong> B-1001 - නවීන AI තාක්ෂණය සහ අන්තර්ජාල ආදායම් (රු. 1,200)
+        </div>
+
+        <input type="radio" name="payMethodRadio" id="radioBank" class="radio-tab-input" checked>
+        <input type="radio" name="payMethodRadio" id="radioCard" class="radio-tab-input">
+
+        <div class="pay-tabs">
+            <label for="radioBank" class="pay-tab-label">🏦 බැංකු Online ගෙවීම</label>
+            <label for="radioCard" class="pay-tab-label">💳 කාඩ්පත් ගෙවීම (Card)</label>
+        </div>
+
+        <!-- BANK ONLINE TRANSFER TAB -->
+        <div class="tab-content-bank">
+            <div id="bankInfoBox" style="background:#f8fafc; border:1px solid #cbd5e1; padding:12px; border-radius:8px; margin-bottom:10px; line-height:1.7;">
+                <strong>🏦 බැංකුව:</strong> Bank of Ceylon (BOC)<br>
+                <strong>👤 ගිණුම් හිමියා:</strong> R. B. Wijesinghe<br>
+                <strong>🔢 ගිණුම් අංකය:</strong> <strong>0085432190</strong><br>
+                <strong>📍 ශාඛාව:</strong> Anuradhapura
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>ඔබේ නම *</label>
+                    <input type="text" id="buyerName" placeholder="ගැනුම්කරුගේ නම" oninput="updateLiveLinks()">
+                </div>
+                <div class="form-group">
+                    <label>Online Transfer Reference අංකය</label>
+                    <input type="text" id="bankRef" placeholder="උදා: TXN-854210" oninput="updateLiveLinks()">
+                </div>
+            </div>
+            <a id="waBankLink" href="https://wa.me/94700000000?text=%E2%9C%85%20CheapSite.lk%20-%20%E0%B6%B4%E0%B7%9C%E0%B6%AD%E0%B6%9A%E0%B7%8A%20%E0%B6%B8%E0%B7%92%E0%B6%BD%E0%B6%AF%E0%B7%93%20%E0%B6%9C%E0%B7%90%E0%B6%B1%E0%B7%93%E0%B6%B8%20(B-1001%20-%20%E0%B6%BB%E0%B7%94.%201200)" target="_blank" class="btn btn-whatsapp">
+                ✅ ගෙවීම් රිසිට්පත WhatsApp කර පොත ලබා ගන්න
+            </a>
+        </div>
+
+        <!-- CARD PAYMENT TAB -->
+        <div class="tab-content-card">
+            <div id="gatewayLinkDiv" style="display:none; margin-bottom:12px;">
+                <a id="gatewayAnchor" href="#" target="_blank" class="btn btn-blue">🌐 PayHere / Stripe හරහා කාඩ්පතින් ගෙවන්න</a>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>කාඩ්පතේ නම (Cardholder Name) *</label>
+                    <input type="text" id="cName" placeholder="K. A. PERERA" oninput="updateLiveLinks()">
+                </div>
+                <div class="form-group">
+                    <label>කාඩ්පත් අංකය (Visa / MasterCard) *</label>
+                    <input type="text" id="cNum" maxlength="19" placeholder="4532 •••• •••• ••••" oninput="updateLiveLinks()">
+                </div>
+                <div class="form-group">
+                    <label>කල් ඉකුත් වීම (MM/YY) *</label>
+                    <input type="text" id="cExp" maxlength="5" placeholder="09/28">
+                </div>
+                <div class="form-group">
+                    <label>CVV *</label>
+                    <input type="password" id="cCvv" maxlength="4" placeholder="123">
+                </div>
+            </div>
+            <a id="waCardLink" href="https://wa.me/94700000000?text=%F0%9F%92%B3%20CheapSite.lk%20-%20%E0%B6%B4%E0%B7%9C%E0%B6%AD%E0%B6%9A%E0%B7%8A%20%E0%B6%9A%E0%B7%8F%E0%B6%A9%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%8A%20%E0%B6%9C%E0%B7%99%E0%B7%80%E0%B7%93%E0%B6%B8%20(B-1001%20-%20%E0%B6%BB%E0%B7%94.%201200)" target="_blank" class="btn btn-green">
+                🔒 කාඩ්පතින් ගෙවා සම්පූර්ණ පොත ලබා ගන්න
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-card">
+        <input type="text" id="searchInput" placeholder="🔍 සොයන්න (උදා: B-1001, AI, නවකතා, කතෘ...)" onkeyup="renderBooks()">
+        <select id="typeFilter" onchange="renderBooks()">
+            <option value="all">සියලුම පොත් වර්ග (All Formats)</option>
+            <option value="ebook">📱 PDF / E-Book</option>
+            <option value="printed">📦 මුද්‍රිත පොත් (Printed)</option>
+        </select>
+        <input type="number" id="maxPriceFilter" placeholder="උපරිම මිල (Max Price Rs.)" onkeyup="renderBooks()" onchange="renderBooks()">
+    </div>
+
+    <h2 style="margin-bottom:15px;">📚 අලෙවියට ඇති පොත්පත් (<span id="bookCount">2</span>)</h2>
+
+    <!-- Books Grid -->
+    <div class="books-grid" id="booksGrid">
+        <!-- Book 1 -->
+        <div class="book-card">
+            <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span style="background:#eff6ff; color:#0b4db8; font-weight:700; font-size:0.78rem; padding:3px 8px; border-radius:6px;">B-1001</span>
+                    <span style="background:#dcfce7; color:#166534; font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:12px;">📱 PDF / E-Book</span>
+                </div>
+                <div style="font-size:1.1rem; font-weight:700; color:#0f172a; margin-bottom:3px;">නවීන AI තාක්ෂණය සහ අන්තර්ජාල ආදායම්</div>
+                <div style="font-size:0.84rem; color:#64748b;">✍️ කතෘ: රන්ජිත් බණ්ඩාර විජේසිංහ</div>
+                <div class="preview-box">
+                    <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:#d97706; margin-bottom:6px;">
+                        <span>🔒 පෙරදසුන (Sample Excerpt)</span>
+                        <span>පළමු පේළි 4</span>
+                    </div>
+                    <div style="font-size:0.88rem; color:#334155; white-space:pre-line;">1 වන පරිච්ඡේදය: AI යනු කුමක්ද?
+කෘත්‍රිම බුද්ධිය (AI) භාවිතා කරමින් ඔබේ දෛනික වැඩ කටයුතු පහසු කරගන්නා ආකාරය සහ
+වෙබ් අඩවි, ගීත, පොත්පත් නිර්මාණය කර අමතර ආදායමක් උපයන සරල පියවර මෙම පොතේ ඇතුළත් වේ.</div>
+                    <div style="text-align:center; font-size:0.75rem; color:#64748b; margin-top:6px; padding-top:5px; border-top:1px solid #e2e8f0;">... සම්පූර්ණ පොත මිලදී ගත් පසු ලැබේ ...</div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="price-tag">රු. 1,200</div>
+                <a href="#checkoutBox" class="btn btn-green" onclick="startCheckout('B-1001')">💳 මිලදී ගන්න</a>
+            </div>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book-card">
+            <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span style="background:#eff6ff; color:#0b4db8; font-weight:700; font-size:0.78rem; padding:3px 8px; border-radius:6px;">B-1002</span>
+                    <span style="background:#fef3c7; color:#92400e; font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:12px;">📦 මුද්‍රිත / PDF</span>
+                </div>
+                <div style="font-size:1.1rem; font-weight:700; color:#0f172a; margin-bottom:3px;">වැව් බැම්මේ මතකය (කෙටිකතා සංග්‍රහය)</div>
+                <div style="font-size:0.84rem; color:#64748b;">✍️ කතෘ: රන්ජිත් බණ්ඩාර විජේසිංහ</div>
+                <div class="preview-box">
+                    <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:#d97706; margin-bottom:6px;">
+                        <span>🔒 පෙරදසුන (Sample Excerpt)</span>
+                        <span>පළමු පේළි 4</span>
+                    </div>
+                    <div style="font-size:0.88rem; color:#334155; white-space:pre-line;">හැන්දෑවේ හිරු බැස යන විට අභය වැවේ දිය රැළි රන්වන් පැහැයෙන් දිදුලයි.
+ඈත චෛත්‍ය රාජයාණන් වහන්සේගේ සුදු පැහැති කොත් කැරැල්ල දෙස බලා සිටි ඔහුට,
+වසර ගණනාවකට පෙර ගම හැර ගිය ඒ සොඳුරු අතීතය සිහිපත් විය...</div>
+                    <div style="text-align:center; font-size:0.75rem; color:#64748b; margin-top:6px; padding-top:5px; border-top:1px solid #e2e8f0;">... සම්පූර්ණ පොත මිලදී ගත් පසු ලැබේ ...</div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="price-tag">රු. 950</div>
+                <a href="#checkoutBox" class="btn btn-green" onclick="startCheckout('B-1002')">💳 මිලදී ගන්න</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Refund Policy</a>
+    <p style="margin-top:8px; font-size:0.78rem; color:#94a3b8;">© 2026 CheapSite.lk - All Rights Reserved.</p>
+</footer>
+
+<script>
+    var selectedBook = { code: "B-1001", title: "නවීන AI තාක්ෂණය සහ අන්තර්ජාල ආදායම්", price: 1200 };
+
+    var config = {
+        whatsapp: "94700000000",
+        bank: "Bank of Ceylon (BOC)",
+        accName: "R. B. Wijesinghe",
+        accNo: "0085432190",
+        branch: "Anuradhapura",
+        cardUrl: ""
+    };
+
+    var booksList = [
+        {
+            code: "B-1001",
+            title: "නවීන AI තාක්ෂණය සහ අන්තර්ජාල ආදායම්",
+            author: "රන්ජිත් බණ්ඩාර විජේසිංහ",
+            type: "ebook",
+            price: 1200,
+            preview: "1 වන පරිච්ඡේදය: AI යනු කුමක්ද?\nකෘත්‍රිම බුද්ධිය (AI) භාවිතා කරමින් ඔබේ දෛනික වැඩ කටයුතු පහසු කරගන්නා ආකාරය සහ\nවෙබ් අඩවි, ගීත, පොත්පත් නිර්මාණය කර අමතර ආදායමක් උපයන සරල පියවර මෙම පොතේ ඇතුළත් වේ."
+        },
+        {
+            code: "B-1002",
+            title: "වැව් බැම්මේ මතකය (කෙටිකතා සංග්‍රහය)",
+            author: "රන්ජිත් බණ්ඩාර විජේසිංහ",
+            type: "printed",
+            price: 950,
+            preview: "හැන්දෑවේ හිරු බැස යන විට අභය වැවේ දිය රැළි රන්වන් පැහැයෙන් දිදුලයි.\nඈත චෛත්‍ය රාජයාණන් වහන්සේගේ සුදු පැහැති කොත් කැරැල්ල දෙස බලා සිටි ඔහුට,\nවසර ගණනාවකට පෙර ගම හැර ගිය ඒ සොඳුරු අතීතය සිහිපත් විය..."
+        }
+    ];
+
+    try {
+        var savedCfg = localStorage.getItem("cs_music_cfg");
+        if (savedCfg) config = JSON.parse(savedCfg);
+        var savedBooks = localStorage.getItem("cs_books_list");
+        if (savedBooks) booksList = JSON.parse(savedBooks);
+    } catch (e) {}
+
+    function saveAllData() {
+        try {
+            localStorage.setItem("cs_music_cfg", JSON.stringify(config));
+            localStorage.setItem("cs_books_list", JSON.stringify(booksList));
+        } catch (e) {}
+    }
+
+    function loadAdminInputs() {
+        document.getElementById("cfgWhatsapp").value = config.whatsapp || "94700000000";
+        document.getElementById("cfgBank").value = config.bank || "Bank of Ceylon (BOC)";
+        document.getElementById("cfgAccName").value = config.accName || "R. B. Wijesinghe";
+        document.getElementById("cfgAccNo").value = config.accNo || "0085432190";
+        document.getElementById("cfgBranch").value = config.branch || "Anuradhapura";
+        document.getElementById("cfgCardUrl").value = config.cardUrl || "";
+    }
+
+    function updateLiveLinks() {
+        var wa = (document.getElementById("cfgWhatsapp").value.trim() || config.whatsapp);
+
+        // 1. Bank WhatsApp Link
+        var buyer = document.getElementById("buyerName").value.trim() || "පාරිභෝගිකයා";
+        var ref = document.getElementById("bankRef").value.trim() || "රිසිට්පත අමුණා ඇත";
+        var bankMsg = "✅ *CheapSite.lk - පොතක් මිලදී ගැනීම (බැංකු ගෙවීම)*\n\n📚 පොත: " + selectedBook.code + " - " + selectedBook.title + "\n💰 මුදල: රු. " + selectedBook.price + "\n👤 ගැනුම්කරු: " + buyer + "\n🧾 Ref No: " + ref + "\n\nකරුණාකර සම්පූර්ණ පොතේ PDF ගොනුව / විස්තර එවන්න.";
+        document.getElementById("waBankLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(bankMsg);
+
+        // 2. Card WhatsApp Link
+        var holder = document.getElementById("cName").value.trim() || "පාරිභෝගිකයා";
+        var cardMsg = "💳 *CheapSite.lk - පොතක් මිලදී ගැනීම (කාඩ්පත් ගෙවීම)*\n\n📚 පොත: " + selectedBook.code + " - " + selectedBook.title + "\n💰 මුදල: රු. " + selectedBook.price + "\n👤 නම: " + holder + "\n\nකරුණාකර සම්පූර්ණ පොතේ PDF ගොනුව / විස්තර එවන්න.";
+        document.getElementById("waCardLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(cardMsg);
+
+        // 3. E-Book Formatting Service (Rs. 1,500) Link
+        var sAuthor = document.getElementById("srvAuthor").value.trim() || "කතෘ";
+        var sBook = document.getElementById("srvBookName").value.trim() || "අලුත් පොත";
+        var sCat = document.getElementById("srvBookCat").value;
+        var sDesc = document.getElementById("srvDesc").value.trim() || "";
+        var srvMsg = "📖 *CheapSite.lk - පොතක් PDF / E-Book කරගැනීමේ ඇණවුම (රු. 1,500)*\n\n✍️ කතෘ: " + sAuthor + "\n📚 පොත: " + sBook + "\n🏷️ වර්ගය: " + sCat + "\n📝 විස්තරය:\n" + sDesc;
+        document.getElementById("waBookServiceLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(srvMsg);
+
+        // 4. Sell Book WhatsApp Link
+        var nTitle = document.getElementById("newBookTitle").value.trim() || "අලුත් පොත";
+        var nAuthor = document.getElementById("newBookAuthor").value.trim() || "කතෘ";
+        var nPrice = document.getElementById("newBookPrice").value || "1200";
+        var nPrev = document.getElementById("newBookPreview").value.trim() || "";
+        var sellMsg = "✍️ *CheapSite.lk - පොතක් විකිණීමට යොමු කිරීම (10% කොමිස්)*\n\n📚 පොත: " + nTitle + "\n✍️ කතෘ: " + nAuthor + "\n💰 මිල: රු. " + nPrice + "\n📝 පෙරදසුන:\n" + nPrev;
+        document.getElementById("waSellBookLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(sellMsg);
+    }
+
+    function saveAdminSettings() {
+        config.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "94700000000";
+        config.bank = document.getElementById("cfgBank").value.trim() || "Bank of Ceylon (BOC)";
+        config.accName = document.getElementById("cfgAccName").value.trim() || "R. B. Wijesinghe";
+        config.accNo = document.getElementById("cfgAccNo").value.trim() || "0085432190";
+        config.branch = document.getElementById("cfgBranch").value.trim() || "Anuradhapura";
+        config.cardUrl = document.getElementById("cfgCardUrl").value.trim();
+        saveAllData();
+        updateLiveLinks();
+        alert("Admin සැකසුම් සාර්ථකව සුරකින ලදී!");
+    }
+
+    function publishNewBook() {
+        var title = document.getElementById("newBookTitle").value.trim();
+        var author = document.getElementById("newBookAuthor").value.trim();
+        var type = document.getElementById("newBookType").value;
+        var price = parseFloat(document.getElementById("newBookPrice").value) || 1200;
+        var preview = document.getElementById("newBookPreview").value.trim();
+
+        if (!title || !author) {
+            alert("කරුණාකර පොතේ නම සහ කතෘගේ නම ඇතුළත් කරන්න.");
+            return;
+        }
+
+        var code = "B-" + (1001 + booksList.length);
+        booksList.unshift({
+            code: code,
+            title: title,
+            author: author,
+            type: type,
+            price: price,
+            preview: preview
+        });
+        saveAllData();
+        renderBooks();
+
+        document.getElementById("newBookTitle").value = "";
+        document.getElementById("newBookAuthor").value = "";
+        document.getElementById("newBookPreview").value = "";
+        alert("ඔබේ පොත පිටුවට සාර්ථකව පළ කරන ලදී!");
+    }
+
+    function startCheckout(code) {
+        for (var i = 0; i < booksList.length; i++) {
+            if (booksList[i].code === code) {
+                selectedBook = booksList[i];
+                break;
+            }
+        }
+        if (!selectedBook) return;
+
+        document.getElementById("checkoutSummary").innerHTML =
+            "<strong>" + selectedBook.code + " - " + selectedBook.title + "</strong><br>" +
+            "✍️ කතෘ: " + selectedBook.author + "<br>" +
+            "<strong style='color:#15803d; font-size:1.05rem;'>💰 ගෙවිය යුතු මුදල: රු. " + selectedBook.price + "</strong>";
+
+        document.getElementById("bankInfoBox").innerHTML =
+            "<strong>🏦 බැංකුව:</strong> " + config.bank + "<br>" +
+            "<strong>👤 ගිණුම් හිමියා:</strong> " + config.accName + "<br>" +
+            "<strong>🔢 ගිණුම් අංකය:</strong> <strong>" + config.accNo + "</strong><br>" +
+            "<strong>📍 ශාඛාව:</strong> " + config.branch;
+
+        if (config.cardUrl) {
+            document.getElementById("gatewayLinkDiv").style.display = "block";
+            document.getElementById("gatewayAnchor").href = config.cardUrl;
+        } else {
+            document.getElementById("gatewayLinkDiv").style.display = "none";
+        }
+        updateLiveLinks();
+    }
+
+    function renderBooks() {
+        var q = document.getElementById("searchInput").value.toLowerCase().trim();
+        var typeF = document.getElementById("typeFilter").value;
+        var maxP = parseFloat(document.getElementById("maxPriceFilter").value);
+
+        var filtered = booksList.filter(function(b) {
+            var matchQ = b.title.toLowerCase().indexOf(q) !== -1 ||
+                         b.code.toLowerCase().indexOf(q) !== -1 ||
+                         b.author.toLowerCase().indexOf(q) !== -1 ||
+                         (b.preview && b.preview.toLowerCase().indexOf(q) !== -1);
+            var matchT = typeF === "all" || b.type === typeF;
+            var matchP = isNaN(maxP) || b.price <= maxP;
+            return matchQ && matchT && matchP;
+        });
+
+        document.getElementById("bookCount").textContent = filtered.length;
+        var grid = document.getElementById("booksGrid");
+
+        if (filtered.length === 0) {
+            grid.innerHTML = "<p style='grid-column:1/-1; text-align:center; color:#64748b; padding:30px;'>ගැලපෙන පොත් කිසිවක් හමු නොවීය.</p>";
+            return;
+        }
+
+        var html = "";
+        for (var i = 0; i < filtered.length; i++) {
+            var b = filtered[i];
+            var isEbook = b.type === "ebook";
+            var lines = (b.preview || "").split("\n").filter(function(l) { return l.trim() !== ""; }).slice(0, 4).join("\n");
+
+            html += "<div class='book-card'>" +
+                "<div>" +
+                    "<div style='display:flex; justify-content:space-between; margin-bottom:8px;'>" +
+                        "<span style='background:#eff6ff; color:#0b4db8; font-weight:700; font-size:0.78rem; padding:3px 8px; border-radius:6px;'>" + b.code + "</span>" +
+                        "<span style='background:" + (isEbook ? "#dcfce7; color:#166534;" : "#fef3c7; color:#92400e;") + " font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:12px;'>" +
+                            (isEbook ? "📱 PDF / E-Book" : "📦 මුද්‍රිත පොත") +
+                        "</span>" +
+                    "</div>" +
+                    "<div style='font-size:1.1rem; font-weight:700; color:#0f172a; margin-bottom:3px;'>" + b.title + "</div>" +
+                    "<div style='font-size:0.84rem; color:#64748b;'>✍️ කතෘ: " + b.author + "</div>" +
+                    "<div class='preview-box'>" +
+                        "<div style='display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:#d97706; margin-bottom:6px;'>" +
+                            "<span>🔒 පෙරදසුන (Sample Excerpt)</span>" +
+                            "<span>පළමු පේළි 4</span>" +
+                        "</div>" +
+                        "<div style='font-size:0.88rem; color:#334155; white-space:pre-line;'>" + (lines || "පෙරදසුනක් ඇතුළත් කර නොමැත.") + "</div>" +
+                        "<div style='text-align:center; font-size:0.75rem; color:#64748b; margin-top:6px; padding-top:5px; border-top:1px solid #e2e8f0;'>... සම්පූර්ණ පොත මිලදී ගත් පසු ලැබේ ...</div>" +
+                    "</div>" +
+                "</div>" +
+                "<div class='card-footer'>" +
+                    "<div class='price-tag'>රු. " + b.price + "</div>" +
+                    "<a href='#checkoutBox' class='btn btn-green' onclick=\"startCheckout('" + b.code + "')\">💳 මිලදී ගන්න</a>" +
+                "</div>" +
+            "</div>";
+        }
+        grid.innerHTML = html;
+    }
+
+    // Initialize Page
+    loadAdminInputs();
+    updateLiveLinks();
+    renderBooks();
+</script>
+</body>
+</html>
