@@ -219,7 +219,9 @@
             padding: 25px;
             border-radius: 12px;
             width: 90%;
-            max-width: 400px;
+            max-width: 420px;
+            max-height: 90vh;
+            overflow-y: auto;
         }
         .hidden { display: none; }
     </style>
@@ -247,7 +249,7 @@
         <div id="accessGate" class="gate-box">
             <h2>🔒 රහස් කේතය (Secret Access Code)</h2>
             <p style="font-size: 0.9rem; color: #4b5563;">පෞද්ගලිකත්වය ආරක්ෂා කිරීම සඳහා මංගල යෝජනා පරීක්ෂා කිරීමට ඔබට ලැබුණු රහස් කේතය ඇතුළත් කරන්න.</p>
-            <input type="password" id="secretInput" placeholder="කේතය ඇතුළත් කරන්න (උදා: 2026)">
+            <input type="password" id="secretInput" placeholder="රහස් කේතය ඇතුළත් කරන්න">
             <button type="button" class="btn" onclick="verifyAccessCode()">පිවිසෙන්න (Unlock Profiles)</button>
             <p id="errorMsg" style="color: red; font-size: 0.85rem; margin-top: 8px; display: none;">වැරදි රහස් කේතයකි! කරුණාකර නැවත පරීක්ෂා කරන්න.</p>
             <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e5e7eb;">
@@ -342,8 +344,8 @@
             
             <div id="adminLoginArea">
                 <div class="form-group">
-                    <label for="adminPassInput">Admin මුරපදය (Default: admin123):</label>
-                    <input type="password" id="adminPassInput" placeholder="මුරපදය ඇතුළත් කරන්න">
+                    <label for="adminPassInput">Admin මුරපදය ඇතුළත් කරන්න:</label>
+                    <input type="password" id="adminPassInput" autocomplete="new-password" placeholder="මුරපදය">
                 </div>
                 <button type="button" class="btn" onclick="loginAdmin()">ඇතුළු වන්න</button>
             </div>
@@ -359,7 +361,11 @@
                 </div>
                 <div class="form-group">
                     <label for="adminWhatsappInput">Admin WhatsApp අංකය (947...):</label>
-                    <input type="text" id="adminWhatsappInput" value="94770000000">
+                    <input type="text" id="adminWhatsappInput" value="94715668008">
+                </div>
+                <div class="form-group">
+                    <label for="adminNewPassInput">නව Admin මුරපදය (වෙනස් කිරීමට අවශ්‍ය නම් පමණක්):</label>
+                    <input type="text" id="adminNewPassInput" placeholder="නව මුරපදය ඇතුළත් කරන්න">
                 </div>
                 <button type="button" class="btn btn-whatsapp" onclick="saveAdminSettings()">වෙනස්කම් සුරකින්න (Save)</button>
             </div>
@@ -372,7 +378,8 @@
         // Default Settings
         let currentFee = localStorage.getItem('matrimonyFee') || "2000";
         let secretCode = localStorage.getItem('matrimonySecret') || "2026";
-        let adminWhatsapp = localStorage.getItem('matrimonyWhatsapp') || "94770000000";
+        let adminWhatsapp = localStorage.getItem('matrimonyWhatsapp') || "94715668008";
+        let adminPassword = localStorage.getItem('matrimonyAdminPass') || "Anuradhapura2027";
 
         // Initialize Page
         window.onload = function() {
@@ -463,6 +470,7 @@
 
         // Admin Modal Controls
         function openAdminModal() {
+            document.getElementById('adminPassInput').value = "";
             document.getElementById('adminModal').style.display = 'flex';
         }
         function closeAdminModal() {
@@ -470,7 +478,7 @@
         }
         function loginAdmin() {
             let pass = document.getElementById('adminPassInput').value;
-            if (pass === "admin123") {
+            if (pass === adminPassword) {
                 document.getElementById('adminLoginArea').classList.add('hidden');
                 document.getElementById('adminControlsArea').classList.remove('hidden');
             } else {
@@ -481,6 +489,13 @@
             currentFee = document.getElementById('adminFeeInput').value;
             secretCode = document.getElementById('adminSecretCodeInput').value.trim();
             adminWhatsapp = document.getElementById('adminWhatsappInput').value.trim();
+            let newPass = document.getElementById('adminNewPassInput').value.trim();
+
+            if (newPass) {
+                adminPassword = newPass;
+                localStorage.setItem('matrimonyAdminPass', adminPassword);
+                document.getElementById('adminNewPassInput').value = "";
+            }
 
             localStorage.setItem('matrimonyFee', currentFee);
             localStorage.setItem('matrimonySecret', secretCode);
