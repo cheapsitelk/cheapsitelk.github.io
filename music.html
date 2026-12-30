@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheapSite.lk - ගීත හා සංගීත නිර්මාණ</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
+        
+        .top-header {
+            background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+            color: white;
+            padding: 12px 4%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .logo-area { font-size: 1.7rem; font-weight: 800; color: white; text-decoration: none; }
+        .logo-area span { color: #f59e0b; }
+        .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-green { background: #10b981; color: white; }
+        .btn-green:hover { background: #059669; }
+        .btn-yellow { background: #f59e0b; color: #111827; }
+        .btn-yellow:hover { background: #d97706; }
+        .btn-dark { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); }
+        .btn-blue { background: #1d4ed8; color: white; }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-red { background: #ef4444; color: white; padding: 6px 12px; font-size: 0.82rem; }
+
+        .nav-bar {
+            background: #1e293b;
+            border-bottom: 2px solid #f59e0b;
+            padding: 8px 4%;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+        .nav-bar::-webkit-scrollbar { display: none; }
+        .nav-item {
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-item:hover, .nav-item.active { background: #f59e0b; color: #111827; }
+
+        .admin-bar {
+            display: none;
+            background: #111827;
+            color: white;
+            padding: 10px 4%;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #f59e0b;
+        }
+        .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tab-btn {
+            background: #374151;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .tab-btn.active { background: #f59e0b; color: #111827; }
+
+        .container { max-width: 1180px; margin: 0 auto; padding: 20px 15px 50px; }
+
+        .hero-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .hero-card h1 { font-size: 1.4rem; margin-bottom: 6px; color: #c7d2fe; }
+        .hero-card p { font-size: 0.9rem; color: #e2e8f0; margin-bottom: 15px; }
+
+        .panel-box {
+            background: white;
+            border: 2px solid #1d4ed8;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .panel-box:target, .panel-box.show { display: block; }
+        .panel-box h3 {
+            color: #1d4ed8;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+        .form-group label { font-size: 0.84rem; font-weight: 700; color: #334155; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 9px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .comm-calc {
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            color: #065f46;
+        }
+
+        .radio-tab-input { display: none; }
+        .pay-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+        .pay-tab-label {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        #radioBank:checked ~ .pay-tabs label[for="radioBank"],
+        #radioCard:checked ~ .pay-tabs label[for="radioCard"] {
+            background: #1d4ed8;
+            color: white;
+            border-color: #1d4ed8;
+        }
+        .tab-content-bank, .tab-content-card { display: none; }
+        #radioBank:checked ~ .tab-content-bank { display: block; }
+        #radioCard:checked ~ .tab-content-card { display: block; }
+
+        .filter-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .filter-card input, .filter-card select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+        }
+        .song-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+            position: relative;
+        }
+        .song-card.official { border: 2px solid #2563eb; background: #eff6ff; }
+        .preview-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: auto;
+            gap: 6px;
+        }
+        .price-tag { font-size: 1.15rem; font-weight: 800; color: #15803d; }
+
+        .admin-verify-box {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            word-break: break-all;
+        }
+        .admin-controls {
+            margin-top: 8px;
+            display: flex;
+            gap: 6px;
+        }
+        .admin-controls button {
+            flex: 1;
+            padding: 6px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            color: white;
+        }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
+        .modal-box { background: white; width: 100%; max-width: 420px; border-radius: 12px; padding: 22px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }
+        .close-modal { font-size: 1.5rem; cursor: pointer; color: #6b7280; font-weight: bold; }
+
+        footer { background: #1f2937; color: #9ca3af; text-align: center; padding: 20px 15px; font-size: 0.85rem; margin-top: 40px; }
+        footer a { color: #e5e7eb; text-decoration: none; margin: 0 8px; font-weight: 600; }
+    </style>
+</head>
+<body id="top">
+
+<header class="top-header">
+    <a href="index.html" class="logo-area">Cheap<span>Site</span>.lk</a>
+    <div class="top-actions">
+        <a href="#serviceBox" class="btn btn-green">🎹 ගීතයකට Music දමාගන්න (රු. 1,500)</a>
+        <a href="#sellBox" class="btn btn-yellow">➕ ගීතයක් විකිණීමට දමන්න</a>
+        <button class="btn btn-dark" id="adminLoginBtn" onclick="openLoginModal()">🔒 Admin</button>
+    </div>
+</header>
+
+<nav class="nav-bar">
+    <a href="index.html" class="nav-item">🏠 ප්‍රධාන පිටුව</a>
+    <a href="software.html" class="nav-item">💻 මෘදුකාංග (Software)</a>
+    <a href="music.html" class="nav-item active">🎵 ගීත හා සංගීතය</a>
+    <a href="books.html" class="nav-item">📚 පොත්පත් (Books)</a>
+    <a href="creations.html" class="nav-item">🎨 නිර්මාණ (Art/Media)</a>
+    <a href="matrimony.html" class="nav-item">💍 මංගල යෝජනා</a>
+    <a href="jobs.html" class="nav-item">💼 රැකියා (Jobs)</a>
+    <a href="help.html" class="nav-item">🤝 උදව් උපකාර (Free)</a>
+</nav>
+
+<div class="admin-bar" id="adminBar">
+    <div class="admin-tabs">
+        <button class="tab-btn active" id="tabApproved" onclick="switchAdminTab('approved')">✅ අනුමත ගීත</button>
+        <button class="tab-btn" id="tabPending" onclick="switchAdminTab('pending')">⏳ අනුමැතියට ඇති ගීත (<span id="pendingCount">0</span>)</button>
+        <a href="#adminBox" class="tab-btn" style="background:#2563eb;">⚙️ බැංකු / WhatsApp සැකසුම්</a>
+        <a href="admin.html" class="tab-btn" style="background:#10b981;">📊 Admin පුවරුව</a>
+    </div>
+    <button class="btn btn-red" onclick="adminLogout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <div class="hero-card">
+        <h1>🎵 CheapSite ගීත හා සංගීත නිර්මාණ</h1>
+        <p>අලුත් පද රචනා සහ සම්පූර්ණ ගීත පෙරදසුන් (Preview) අසා මිලදී ගන්න. ඔබ ලියූ ගීත වලට <strong>රු. 1,500/-</strong> කට Music නිර්මාණය කරවාගෙන මෙහිම විකුණා ගන්න (15% කොමිස් ක්‍රමයට).</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="#serviceBox" class="btn btn-green">🎹 ඔබේ ගීතයට Music දමන්න (Rs. 1,500)</a>
+            <a href="#sellBox" class="btn btn-yellow">🎤 ගීතයක් විකුණන්න (15% කොමිස්)</a>
+        </div>
+    </div>
+
+    <!-- BOX 1: ADMIN SETTINGS -->
+    <div class="panel-box" id="adminBox">
+        <h3>
+            <span>🛠️ Admin ගෙවීම් සහ WhatsApp සැකසුම් (Firebase)</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Admin WhatsApp අංකය</label>
+                <input type="text" id="cfgWhatsapp" value="94770000000" oninput="updateLiveLinks()">
+            </div>
+            <div class="form-group">
+                <label>බැංකුව (Bank Name)</label>
+                <input type="text" id="cfgBank" value="ලංකා බැංකුව (Bank of Ceylon)">
+            </div>
+            <div class="form-group">
+                <label>ගිණුම් හිමියා (Account Name)</label>
+                <input type="text" id="cfgAccName" value="ඩබ්.එම්.ආර්.බී. විජේසිංහ">
+            </div>
+            <div class="form-group">
+                <label>ගිණුම් අංකය (Account Number)</label>
+                <input type="text" id="cfgAccNo" value="76747462">
+            </div>
+            <div class="form-group">
+                <label>ශාඛාව (Branch)</label>
+                <input type="text" id="cfgBranch" value="අනුරාධපුර නගර ශාඛාව">
+            </div>
+            <div class="form-group">
+                <label>PayHere / Card Payment Link</label>
+                <input type="url" id="cfgCardUrl" placeholder="https://payhere.lk/..." oninput="updateLiveLinks()">
+            </div>
+        </div>
+        <button type="button" class="btn btn-blue" onclick="saveAdminSettings()">💾 සැකසුම් සුරකින්න</button>
+    </div>
+
+    <!-- BOX 2: PUT MUSIC TO LYRICS SERVICE (RS. 1500) -->
+    <div class="panel-box" id="serviceBox">
+        <h3>
+            <span>🎹 ඔබේ පද රචනයට Music දමාගන්න (රු. 1,500)</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ඔබේ නම *</label>
+                <input type="text" id="srvName" placeholder="ඔබේ නම" oninput="updateLiveLinks()">
+            </div>
+            <div class="form-group">
+                <label>කැමති සංගීත ශෛලිය</label>
+                <select id="srvStyle" onchange="updateLiveLinks()">
+                    <option value="සරල සුභාවිත ගීත (Acoustic / Melody)">සරල සුභාවිත ගීත (Acoustic / Melody)</option>
+                    <option value="විරහ / ආදර ගීත (Romantic / Sad)">විරහ / ආදර ගීත (Romantic / Sad)</option>
+                    <option value="වේග රිද්ම / Baila (Pop / Dance)">වේග රිද්ම / Baila (Pop / Dance)</option>
+                    <option value="රැප් / Hip-Hop">රැප් / Hip-Hop</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>ඔබේ පද රචනය (Lyrics) *</label>
+            <textarea id="srvLyrics" rows="4" placeholder="ඔබ ලියූ ගීතයේ පද ටික මෙතැන Paste කරන්න..." oninput="updateLiveLinks()"></textarea>
+        </div>
+        <a id="waServiceLink" href="https://wa.me/94770000000" target="_blank" class="btn btn-whatsapp">
+            💬 WhatsApp හරහා ඇණවුම යොමු කරන්න
+        </a>
+    </div>
+
+    <!-- BOX 3: SELL SONG / LYRICS -->
+    <div class="panel-box" id="sellBox">
+        <h3>
+            <span>🎤 ගීතයක් හෝ පද රචනයක් විකිණීමට දමන්න</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <form id="sellSongForm" onsubmit="submitSong(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>ගීතයේ නම *</label>
+                    <input type="text" id="newTitle" required placeholder="උදා: වැව් බැම්මේ සුළඟ" oninput="updateLiveLinks()">
+                </div>
+                <div class="form-group">
+                    <label>නිර්මාණකරු / රචකයාගේ නම *</label>
+                    <input type="text" id="newCreator" required placeholder="ඔබේ නම" oninput="updateLiveLinks()">
+                </div>
+                <div class="form-group">
+                    <label>වර්ගය *</label>
+                    <select id="newType" onchange="updateLiveLinks()">
+                        <option value="song">🎧 සම්පූර්ණ ගීතය (Music + Lyrics)</option>
+                        <option value="lyrics">📝 පද රචනය පමණක් (Lyrics)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>මිල (රුපියල් - Rs.) *</label>
+                    <input type="number" id="newPrice" required value="2000" min="100" oninput="calcMusicCommission(); updateLiveLinks();">
+                </div>
+                <div class="form-group">
+                    <label>ඔබගේ WhatsApp අංකය *</label>
+                    <input type="tel" id="newPhone" required placeholder="0771234567">
+                </div>
+                <div class="form-group">
+                    <label>ගීතයේ MP3 Link එක (Preview/Audio URL)</label>
+                    <input type="url" id="newAudioUrl" placeholder="https://example.com/song.mp3" oninput="updateLiveLinks()">
+                </div>
+            </div>
+
+            <div class="comm-calc" id="musicCommBox">
+                📊 <b>කොමිස් ගණනය (15%):</b> අලෙවි වූ පසු 15% ක සේවා ගාස්තුව (<b>රු. <span id="mCommCut">300</span></b>) අඩු කර ඉතිරි 85% (<b>රු. <span id="mSellerNet">1,700</span></b>) ඔබගේ ගිණුමට බැර කෙරේ.
+            </div>
+
+            <div class="form-group">
+                <label>🔒 සම්පූර්ණ ගොනුවේ Google Drive Link එක (තහවුරු කිරීම සඳහා - Admin ට පමණක් පෙනේ) *</label>
+                <input type="url" id="newSourceLink" required placeholder="https://drive.google.com/...">
+            </div>
+
+            <div class="form-group">
+                <label>පද රචනය (පළමු පේළි 4 පමණක් ගැනුම්කරුවන්ට Preview ලෙස පෙන්වයි) *</label>
+                <textarea id="newLyrics" rows="4" required placeholder="ගීතයේ සම්පූර්ණ පද රචනය මෙතැන ලියන්න..." oninput="updateLiveLinks()"></textarea>
+            </div>
+
+            <div class="form-group" id="musicTermsWrap">
+                <label style="display:flex; align-items:flex-start; gap:8px; font-weight:600; cursor:pointer; flex-direction:row;">
+                    <input type="checkbox" id="agreeMusicTerms" style="width:auto; margin-top:4px;">
+                    <span>මෙම නිර්මාණය මාගේ සත්‍ය නිර්මාණයක් බවත්, අලෙවි වූ පසු 15% ක කොමිස් මුදලක් අඩු කර ඉතිරි 85% ලබා ගැනීමටත් එකඟ වෙමි.</span>
+                </label>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+                <button type="submit" id="submitSongBtn" class="btn btn-yellow">🚀 අනුමැතිය සඳහා යොමු කරන්න</button>
+                <a id="waSellLink" href="https://wa.me/94770000000" target="_blank" class="btn btn-whatsapp">
+                    💬 WhatsApp හරහා Admin දැනුවත් කරන්න
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- BOX 4: CHECKOUT / BUY SONG -->
+    <div class="panel-box" id="checkoutBox">
+        <h3>
+            <span>💳 ගීතය මිලදී ගැනීම (Checkout)</span>
+            <a href="#top" class="btn btn-red">✖ වසන්න</a>
+        </h3>
+        <div id="checkoutSummary" style="background:#eff6ff; padding:12px; border-radius:8px; margin-bottom:12px;"></div>
+
+        <input type="radio" name="payMethodRadio" id="radioBank" class="radio-tab-input" checked>
+        <input type="radio" name="payMethodRadio" id="radioCard" class="radio-tab-input">
+
+        <div class="pay-tabs">
+            <label for="radioBank" class="pay-tab-label">🏦 බැංකු Online ගෙවීම</label>
+            <label for="radioCard" class="pay-tab-label">💳 කාඩ්පත් ගෙවීම (Card)</label>
+        </div>
+
+        <!-- BANK ONLINE TRANSFER TAB -->
+        <div class="tab-content-bank">
+            <div id="bankInfoBox" style="background:#ecfdf5; border:1px solid #10b981; padding:12px; border-radius:8px; margin-bottom:10px; line-height:1.7;"></div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>ඔබේ නම *</label>
+                    <input type="text" id="buyerName" placeholder="ගැනුම්කරුගේ නම" oninput="updateLiveLinks()">
+                </div>
+                <div class="form-group">
+                    <label>Online Transfer Reference අංකය</label>
+                    <input type="text" id="bankRef" placeholder="උදා: TXN-854210" oninput="updateLiveLinks()">
+                </div>
+            </div>
+            <a id="waBankLink" href="#" target="_blank" class="btn btn-whatsapp">
+                ✅ ගෙවීම් රිසිට්පත WhatsApp කර සම්පූර්ණ ගීතය ලබා ගන්න
+            </a>
+        </div>
+
+        <!-- CARD PAYMENT TAB -->
+        <div class="tab-content-card">
+            <div id="gatewayLinkDiv" style="display:none; margin-bottom:12px;">
+                <a id="gatewayAnchor" href="#" target="_blank" class="btn btn-blue">🌐 PayHere / Stripe හරහා කාඩ්පතින් ගෙවන්න</a>
+            </div>
+            <p style="font-size:0.85rem; color:#475569; margin-bottom:10px;">
+                Visa / MasterCard මගින් ගෙවීම් සිදු කිරීමට පහත බොත්තම ඔබා WhatsApp හරහා ක්ෂණික Card Payment Link එක ලබාගන්න:
+            </p>
+            <a id="waCardLink" href="#" target="_blank" class="btn btn-green">
+                🔒 කාඩ්පතින් ගෙවා සම්පූර්ණ ගීතය ලබා ගන්න
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-card">
+        <input type="text" id="searchInput" placeholder="🔍 සොයන්න (උදා: M-1001, ආදර, විරහ...)" onkeyup="renderSongs()">
+        <select id="typeFilter" onchange="renderSongs()">
+            <option value="all">සියලුම ගීත වර්ග (All Types)</option>
+            <option value="song">🎧 සම්පූර්ණ ගීත (Audio / Music)</option>
+            <option value="lyrics">📝 පද රචනා පමණක් (Lyrics)</option>
+        </select>
+        <input type="number" id="maxPriceFilter" placeholder="උපරිම මිල (Max Price Rs.)" onkeyup="renderSongs()" onchange="renderSongs()">
+    </div>
+
+    <h2 id="gridHeading" style="margin-bottom:15px;">🎵 අලෙවියට ඇති ගීත සහ පද රචනා (<span id="songCount">0</span>)</h2>
+
+    <!-- Songs Grid -->
+    <div class="songs-grid" id="songsGrid">
+        <p style="grid-column:1/-1; text-align:center; padding:30px;">ගීත පූරණය වෙමින් පවතී...</p>
+    </div>
+
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>🔒 Admin Login</h3>
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+        </div>
+        <form onsubmit="adminLogin(event)">
+            <div class="form-group">
+                <label>Admin Email:</label>
+                <input type="email" id="adminEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="adminPassword" required>
+            </div>
+            <button type="submit" class="btn btn-yellow" style="width:100%; justify-content:center; padding:10px;">Login වන්න</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <a href="policies.html#terms">Terms & Conditions</a> |
+    <a href="policies.html#privacy">Privacy Policy</a> |
+    <a href="policies.html#refund">Refund Policy</a>
+    <p style="margin-top:8px; font-size:0.78rem; color:#94a3b8;">© 2026 CheapSite.lk - All Rights Reserved.</p>
+</footer>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, getDoc, setDoc, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+        authDomain: "wijesingheapp.firebaseapp.com",
+        databaseURL: "https://wijesingheapp-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "wijesingheapp",
+        storageBucket: "wijesingheapp.firebasestorage.app",
+        messagingSenderId: "791191649732",
+        appId: "1:791191649732:web:ffb77cbad39f61bd717891"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    let isAdmin = false;
+    let currentAdminTab = 'approved';
+    let allSongs = [];
+    let selectedSong = { code: "M-1001", title: "ගීතය", creator: "", price: 1500 };
+
+    let config = {
+        whatsapp: "94770000000",
+        bank: "ලංකා බැංකුව (Bank of Ceylon)",
+        accName: "ඩබ්.එම්.ආර්.බී. විජේසිංහ",
+        accNo: "76747462",
+        branch: "අනුරාධපුර නගර ශාඛාව",
+        cardUrl: ""
+    };
+
+    // Auth State Listener
+    onAuthStateChanged(auth, (user) => {
+        isAdmin = !!user;
+        document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
+        document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
+        document.getElementById('musicTermsWrap').style.display = isAdmin ? 'none' : 'block';
+        calcMusicCommission();
+        renderSongs();
+    });
+
+    // Load Admin Settings from Firestore
+    async function loadSettings() {
+        try {
+            const snap = await getDoc(doc(db, "settings", "musicPayment"));
+            if (snap.exists()) {
+                config = { ...config, ...snap.data() };
+            }
+            document.getElementById("cfgWhatsapp").value = config.whatsapp;
+            document.getElementById("cfgBank").value = config.bank;
+            document.getElementById("cfgAccName").value = config.accName;
+            document.getElementById("cfgAccNo").value = config.accNo;
+            document.getElementById("cfgBranch").value = config.branch;
+            document.getElementById("cfgCardUrl").value = config.cardUrl || "";
+            updateLiveLinks();
+        } catch (err) {
+            console.log("Using default settings:", err.message);
+        }
+    }
+
+    window.saveAdminSettings = async () => {
+        if (!isAdmin) return alert("Admin පමණක් අවසර ඇත!");
+        config.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "94770000000";
+        config.bank = document.getElementById("cfgBank").value.trim();
+        config.accName = document.getElementById("cfgAccName").value.trim();
+        config.accNo = document.getElementById("cfgAccNo").value.trim();
+        config.branch = document.getElementById("cfgBranch").value.trim();
+        config.cardUrl = document.getElementById("cfgCardUrl").value.trim();
+
+        try {
+            await setDoc(doc(db, "settings", "musicPayment"), config, { merge: true });
+            updateLiveLinks();
+            alert("✅ Admin සැකසුම් Firebase වෙත සාර්ථකව සුරකින ලදී!");
+            window.location.hash = "#top";
+        } catch (err) {
+            alert("දෝෂයකි: " + err.message);
+        }
+    };
+
+    // Generate Auto-Incrementing Music Code (M-1001, M-1002...)
+    async function generateMusicCode() {
+        const counterRef = doc(db, "counters", "musicCounter");
+        try {
+            const newNum = await runTransaction(db, async (transaction) => {
+                const counterDoc = await transaction.get(counterRef);
+                let current = 1000;
+                if (counterDoc.exists() && counterDoc.data().count) {
+                    current = Number(counterDoc.data().count);
+                }
+                const next = current + 1;
+                transaction.set(counterRef, { count: next }, { merge: true });
+                return next;
+            });
+            return "M-" + newNum;
+        } catch (err) {
+            return "M-" + Math.floor(1000 + Math.random() * 9000);
+        }
+    }
+
+    // 15% Commission Calculator
+    window.calcMusicCommission = () => {
+        const price = Number(document.getElementById('newPrice').value) || 0;
+        const box = document.getElementById('musicCommBox');
+        if (isAdmin || price <= 0) {
+            box.style.display = 'none';
+            return;
+        }
+        box.style.display = 'block';
+        const comm = Math.round(price * 0.15);
+        const net = price - comm;
+        document.getElementById('mCommCut').innerText = comm.toLocaleString();
+        document.getElementById('mSellerNet').innerText = net.toLocaleString();
+    };
+
+    // Load Songs from Firestore
+    async function loadSongs() {
+        const grid = document.getElementById('songsGrid');
+        try {
+            const q = query(collection(db, "music"), orderBy("createdAt", "desc"));
+            const snapshot = await getDocs(q);
+            allSongs = [];
+            let pendingCount = 0;
+
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                data.id = docSnap.id;
+                allSongs.push(data);
+                if (data.status === 'pending') pendingCount++;
+            });
+
+            document.getElementById('pendingCount').innerText = pendingCount;
+            renderSongs();
+        } catch (err) {
+            grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#ef4444; padding:20px;">දත්ත ලබාගැනීමේ දෝෂයකි: ${err.message}</p>`;
+        }
+    }
+
+    // Submit New Song to Firestore
+    window.submitSong = async (e) => {
+        e.preventDefault();
+        if (!isAdmin && !document.getElementById('agreeMusicTerms').checked) {
+            alert("⚠️ කරුණාකර 15% කොමිස් කොන්දේසියට එකඟ වන්න.");
+            return;
+        }
+
+        const btn = document.getElementById('submitSongBtn');
+        btn.disabled = true;
+        btn.innerText = "යොමු වෙමින් පවතී...";
+
+        try {
+            const code = await generateMusicCode();
+            const price = Number(document.getElementById('newPrice').value) || 1500;
+
+            const songData = {
+                code: code,
+                title: document.getElementById('newTitle').value.trim(),
+                creator: document.getElementById('newCreator').value.trim(),
+                type: document.getElementById('newType').value,
+                price: price,
+                commissionPercent: isAdmin ? 0 : 15,
+                sellerNetAmount: isAdmin ? price : Math.round(price * 0.85),
+                phone: document.getElementById('newPhone').value.trim(),
+                audioUrl: document.getElementById('newAudioUrl').value.trim(),
+                sourceLink: document.getElementById('newSourceLink').value.trim(),
+                lyrics: document.getElementById('newLyrics').value.trim(),
+                isOfficial: isAdmin,
+                status: isAdmin ? 'approved' : 'pending',
+                createdAt: serverTimestamp()
+            };
+
+            await addDoc(collection(db, "music"), songData);
+            alert(isAdmin
+                ? `✅ ඔබගේ Official නිර්මාණය (${code}) සාර්ථකව පළ විය!`
+                : `✅ ඔබගේ නිර්මාණය (${code}) Admin අනුමැතිය සඳහා යොමු විය! පරීක්ෂා කිරීමෙන් පසු වෙබ් අඩවියේ ප්‍රසිද්ධ වනු ඇත.`
+            );
+            document.getElementById('sellSongForm').reset();
+            window.location.hash = "#top";
+            await loadSongs();
+        } catch (err) {
+            alert("දෝෂයකි: " + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "🚀 අනුමැතිය සඳහා යොමු කරන්න";
+        }
+    };
+
+    window.approveSong = async (id) => {
+        try {
+            await updateDoc(doc(db, "music", id), { status: 'approved' });
+            alert("✅ ගීතය අනුමත කර ප්‍රසිද්ධ කළා!");
+            await loadSongs();
+        } catch (err) {
+            alert("දෝෂයකි: " + err.message);
+        }
+    };
+
+    window.deleteSong = async (id) => {
+        if (confirm("මෙම නිර්මාණය ස්ථිරවම මකා දැමීමට විශ්වාසද?")) {
+            try {
+                await deleteDoc(doc(db, "music", id));
+                await loadSongs();
+            } catch (err) {
+                alert("දෝෂයකි: " + err.message);
+            }
+        }
+    };
+
+    window.startCheckout = (code) => {
+        const found = allSongs.find(s => s.code === code);
+        if (!found) return;
+        selectedSong = found;
+
+        document.getElementById("checkoutSummary").innerHTML =
+            `<strong>🔖 Reference අංකය: <span style="color:#d97706;">${selectedSong.code}</span> - ${selectedSong.title}</strong><br>` +
+            `✍️ නිර්මාණකරු: ${selectedSong.creator}<br>` +
+            `<strong style='color:#15803d; font-size:1.1rem;'>💰 ගෙවිය යුතු මුදල: රු. ${Number(selectedSong.price).toLocaleString()}</strong>`;
+
+        document.getElementById("bankInfoBox").innerHTML =
+            `<strong>🔖 Reference (අනිවාර්යයි):</strong> <strong style="color:#d97706;">${selectedSong.code}</strong><br>` +
+            `<strong>🏦 බැංකුව:</strong> ${config.bank} (${config.branch})<br>` +
+            `<strong>👤 ගිණුම් හිමියා:</strong> ${config.accName}<br>` +
+            `<strong>🔢 ගිණුම් අංකය:</strong> <strong>${config.accNo}</strong>`;
+
+        if (config.cardUrl) {
+            document.getElementById("gatewayLinkDiv").style.display = "block";
+            document.getElementById("gatewayAnchor").href = config.cardUrl;
+        } else {
+            document.getElementById("gatewayLinkDiv").style.display = "none";
+        }
+        updateLiveLinks();
+    };
+
+    window.updateLiveLinks = () => {
+        const wa = (document.getElementById("cfgWhatsapp").value.trim() || config.whatsapp);
+
+        const buyer = document.getElementById("buyerName").value.trim() || "පාරිභෝගිකයා";
+        const ref = document.getElementById("bankRef").value.trim() || "රිසිට්පත අමුණා ඇත";
+        const bankMsg = `✅ *CheapSite.lk - බැංකු Online ගෙවීම*
+
+🎵 ගීතය: ${selectedSong.code} - ${selectedSong.title}
+💰 මුදල: රු. ${selectedSong.price}
+👤 ගැනුම්කරු: ${buyer}
+🧾 Ref No: ${ref}
+
+කරුණාකර සම්පූර්ණ ගීතයේ Link එක එවන්න.`;
+        document.getElementById("waBankLink").href = `https://wa.me/${wa}?text=${encodeURIComponent(bankMsg)}`;
+
+        const cardMsg = `💳 *CheapSite.lk - කාඩ්පත් ගෙවීම (Card Link)*
+
+🎵 ගීතය: ${selectedSong.code} - ${selectedSong.title}
+💰 මුදල: රු. ${selectedSong.price}
+
+කරුණාකර Visa/MasterCard ගෙවීම් Link එක එවන්න.`;
+        document.getElementById("waCardLink").href = `https://wa.me/${wa}?text=${encodeURIComponent(cardMsg)}`;
+
+        const srvName = document.getElementById("srvName").value.trim() || "රචකයා";
+        const srvStyle = document.getElementById("srvStyle").value;
+        const srvLyrics = document.getElementById("srvLyrics").value.trim() || "(පද රචනය මෙතැනට)";
+        const srvMsg = `🎹 *ගීතයකට Music දමාගැනීමේ ඇණවුම (රු. 1,500)*
+
+👤 නම: ${srvName}
+🎶 ශෛලිය: ${srvStyle}
+📝 පද රචනය:
+${srvLyrics}`;
+        document.getElementById("waServiceLink").href = `https://wa.me/${wa}?text=${encodeURIComponent(srvMsg)}`;
+
+        const nTitle = document.getElementById("newTitle").value.trim() || "අලුත් ගීතය";
+        const nCreator = document.getElementById("newCreator").value.trim() || "නිර්මාණකරු";
+        const nPrice = document.getElementById("newPrice").value || "2000";
+        const sellMsg = `🎤 *CheapSite.lk - අලුත් ගීතයක් විකිණීමට යොමු කිරීම*
+
+🎵 ගීතය: ${nTitle}
+✍️ නිර්මාණකරු: ${nCreator}
+💰 මිල: රු. ${nPrice}`;
+        document.getElementById("waSellLink").href = `https://wa.me/${wa}?text=${encodeURIComponent(sellMsg)}`;
+    };
+
+    window.limitAudioPreview = (audioEl) => {
+        if (audioEl.currentTime >= 30) {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+            alert("තත්පර 30 ක නොමිලේ පෙරදසුන (Preview) අවසන්! සම්පූර්ණ ගීතය ලබා ගැනීමට 'මිලදී ගන්න' බොත්තම ඔබන්න.");
+        }
+    };
+
+    window.renderSongs = () => {
+        const q = document.getElementById("searchInput").value.toLowerCase().trim();
+        const typeF = document.getElementById("typeFilter").value;
+        const maxP = parseFloat(document.getElementById("maxPriceFilter").value);
+
+        const filtered = allSongs.filter((s) => {
+            if (isAdmin && currentAdminTab === 'pending') {
+                if (s.status !== 'pending') return false;
+            } else {
+                if (s.status !== 'approved') return false;
+            }
+
+            const matchQ = (s.title || '').toLowerCase().includes(q) ||
+                           (s.code || '').toLowerCase().includes(q) ||
+                           (s.creator || '').toLowerCase().includes(q) ||
+                           (s.lyrics || '').toLowerCase().includes(q);
+            const matchT = typeF === "all" || s.type === typeF;
+            const matchP = isNaN(maxP) || Number(s.price) <= maxP;
+            return matchQ && matchT && matchP;
+        });
+
+        document.getElementById("gridHeading").innerHTML = (isAdmin && currentAdminTab === 'pending')
+            ? `⏳ අනුමැතිය බලාපොරොත්තුවෙන් ඇති ගීත (<span id="songCount">${filtered.length}</span>)`
+            : `🎵 අලෙවියට ඇති ගීත සහ පද රචනා (<span id="songCount">${filtered.length}</span>)`;
+
+        const grid = document.getElementById("songsGrid");
+
+        if (filtered.length === 0) {
+            grid.innerHTML = "<p style='grid-column:1/-1; text-align:center; color:#64748b; padding:30px;'>ගැලපෙන ගීත කිසිවක් හමු නොවීය.</p>";
+            return;
+        }
+
+        let html = "";
+        filtered.forEach((s) => {
+            const isSong = s.type === "song";
+            const lines = (s.lyrics || "").split("\n").filter(l => l.trim() !== "").slice(0, 4).join("\n");
+            const code = s.code || s.id.substring(0, 6).toUpperCase();
+
+            html += `
+            <div class="song-card ${s.isOfficial ? 'official' : ''}">
+                <div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:4px;">
+                        <span style="background:#1e293b; color:#fff; font-weight:800; font-size:0.78rem; padding:3px 8px; border-radius:6px;">🔖 ${code}</span>
+                        <span style="background:${isSong ? '#dcfce7; color:#166534;' : '#fef3c7; color:#92400e;'} font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:12px;">
+                            ${isSong ? '🎧 සම්පූර්ණ ගීතය' : '📝 පද රචනය'}
+                        </span>
+                    </div>
+                    <div style="font-size:1.12rem; font-weight:700; color:#0f172a; margin-bottom:3px;">${s.title}</div>
+                    <div style="font-size:0.84rem; color:#64748b;">✍️ නිර්මාණකරු: ${s.creator}</div>
+                    <div class="preview-box">
+                        <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:#d97706; margin-bottom:6px;">
+                            <span>🔒 පෙරදසුන (Preview Only)</span>
+                            <span>${isSong ? 'තත්පර 30 සීමාව' : 'පළමු පේළි 4'}</span>
+                        </div>
+                        ${isSong && s.audioUrl ? `<audio controls controlsList="nodownload" ontimeupdate="limitAudioPreview(this)" style="width:100%; height:36px; margin-bottom:6px;"><source src="${s.audioUrl}" type="audio/mpeg"></audio>` : ''}
+                        <div style="font-size:0.88rem; color:#334155; white-space:pre-line;">${lines || 'පද රචනය ඇතුළත් කර නොමැත.'}</div>
+                        <div style="text-align:center; font-size:0.75rem; color:#64748b; margin-top:6px; padding-top:5px; border-top:1px solid #e2e8f0;">... සම්පූර්ණ නිර්මාණය මිලදී ගත් පසු ලැබේ ...</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card-footer">
+                        <div class="price-tag">රු. ${Number(s.price).toLocaleString()}</div>
+                        <a href="#checkoutBox" class="btn btn-green" onclick="startCheckout('${code}')">💳 මිලදී ගන්න</a>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="admin-verify-box">
+                        <b>🔒 Admin තහවුරු කිරීමේ Link:</b><br>
+                        <a href="${s.sourceLink}" target="_blank" style="color:#1d4ed8; font-weight:700;">${s.sourceLink || 'No Link'}</a><br>
+                        <span>📞 Seller: ${s.phone || 'N/A'} | කොමිස් (15%): රු. ${Math.round(Number(s.price) * 0.15).toLocaleString()}</span>
+                    </div>
+                    <div class="admin-controls">
+                        ${s.status === 'pending' ? `<button style="background:#10b981;" onclick="approveSong('${s.id}')">✅ Approve</button>` : ''}
+                        <button style="background:#ef4444;" onclick="deleteSong('${s.id}')">🗑️ Delete</button>
+                    </div>` : ''}
+                </div>
+            </div>`;
+        });
+        grid.innerHTML = html;
+    };
+
+    window.switchAdminTab = (tab) => {
+        currentAdminTab = tab;
+        document.getElementById('tabApproved').classList.toggle('active', tab === 'approved');
+        document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
+        renderSongs();
+    };
+
+    window.openLoginModal = () => { document.getElementById('loginModal').style.display = 'flex'; };
+    window.closeLoginModal = () => { document.getElementById('loginModal').style.display = 'none'; };
+
+    window.adminLogin = async (e) => {
+        e.preventDefault();
+        try {
+            await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
+            closeLoginModal();
+        } catch (err) {
+            alert("Login අසාර්ථකයි! Email හෝ Password පරීක්ෂා කරන්න.");
+        }
+    };
+
+    window.adminLogout = async () => { await signOut(auth); };
+
+    loadSettings().then(() => loadSongs());
+</script>
+
+</body>
+</html>
