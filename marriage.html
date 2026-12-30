@@ -385,22 +385,21 @@
         </div>
     </div>
 
-    <!-- Firebase SDKs (Compat version for easy static HTML hosting) -->
+    <!-- Firebase SDKs (Compat version for static HTML hosting) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
     <script>
-        // =========================================================================
-        // 🔥 ඔබගේ wijesingheapp Firebase Config විස්තර පහත කොටසට ඇතුළත් කරන්න 🔥
-        // =========================================================================
+        // Your web app's Firebase configuration (wijesingheapp)
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
+            apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
             authDomain: "wijesingheapp.firebaseapp.com",
-            databaseURL: "https://wijesingheapp-default-rtdb.firebaseio.com",
+            databaseURL: "https://wijesingheapp-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "wijesingheapp",
-            storageBucket: "wijesingheapp.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            storageBucket: "wijesingheapp.firebasestorage.app",
+            messagingSenderId: "791191649732",
+            appId: "1:791191649732:web:ffb77cbad39f61bd717891",
+            measurementId: "G-Y5YP574NBY"
         };
 
         // Default Fallback Settings
@@ -414,16 +413,11 @@
 
         // Initialize Firebase Real-time Database
         try {
-            if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
-                firebase.initializeApp(firebaseConfig);
-                db = firebase.database();
-                isFirebaseReady = true;
-                updateFbBadge(true);
-                initFirebaseLiveSync();
-            } else {
-                updateFbBadge(false);
-                initLocalFallback();
-            }
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+            isFirebaseReady = true;
+            updateFbBadge(true);
+            initFirebaseLiveSync();
         } catch (e) {
             console.error("Firebase Init Error:", e);
             updateFbBadge(false);
@@ -435,11 +429,11 @@
             if (connected) {
                 badge.style.background = "#dcfce7";
                 badge.style.color = "#166534";
-                badge.innerText = "🟢 Firebase Live සම්බන්ධයි (Real-time Sync Active)";
+                badge.innerText = "🟢 wijesingheapp Firebase සම්බන්ධයි (Live Sync)";
             } else {
                 badge.style.background = "#fee2e2";
                 badge.style.color = "#991b1b";
-                badge.innerText = "⚠️ Firebase Config ඇතුළත් කර නැත (Local Mode)";
+                badge.innerText = "⚠️ Firebase සම්බන්ධතා දෝෂයකි (Local Mode)";
             }
         }
 
@@ -460,7 +454,6 @@
                     if (data.adminPassword) adminPassword = data.adminPassword;
                     updateFeeDisplay();
                 } else {
-                    // Initialize defaults in Firebase on first run
                     settingsRef.set({
                         fee: currentFee,
                         secretCode: secretCode,
@@ -468,6 +461,9 @@
                         adminPassword: adminPassword
                     });
                 }
+            }, (error) => {
+                console.warn("Database read permission error:", error);
+                updateFbBadge(false);
             });
 
             // 2. Increment Real Page Views atomically
@@ -498,7 +494,7 @@
             });
         }
 
-        // Local fallback if Firebase keys are not yet pasted
+        // Local fallback
         function initLocalFallback() {
             updateFeeDisplay();
             let views = parseInt(localStorage.getItem('matrimonyRealViews') || "0") + 1;
@@ -626,7 +622,7 @@
             localStorage.setItem('matrimonyWhatsapp', adminWhatsapp);
             localStorage.setItem('matrimonyAdminPass', adminPassword);
 
-            // Save to Firebase Real-time Database if connected
+            // Save to Firebase Real-time Database
             if (isFirebaseReady && db) {
                 db.ref('cheapsite_marriage/settings').set({
                     fee: currentFee,
@@ -635,14 +631,14 @@
                     adminPassword: adminPassword
                 }).then(() => {
                     updateFeeDisplay();
-                    alert("Firebase හරහා සියලුම උපකරණ සඳහා සැකසුම් සජීවීව සුරැකුණි!");
+                    alert("wijesingheapp Firebase හරහා සියලුම උපකරණ සඳහා සැකසුම් සජීවීව සුරැකුණි!");
                     closeAdminModal();
                 }).catch((err) => {
-                    alert("Firebase දෝෂයකි: " + err.message);
+                    alert("Firebase Database Rules පරීක්ෂා කරන්න: " + err.message);
                 });
             } else {
                 updateFeeDisplay();
-                alert("සැකසුම් සුරැකුණි! (Firebase Config ඇතුළත් කළ පසු සියලුම උපකරණවලට සජීවීව යාවත්කාලීන වේ)");
+                alert("සැකසුම් සුරැකුණි!");
                 closeAdminModal();
             }
         }
