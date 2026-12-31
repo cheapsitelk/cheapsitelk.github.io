@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CheapSite.lk - රැකියා ඇබෑර්තු (Jobs & Vacancies)</title>
+<style>
+:root { --primary:#2563eb; --primary-dark:#1e40af; --accent:#f59e0b; --success:#10b981; --danger:#ef4444; --bg:#f8fafc; --card:#ffffff; --text:#1f2937; --muted:#6b7280; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Tahoma,sans-serif; }
+body { background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; padding:12px 4%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); gap:10px; }
+.logo { font-size:1.7rem; font-weight:800; cursor:pointer; }
+.logo span { color:var(--accent); }
+.nav-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#google_translate_element { background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:6px; }
+.goog-te-gadget { color:white !important; font-size:0.8rem !important; }
+.goog-te-gadget select { background:white; color:var(--text); border:none; padding:3px 6px; border-radius:4px; font-weight:600; cursor:pointer; }
+.btn { border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; transition:0.2s; font-size:0.9rem; display:inline-flex; align-items:center; gap:5px; text-decoration:none; }
+.btn-post { background:var(--accent); color:#111827; }
+.btn-post:hover { background:#d97706; }
+.btn-admin { background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); }
+.main-nav { background:#1e293b; padding:8px 4%; display:flex; gap:8px; overflow-x:auto; white-space:nowrap; border-bottom:2px solid var(--accent); scrollbar-width:none; }
+.main-nav::-webkit-scrollbar { display:none; }
+.nav-item { color:#e2e8f0; text-decoration:none; padding:6px 14px; border-radius:20px; font-size:0.85rem; font-weight:700; background:rgba(255,255,255,0.08); transition:0.2s; display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+.nav-item:hover, .nav-item.active { background:var(--accent); color:#111827; }
+.admin-bar { display:none; background:#111827; color:white; padding:10px 4%; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid var(--accent); }
+.admin-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+.tab-btn { background:#374151; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem; }
+.tab-btn.active { background:var(--accent); color:#111827; }
+.hero-banner { max-width:1200px; margin:15px auto 0; padding:0 15px; }
+.hero-box { background:linear-gradient(135deg,#1e3a8a,#1d4ed8); color:white; padding:18px 22px; border-radius:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:15px; }
+.fee-badge { background:#fef08a; color:#854d0e; padding:3px 10px; border-radius:20px; font-size:0.78rem; font-weight:800; display:inline-block; margin-bottom:6px; }
+.filter-container { max-width:1200px; margin:15px auto 20px; padding:15px; background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.main-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+.filter-container input, .filter-container select { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem; outline:none; }
+.container { max-width:1200px; margin:0 auto 50px; padding:0 15px; }
+.section-title { font-size:1.2rem; font-weight:700; margin-bottom:15px; display:flex; align-items:center; gap:8px; color:#1e3a8a; }
+.ads-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:20px; }
+.ad-card { background:var(--card); border-radius:12px; overflow:hidden; box-shadow:0 3px 8px rgba(0,0,0,0.06); display:flex; flex-direction:column; position:relative; border:1px solid #e2e8f0; transition:0.2s; }
+.ad-card:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.1); }
+.badge-cat { position:absolute; top:10px; left:10px; background:var(--primary); color:white; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:700; z-index:2; }
+.badge-type { position:absolute; top:10px; right:10px; background:#0f172a; color:#f8fafc; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:700; z-index:2; }
+.badge-pending { position:absolute; bottom:10px; right:10px; background:#f59e0b; color:#111827; padding:2px 8px; border-radius:12px; font-size:0.75rem; font-weight:800; z-index:2; }
+.ad-img-wrap { position:relative; width:100%; height:170px; background:#e2e8f0; }
+.ad-img { width:100%; height:100%; object-fit:cover; }
+.ad-body { padding:15px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between; }
+.ad-meta { display:flex; justify-content:space-between; font-size:0.78rem; color:var(--primary-dark); font-weight:700; margin-bottom:5px; }
+.ad-title { font-size:1.12rem; font-weight:700; margin-bottom:4px; color:#111827; }
+.ad-company { font-size:0.86rem; font-weight:700; color:#475569; margin-bottom:6px; }
+.ad-salary { display:inline-block; background:#dcfce7; color:#166534; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+.ad-desc { font-size:0.85rem; color:#4b5563; margin-bottom:12px; }
+.action-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.btn-call { background:#0284c7; color:white; justify-content:center; padding:9px; font-size:0.88rem; }
+.btn-wa { background:#25D366; color:white; justify-content:center; padding:9px; font-size:0.88rem; }
+.admin-controls { margin-top:10px; padding-top:10px; border-top:1px solid #e5e7eb; display:flex; gap:6px; }
+.admin-controls button { flex:1; padding:6px; font-size:0.8rem; border:none; border-radius:5px; cursor:pointer; font-weight:700; color:white; }
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:2000; justify-content:center; align-items:center; padding:15px; }
+.modal-box { background:white; width:100%; max-width:550px; max-height:90vh; overflow-y:auto; border-radius:12px; padding:22px; position:relative; }
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #e5e7eb; padding-bottom:10px; }
+.close-modal { font-size:1.5rem; cursor:pointer; color:var(--muted); font-weight:bold; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.form-group { margin-bottom:12px; }
+.form-group.full { grid-column:1 / -1; }
+.form-group label { display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px; color:#374151; }
+.form-group input, .form-group select, .form-group textarea { width:100%; padding:9px 11px; border:1px solid #d1d5db; border-radius:7px; font-size:0.9rem; }
+.pay-box { background:#eff6ff; border:1px solid #bfdbfe; padding:12px; border-radius:8px; margin-bottom:12px; font-size:0.85rem; color:#1e3a8a; }
+footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px; font-size:0.88rem; margin-top:40px; }
+@media (max-width:600px) { .form-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="window.location.href='index.html'">Cheap<span>Site</span>.lk</div>
+    <div class="nav-right">
+        <div id="google_translate_element"></div>
+        <button class="btn btn-post" onclick="openPostModal()">💼 රැකියා ඇබෑර්තුවක් දමන්න</button>
+        <button class="btn btn-admin" id="adminLoginBtn" onclick="openLoginModal()">🔒 Admin</button>
+    </div>
+</header>
+
+<nav class="main-nav">
+    <a href="index.html" class="nav-item">🏠 ප්‍රධාන පිටුව</a>
+    <a href="software.html" class="nav-item">💻 මෘදුකාංග</a>
+    <a href="music.html" class="nav-item">🎵 ගීත හා සංගීතය</a>
+    <a href="books.html" class="nav-item">📚 පොත්පත්</a>
+    <a href="art.html" class="nav-item">🎨 නිර්මාණ</a>
+    <a href="marriage.html" class="nav-item">💍 මංගල යෝජනා</a>
+    <a href="services.html" class="nav-item">🛠️ සේවා (Services)</a>
+    <a href="jobs.html" class="nav-item active">💼 රැකියා (Jobs)</a>
+    <a href="help.html" class="nav-item">🤝 උදව් උපකාර (Free)</a>
+</nav>
+
+<div class="admin-bar" id="adminBar">
+    <div class="admin-tabs">
+        <button class="tab-btn active" id="tabApproved" onclick="switchAdminTab('approved')">✅ අනුමත රැකියා</button>
+        <button class="tab-btn" id="tabPending" onclick="switchAdminTab('pending')">⏳ අනුමැතියට ඇති රැකියා (<span id="pendingCount">0</span>)</button>
+    </div>
+    <button class="btn" style="background:#ef4444; color:white; padding:6px 12px;" onclick="adminLogout()">Logout</button>
+</div>
+
+<div class="hero-banner">
+    <div class="hero-box">
+        <div>
+            <span class="fee-badge">💼 රැකියා දැන්වීම් ගාස්තුව: රු. 500 පමණි (දින 30ක් පුරා)</span>
+            <h2 style="font-size:1.35rem; margin-bottom:4px;">💼 CheapSite රැකියා ඇබෑර්තු හා වෘත්තීය අවස්ථා</h2>
+            <p style="font-size:0.88rem; color:#dbeafe;">දිවයින පුරා ඇති රජයේ සහ පෞද්ගලික අංශයේ රැකියා, Part-Time, Work From Home සහ විදේශ රැකියා අවස්ථා සොයාගන්න.</p>
+        </div>
+        <button class="btn btn-post" onclick="openPostModal()">+ රැකියා දැන්වීමක් දමන්න</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="filter-container">
+        <div class="main-filters">
+            <input type="text" id="fKeyword" placeholder="තනතුර හෝ ආයතනය (උදා: Driver, Accountant, J-101...)" onkeyup="applyFilters()">
+            <select id="fCategory" onchange="applyFilters()">
+                <option value="all">සියලුම ක්ෂේත්‍ර (All Fields)</option>
+                <option value="IT & Software">💻 IT & Software</option>
+                <option value="Accounting & Finance">📊 Accounting & Finance</option>
+                <option value="Sales & Marketing">📢 Sales & Marketing</option>
+                <option value="Driving & Delivery">🚚 Driving & Delivery</option>
+                <option value="Hotel & Hospitality">🏨 Hotel & Hospitality</option>
+                <option value="Factory & General Labour">🏭 Factory & General Labour</option>
+                <option value="Teaching & Education">🎓 Teaching & Education</option>
+                <option value="Foreign Jobs (විදේශ රැකියා)">✈️ Foreign Jobs (විදේශ රැකියා)</option>
+                <option value="වෙනත් රැකියා (Other)">💼 වෙනත් රැකියා (Other)</option>
+            </select>
+            <select id="fJobType" onchange="applyFilters()">
+                <option value="all">සියලුම වර්ග (Full/Part Time)</option>
+                <option value="Full-Time">Full-Time (පූර්ණ කාලීන)</option>
+                <option value="Part-Time">Part-Time (අර්ධ කාලීන)</option>
+                <option value="Work From Home">Work From Home (නිවසේ සිට)</option>
+                <option value="Contract / Internship">Contract / Internship</option>
+            </select>
+            <input type="text" id="fDistrict" placeholder="නගරය / දිස්ත්‍රික්කය..." onkeyup="applyFilters()">
+        </div>
+    </div>
+
+    <h3 class="section-title">💼 නවතම රැකියා ඇබෑර්තු</h3>
+    <div class="ads-grid" id="jobsGrid">
+        <p style="grid-column:1/-1; text-align:center; padding:30px; color:#6b7280;">රැකියා දැන්වීම් පූරණය වෙමින් පවතී...</p>
+    </div>
+</div>
+
+<!-- Post Job Modal -->
+<div class="modal" id="postModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>💼 නව රැකියා ඇබෑර්තුවක් පළ කරන්න</h3>
+            <span class="close-modal" onclick="closeModal('postModal')">&times;</span>
+        </div>
+        <div class="pay-box">
+            <strong>📢 දැන්වීම් ගාස්තුව: රු. 500/=</strong><br>
+            ගෙවීම් කර Reference අංකය ඇතුළත් කරන්න. Admin පරීක්ෂාවෙන් පසු දැන්වීම සජීවී වනු ඇත.
+        </div>
+        <form id="jobForm" onsubmit="submitJob(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>ක්ෂේත්‍රය (Category) *</label>
+                    <select id="jCategory" required>
+                        <option value="IT & Software">💻 IT & Software</option>
+                        <option value="Accounting & Finance">📊 Accounting & Finance</option>
+                        <option value="Sales & Marketing">📢 Sales & Marketing</option>
+                        <option value="Driving & Delivery">🚚 Driving & Delivery</option>
+                        <option value="Hotel & Hospitality">🏨 Hotel & Hospitality</option>
+                        <option value="Factory & General Labour">🏭 Factory & General Labour</option>
+                        <option value="Teaching & Education">🎓 Teaching & Education</option>
+                        <option value="Foreign Jobs (විදේශ රැකියා)">✈️ Foreign Jobs (විදේශ රැකියා)</option>
+                        <option value="වෙනත් රැකියා (Other)">💼 වෙනත් රැකියා (Other)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>රැකියා වර්ගය (Job Type) *</label>
+                    <select id="jType" required>
+                        <option value="Full-Time">Full-Time (පූර්ණ කාලීන)</option>
+                        <option value="Part-Time">Part-Time (අර්ධ කාලීන)</option>
+                        <option value="Work From Home">Work From Home (නිවසේ සිට)</option>
+                        <option value="Contract / Internship">Contract / Internship</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>තනතුර (Job Title) *</label>
+                    <input type="text" id="jTitle" placeholder="උදා: Accounts Executive / Driver" required>
+                </div>
+                <div class="form-group">
+                    <label>ආයතනයේ නම (Company Name) *</label>
+                    <input type="text" id="jCompany" placeholder="ආයතනයේ නම" required>
+                </div>
+                <div class="form-group">
+                    <label>මාසික වැටුප (Salary) *</label>
+                    <input type="text" id="jSalary" placeholder="උදා: රු. 65,000 - 80,000 / සාකච්ඡා කළ හැක" required>
+                </div>
+                <div class="form-group">
+                    <label>නගරය / දිස්ත්‍රික්කය *</label>
+                    <input type="text" id="jDistrict" placeholder="උදා: කොළඹ / අනුරාධපුර" required>
+                </div>
+                <div class="form-group">
+                    <label>දුරකථන / WhatsApp අංකය *</label>
+                    <input type="tel" id="jPhone" placeholder="07XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>ගෙවීම් Reference / Receipt අංකය *</label>
+                    <input type="text" id="jPayRef" placeholder="උදා: TXN-88921 (Admin නම් 'FREE')" required>
+                </div>
+                <div class="form-group full">
+                    <label>ආයතනික ලාංඡනය / දැන්වීම් ඡායාරූපය (අවශ්‍ය නම්):</label>
+                    <input type="file" id="jImg" accept="image/*">
+                </div>
+                <div class="form-group full">
+                    <label>සුදුසුකම් සහ රැකියා විස්තරය *</label>
+                    <textarea id="jDesc" rows="3" placeholder="අවශ්‍ය සුදුසුකම්, වයස් සීමාව, Email ලිපිනය සහ අමතර දීමනා සඳහන් කරන්න..." required></textarea>
+                </div>
+            </div>
+            <button type="submit" id="submitBtn" class="btn btn-post" style="width:100%; justify-content:center; padding:11px; font-size:1rem;">රැකියා දැන්වීම යොමු කරන්න</button>
+        </form>
+    </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-box" style="max-width:380px;">
+        <div class="modal-header"><h3>🔒 Admin Login</h3><span class="close-modal" onclick="closeModal('loginModal')">&times;</span></div>
+        <form onsubmit="adminLogin(event)">
+            <div class="form-group"><label>Admin Email:</label><input type="email" id="adminEmail" required></div>
+            <div class="form-group"><label>Password:</label><input type="password" id="adminPassword" required></div>
+            <button type="submit" class="btn btn-post" style="width:100%; justify-content:center;">Login වන්න</button>
+        </form>
+    </div>
+</div>
+
+<footer>© 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි. | රැකියා ඇබෑර්තු අංශය</footer>
+
+<script>
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({ pageLanguage:'si', includedLanguages:'si,en,ta,hi,ar,zh-CN,ja,ko', layout:google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay:false }, 'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+    authDomain: "wijesingheapp.firebaseapp.com",
+    databaseURL: "https://wijesingheapp-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "wijesingheapp",
+    storageBucket: "wijesingheapp.firebasestorage.app",
+    messagingSenderId: "791191649732",
+    appId: "1:791191649732:web:ffb77cbad39f61bd717891"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+let allJobs = [];
+let isAdmin = false;
+let currentAdminTab = 'approved';
+
+window.openPostModal = () => document.getElementById('postModal').style.display = 'flex';
+window.openLoginModal = () => document.getElementById('loginModal').style.display = 'flex';
+window.closeModal = (id) => document.getElementById(id).style.display = 'none';
+
+onAuthStateChanged(auth, (user) => {
+    isAdmin = !!user;
+    document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
+    document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
+    applyFilters();
+});
+
+window.adminLogin = async (e) => {
+    e.preventDefault();
+    try {
+        await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
+        closeModal('loginModal');
+    } catch (err) {
+        alert("Admin Login අසාර්ථකයි: " + err.message);
+    }
+};
+
+window.adminLogout = async () => {
+    await signOut(auth);
+    currentAdminTab = 'approved';
+};
+
+window.switchAdminTab = (tab) => {
+    currentAdminTab = tab;
+    document.getElementById('tabApproved').classList.toggle('active', tab === 'approved');
+    document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
+    applyFilters();
+};
+
+function compressImage(file) {
+    return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const maxW = 700;
+                const scale = maxW / img.width;
+                canvas.width = maxW;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.7));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+window.submitJob = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerText = "යොමු කරමින් පවතී...";
+
+    try {
+        const imgFile = document.getElementById('jImg').files[0];
+        const imgData = await compressImage(imgFile);
+        const refCode = "J-" + Math.floor(1000 + Math.random() * 9000);
+
+        await addDoc(collection(db, "jobs"), {
+            refCode,
+            category: document.getElementById('jCategory').value,
+            jobType: document.getElementById('jType').value,
+            title: document.getElementById('jTitle').value.trim(),
+            company: document.getElementById('jCompany').value.trim(),
+            salary: document.getElementById('jSalary').value.trim(),
+            district: document.getElementById('jDistrict').value.trim(),
+            phone: document.getElementById('jPhone').value.trim(),
+            payRef: document.getElementById('jPayRef').value.trim(),
+            description: document.getElementById('jDesc').value.trim(),
+            image: imgData,
+            status: isAdmin ? "approved" : "pending",
+            createdAt: serverTimestamp()
+        });
+
+        alert(isAdmin ? "රැකියා දැන්වීම සාර්ථකව පළ විය!" : "ඔබගේ රැකියා දැන්වීම සාර්ථකව යොමු විය! ගෙවීම් පරීක්ෂාවෙන් පසු ඉක්මනින් පළ වනු ඇත.");
+        document.getElementById('jobForm').reset();
+        closeModal('postModal');
+        loadJobs();
+    } catch (err) {
+        alert("දෝෂයකි: " + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "රැකියා දැන්වීම යොමු කරන්න";
+    }
+};
+
+async function loadJobs() {
+    const grid = document.getElementById('jobsGrid');
+    try {
+        const q = query(collection(db, "jobs"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        allJobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        document.getElementById('pendingCount').innerText = allJobs.filter(x => x.status === 'pending').length;
+        applyFilters();
+    } catch (err) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:red;">දත්ත ලබාගැනීමේ දෝෂයකි: ${err.message}</p>`;
+    }
+}
+
+window.applyFilters = () => {
+    const kw = document.getElementById('fKeyword').value.toLowerCase();
+    const cat = document.getElementById('fCategory').value;
+    const jType = document.getElementById('fJobType').value;
+    const dist = document.getElementById('fDistrict').value.toLowerCase();
+
+    const filtered = allJobs.filter(item => {
+        if (isAdmin) {
+            if (item.status !== currentAdminTab) return false;
+        } else {
+            if (item.status !== 'approved') return false;
+        }
+        if (cat !== 'all' && item.category !== cat) return false;
+        if (jType !== 'all' && item.jobType !== jType) return false;
+        if (dist && !(item.district || '').toLowerCase().includes(dist)) return false;
+        if (kw) {
+            const text = `${item.title} ${item.company} ${item.description} ${item.refCode}`.toLowerCase();
+            if (!text.includes(kw)) return false;
+        }
+        return true;
+    });
+
+    renderGrid(filtered);
+};
+
+function renderGrid(list) {
+    const grid = document.getElementById('jobsGrid');
+    if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:#6b7280;">මෙම අංශයේ රැකියා දැන්වීම් කිසිවක් නොමැත.</p>`;
+        return;
+    }
+
+    grid.innerHTML = list.map(item => {
+        const cleanPhone = (item.phone || '').replace(/\D/g, '').replace(/^0/, '94');
+        const waText = encodeURIComponent(`ආයුබෝවන්, CheapSite.lk හි පළ කර ඇති "${item.title}" (${item.refCode}) රැකියා ඇබෑර්තුව සඳහා අයදුම් කිරීමට කැමැත්තෙමි.`);
+        const imgHtml = item.image ? `<div class="ad-img-wrap"><img class="ad-img" src="${item.image}" alt="Job"></div>` : '';
+
+        return `
+        <div class="ad-card">
+            <span class="badge-cat">${item.category}</span>
+            <span class="badge-type">${item.jobType || 'Full-Time'}</span>
+            ${item.status === 'pending' ? '<span class="badge-pending">⏳ Pending</span>' : ''}
+            ${imgHtml}
+            <div class="ad-body">
+                <div>
+                    <div class="ad-meta"><span>📍 ${item.district}</span><span>🆔 ${item.refCode || 'JOB'}</span></div>
+                    <h4 class="ad-title">${item.title}</h4>
+                    <div class="ad-company">🏢 ${item.company}</div>
+                    <div class="ad-salary">💰 ${item.salary}</div>
+                    <p class="ad-desc">${item.description}</p>
+                    ${isAdmin && item.payRef ? `<p style="font-size:0.78rem; color:#b45309; font-weight:700; margin-bottom:8px;">🧾 Pay Ref: ${item.payRef}</p>` : ''}
+                </div>
+                <div>
+                    <div class="action-btns">
+                        <a href="tel:${item.phone}" class="btn btn-call">📞 Call</a>
+                        <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" class="btn btn-wa">💬 Apply (WA)</a>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="admin-controls">
+                        ${item.status === 'pending' ? `<button style="background:#10b981;" onclick="approveItem('${item.id}')">✅ Approve</button>` : ''}
+                        <button style="background:#ef4444;" onclick="deleteItem('${item.id}')">🗑️ Delete</button>
+                    </div>` : ''}
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+window.approveItem = async (id) => {
+    await updateDoc(doc(db, "jobs", id), { status: "approved" });
+    loadJobs();
+};
+
+window.deleteItem = async (id) => {
+    if (confirm("මෙම රැකියා දැන්වීම මකා දැමීමට අවශ්‍යද?")) {
+        await deleteDoc(doc(db, "jobs", id));
+        loadJobs();
+    }
+};
+
+loadJobs();
+</script>
+<script type="module" src="cheapsite-global.js"></script>
+</body>
+</html>
