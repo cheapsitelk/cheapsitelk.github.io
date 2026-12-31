@@ -1,5 +1,9 @@
 // CheapSite.lk Global Script - Unified Navigation, Live Counter, IP Language Switcher & Voice AI Assistant
 (function () {
+  // Prevent duplicate execution if script is included twice on any page
+  if (window.__CS_GLOBAL_LOADED__) return;
+  window.__CS_GLOBAL_LOADED__ = true;
+
   const WORKER_URL = "https://dawn-mud-6f84.ranjikekirawa.workers.dev";
 
   const firebaseConfig = {
@@ -12,6 +16,9 @@
     appId: "1:791191649732:web:ffb77cbad39f61bd717891",
     measurementId: "G-Y5YP574NBY"
   };
+
+  // Remove any previously injected unified navbars just in case
+  document.querySelectorAll("#cs-unified-nav").forEach(el => el.remove());
 
   // 1. Inject Google Font & Global CSS for Unified Navigation & Floating Widgets
   const style = document.createElement("style");
@@ -300,7 +307,6 @@
     { name: "🤝 උදව් (Help)", href: "help.html", isHelp: true }
   ];
 
-  // Cleanly detect current filename even with query params or trailing slashes
   let rawPath = window.location.pathname.split("/").pop() || "index.html";
   rawPath = rawPath.split("?")[0].split("#")[0].toLowerCase();
   if (!rawPath || rawPath === "") rawPath = "index.html";
@@ -321,11 +327,9 @@
   `;
   document.body.insertBefore(nav, document.body.firstChild);
 
-  // Extra safeguard: hide any remaining old header bars after DOM finishes loading
   function cleanOldHeaders() {
     document.querySelectorAll("nav, header").forEach(el => {
       if (el.id !== "cs-unified-nav" && !el.closest("#cs-unified-nav")) {
-        // Only hide top-level navigation headers, not small section headers inside cards
         if (el.offsetTop < 250 && el.offsetHeight < 180) {
           el.style.setProperty("display", "none", "important");
         }
@@ -336,6 +340,7 @@
   window.addEventListener("DOMContentLoaded", cleanOldHeaders);
 
   // 3. Build Bottom-Left Live Counter & IP Country Language Switcher
+  document.querySelectorAll("#cs-bottom-left").forEach(el => el.remove());
   const bottomLeft = document.createElement("div");
   bottomLeft.id = "cs-bottom-left";
   bottomLeft.innerHTML = `
@@ -355,7 +360,6 @@
   `;
   document.body.appendChild(bottomLeft);
 
-  // Google Translate Integration
   window.googleTranslateElementInit = function () {
     new google.translate.TranslateElement({ pageLanguage: "si", autoDisplay: false }, "google_translate_element");
   };
@@ -379,7 +383,6 @@
     }
   };
 
-  // Auto Detect Country via IP
   const countryLangMap = {
     JP: { code: "ja", label: "🇯🇵 日本語" },
     KR: { code: "ko", label: "🇰🇷 한국어" },
@@ -465,6 +468,7 @@
   initLiveCounter();
 
   // 5. Floating Voice AI Chatbot
+  document.querySelectorAll("#cs-ai-trigger, #cs-ai-window").forEach(el => el.remove());
   let voiceEnabled = true;
 
   const aiTrigger = document.createElement("button");
@@ -555,7 +559,6 @@
     if (e.key === "Enter") sendToAI();
   });
 
-  // Voice Recognition (Mic Input)
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SpeechRecognition) {
     const recognition = new SpeechRecognition();
