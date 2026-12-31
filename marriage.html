@@ -3,926 +3,778 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CheapSite.lk - මංගල යෝජනා (Matrimony)</title>
+    <title>CheapSite.lk - මංගල යෝජනා (Marriage Proposals)</title>
     <style>
         :root {
-            --primary: #b91c1c;
-            --primary-dark: #7f1d1d;
-            --gold: #d97706;
-            --bg: #fdf2f2;
+            --primary: #d81b60;
+            --primary-dark: #ad1457;
+            --secondary: #ff80ab;
+            --bg: #fdf2f5;
             --card-bg: #ffffff;
-            --text: #1f2937;
+            --text: #333333;
+            --success: #2e7d32;
         }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Sinhala', sans-serif;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Header & Nav */
+        header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; padding: 5px 10px; border-radius: 5px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.2); }
+        
+        /* Controls Bar */
+        .controls-bar { background: #fff; padding: 10px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; max-width: 1200px; margin: 10px auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .btn { padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s; font-size: 0.9rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: #c62828; color: white; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        /* Live Views & Online Counter Bar */
-        .live-bar {
-            background: #111827;
-            color: #f9fafb;
-            padding: 8px 15px;
-            font-size: 0.9rem;
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            align-items: center;
-            border-bottom: 2px solid var(--gold);
-        }
-        .live-dot {
-            height: 10px;
-            width: 10px;
-            background-color: #10b981;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 6px;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
+        /* Tabs */
+        .tabs { max-width: 1200px; margin: 15px auto; display: flex; gap: 10px; padding: 0 15px; flex-wrap: wrap; }
+        .tab-btn { padding: 12px 20px; background: white; border: 2px solid var(--primary); color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: bold; flex: 1; min-width: 160px; text-align: center; transition: 0.2s; }
+        .tab-btn.active { background: var(--primary); color: white; }
+        
+        /* Sections */
+        .container { max-width: 1200px; margin: auto; padding: 15px; }
+        .section { display: none; }
+        .section.active { display: block; }
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 25px 20px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        header h1 { font-size: 1.8rem; margin-bottom: 5px; }
-        header p { font-size: 0.95rem; opacity: 0.9; }
-        .nav-links { margin-top: 15px; }
-        .nav-links a, .nav-links button {
-            background: rgba(255,255,255,0.15);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 6px 14px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            cursor: pointer;
-            margin: 0 5px;
-            display: inline-block;
-        }
-        .nav-links a:hover, .nav-links button:hover {
-            background: rgba(255,255,255,0.28);
-        }
+        /* Proposals Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+        .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #f0d0dc; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-3px); }
+        .card-header { background: #fce4ec; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: var(--primary-dark); }
+        .photo-box { display: flex; gap: 8px; padding: 10px; background: #fafafa; justify-content: center; position: relative; }
+        .photo-avatar { width: 48%; height: 160px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; color: #fff; text-align: center; transition: filter 0.4s; overflow: hidden; position: relative; background: #eee; }
+        .photo-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .blurred { filter: blur(13px); user-select: none; }
+        .lock-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.78); color: white; padding: 8px 14px; border-radius: 20px; font-size: 0.8rem; pointer-events: none; text-align: center; width: 85%; }
+        .card-body { padding: 15px; }
+        .card-body p { margin-bottom: 6px; font-size: 0.92rem; }
+        .contact-box { background: #e8f5e9; padding: 10px; border-radius: 6px; margin-top: 10px; border: 1px solid #c8e6c9; text-align: center; }
 
-        .container { max-width: 1050px; margin: 25px auto; padding: 0 15px; }
+        /* Forms */
+        .form-box { background: white; padding: 25px; border-radius: 12px; max-width: 720px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
 
-        /* Secret Access Code Gate */
-        .gate-box {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 35px 25px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            border-top: 5px solid var(--primary);
-            max-width: 500px;
-            margin: 30px auto;
-        }
-        .gate-box h2 { color: var(--primary); margin-bottom: 10px; }
-        .gate-box input {
-            width: 100%;
-            padding: 12px;
-            margin: 15px 0;
-            border: 2px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            text-align: center;
-            letter-spacing: 3px;
-            font-weight: bold;
-        }
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: 0.2s;
-        }
-        .btn:hover { background: var(--primary-dark); }
-        .btn-whatsapp { background: #16a34a; margin-top: 10px; }
-        .btn-whatsapp:hover { background: #15803d; }
-        .btn-logout { background: #dc2626; margin-top: 10px; }
-        .btn-logout:hover { background: #991b1b; }
-        .btn-sm-delete {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-        .btn-sm-delete:hover { background: #b91c1c; }
+        /* Porondam Checker */
+        .porondam-result { margin-top: 20px; padding: 20px; background: #fff8e1; border: 2px solid #ffb300; border-radius: 10px; display: none; }
+        .porondam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 15px; }
+        .p-item { background: white; padding: 8px 10px; border-radius: 5px; font-size: 0.85rem; border-left: 4px solid var(--success); display: flex; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .p-item.bad { border-left-color: #c62828; }
 
-        /* Registration & Profiles Section */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        /* Admin Table */
+        .table-wrap { overflow-x: auto; background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #eee; padding: 10px; text-align: left; font-size: 0.9rem; }
+        th { background: #fce4ec; color: var(--primary-dark); }
+        .status-pill { padding: 3px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: bold; }
+        .status-approved { background: #e8f5e9; color: #2e7d32; }
+        .status-pending { background: #fff3e0; color: #ef6c00; }
 
-        .card {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-        .card h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            border-bottom: 2px solid #fee2e2;
-            padding-bottom: 8px;
-        }
-        .fee-badge {
-            background: #fef3c7;
-            color: #92400e;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--gold);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .form-group { margin-bottom: 12px; }
-        .form-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-
-        .verify-note {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            color: #166534;
-            margin-top: 10px;
-        }
-
-        /* Filter Bar */
-        .filter-bar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .filter-bar select, .filter-bar input {
-            padding: 8px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            flex: 1;
-        }
-
-        /* Profile Cards */
-        .profile-item {
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-            background: #fafafa;
-        }
-        .profile-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-        .code-tag {
-            background: var(--primary);
-            color: white;
-            padding: 3px 10px;
-            border-radius: 4px;
-            font-weight: bold;
-            font-size: 0.85rem;
-        }
-        .code-tag.male { background: #1d4ed8; }
-        .verified-badge {
-            color: #16a34a;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        /* Admin Modal & Tabs */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.65);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal-content {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            width: 95%;
-            max-width: 520px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .admin-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 8px;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 8px;
-            border: none;
-            background: #f3f4f6;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-        }
-        .admin-profile-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 10px;
-            border: 1px solid #e5e7eb;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            font-size: 0.85rem;
-            background: #f9fafb;
-        }
-        .hidden { display: none; }
-        .fb-status {
-            font-size: 0.75rem;
-            padding: 4px 8px;
-            border-radius: 4px;
-            margin-bottom: 10px;
-            display: inline-block;
-        }
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 25px; border-radius: 10px; width: 90%; max-width: 400px; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; font-weight: bold; }
+        .badge-verified { background: #2e7d32; color: white; padding: 2px 7px; border-radius: 4px; font-size: 0.75rem; }
+        .db-badge { font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; background: #e3f2fd; color: #1565c0; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <!-- Live Views & Online Counter Bar -->
-    <div class="live-bar">
-        <div><span class="live-dot"></span> දැන් Online: <strong id="onlineCount">1</strong></div>
-        <div>👁️ මුළු නැරඹුම් (Views): <strong id="viewsCount">...</strong></div>
-    </div>
-
-    <header>
-        <h1>💍 CheapSite.lk මංගල යෝජනා</h1>
-        <p>විශ්වාසනීය, ආරක්ෂිත සහ සත්‍යාපිත (Verified) මංගල යෝජනා සේවාව</p>
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">💍 CheapSite.lk - මංගල යෝජනා</a>
         <div class="nav-links">
-            <a href="index.html">🏠 මුල් පිටුවට</a>
-            <button type="button" onclick="openAdminModal()">⚙️ Admin පාලන පුවරුව</button>
-        </div>
-    </header>
-
-    <div class="container">
-
-        <!-- Secret Access Code Login Gate -->
-        <div id="accessGate" class="gate-box">
-            <h2>🔒 රහස් කේතය (Secret Access Code)</h2>
-            <p style="font-size: 0.9rem; color: #4b5563;">පෞද්ගලිකත්වය ආරක්ෂා කිරීම සඳහා මංගල යෝජනා පරීක්ෂා කිරීමට ඔබට ලැබුණු රහස් කේතය ඇතුළත් කරන්න.</p>
-            <input type="password" id="secretInput" placeholder="රහස් කේතය ඇතුළත් කරන්න">
-            <button type="button" class="btn" onclick="verifyAccessCode()">පිවිසෙන්න (Unlock Profiles)</button>
-            <p id="errorMsg" style="color: red; font-size: 0.85rem; margin-top: 8px; display: none;">වැරදි රහස් කේතයකි! කරුණාකර නැවත පරීක්ෂා කරන්න.</p>
-            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e5e7eb;">
-            <p style="font-size: 0.85rem;">තවමත් රහස් කේතයක් නැද්ද? පහත බොත්තම ඔබා ලියාපදිංචි වී කේතය ලබාගන්න.</p>
-            <button type="button" class="btn btn-whatsapp" onclick="showRegistrationOnly()">අලුතින් ලියාපදිංචි වන්න (Register)</button>
-        </div>
-
-        <!-- Main Content (Unlocked or Registration Mode) -->
-        <div id="mainContent" class="hidden">
-            <div class="grid-2">
-                
-                <!-- Registration Form -->
-                <div class="card">
-                    <h3>📝 නව මංගල යෝජනාවක් ඇතුළත් කරන්න</h3>
-                    <div class="fee-badge">
-                        <span>ලියාපදිංචි ගාස්තුව:</span>
-                        <span style="font-size: 1.2rem;">රු. <span id="displayFee">2,000</span></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="gender">අපේක්ෂකයා / අපේක්ෂිකාව:</label>
-                        <select id="gender">
-                            <option value="M">මනාලයෙක් (Male - M අංකය)</option>
-                            <option value="F">මනාලියක් (Female - F අංකය)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="ageHeight">වයස සහ උස:</label>
-                        <input type="text" id="ageHeight" placeholder="උදා: වයස 28, උස 5' 6&quot;">
-                    </div>
-                    <div class="form-group">
-                        <label for="city">පදිංචි ප්‍රදේශය:</label>
-                        <input type="text" id="city" placeholder="උදා: අනුරාධපුර / කොළඹ">
-                    </div>
-                    <div class="form-group">
-                        <label for="income">රැකියාව සහ මාසික ආදායම:</label>
-                        <select id="income">
-                            <option value="රු. 100,000 ට අඩු">රු. 100,000 ට අඩු</option>
-                            <option value="රු. 100,000 - 500,000 අතර">රු. 100,000 - 500,000 අතර</option>
-                            <option value="රු. 500,000 ට වැඩි">රු. 500,000 ට වැඩි</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="birthDetails">උපන් ස්ථානය සහ වේලාව (කේන්දර පරීක්ෂාවට):</label>
-                        <input type="text" id="birthDetails" placeholder="උදා: 1996.05.12 - පෙ.ව. 08:30 (කුරුණෑගල)">
-                    </div>
-                    <div class="form-group">
-                        <label for="details">අමතර විස්තර:</label>
-                        <textarea id="details" rows="3" placeholder="පවුලේ විස්තර, බලාපොරොත්තු වන සහකරු/සහකාරිය ගැන..."></textarea>
-                    </div>
-
-                    <div class="verify-note">
-                        <strong>📌 NIC / උප්පැන්න සහතික Verification:</strong><br>
-                        පහත බොත්තම එබූ විට WhatsApp විවෘත වේ. එහිදී ඔබගේ <strong>ජාතික හැඳුනුම්පත (NIC)</strong> හෝ <strong>උප්පැන්න සහතිකයේ</strong> පැහැදිලි ඡායාරූපයක් සහ ගෙවීම් රිසිට්පත (රු. <span id="displayFeeNote">2,000</span>) එවන්න. පරීක්ෂා කිරීමෙන් පසු ඔබට Secret Access Code එක ලැබෙනු ඇත.
-                    </div>
-
-                    <button type="button" class="btn btn-whatsapp" onclick="sendToWhatsApp()">📲 WhatsApp හරහා ලියාපදිංචි වන්න & NIC එවන්න</button>
-                </div>
-
-                <!-- Verified Profiles Section -->
-                <div class="card" id="profilesSection">
-                    <h3>✅ සත්‍යාපිත මංගල යෝජනා (Verified Profiles)</h3>
-                    <p style="font-size: 0.85rem; color: #6b7280; margin-bottom: 10px;">සියලුම දැන්වීම් NIC / උප්පැන්න සහතික මගින් තහවුරු කර ඇත.</p>
-
-                    <!-- Filter Bar -->
-                    <div class="filter-bar">
-                        <select id="filterGender" onchange="renderProfiles()">
-                            <option value="ALL">සියලුම (මනාල/මනාලි)</option>
-                            <option value="F">මනාලියන් පමණි (F)</option>
-                            <option value="M">මනාලයින් පමණි (M)</option>
-                        </select>
-                        <input type="text" id="filterSearch" onkeyup="renderProfiles()" placeholder="ප්‍රදේශය හෝ අංකය සොයන්න...">
-                    </div>
-
-                    <div id="profilesListContainer">
-                        <p style="text-align: center; color: #6b7280; padding: 20px;">දත්ත පූරණය වෙමින් පවතී...</p>
-                    </div>
-                </div>
-
-            </div>
+            <a href="index.html">මුල් පිටුව</a>
+            <a href="software.html">Software</a>
+            <a href="music.html">සිංදු</a>
+            <a href="books.html">පොත්</a>
+            <a href="creations.html">නිර්මාණ</a>
+            <a href="marriage.html" class="active">මංගල යෝජනා</a>
         </div>
     </div>
+</header>
 
-    <!-- Admin Panel Modal -->
-    <div id="adminModal" class="modal">
-        <div class="modal-content">
-            <h3 style="color: var(--primary); margin-bottom: 8px;">⚙️ Admin පාලන පුවරුව</h3>
-            <div id="fbConnectionBadge" class="fb-status" style="background:#fef3c7; color:#92400e;">⏳ Firebase සම්බන්ධතාවය පරීක්ෂා වෙමින්...</div>
-            
-            <div id="adminLoginArea">
+<div class="controls-bar">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span id="userStatusText" style="font-weight: bold; color: var(--primary);">🔒 අමුත්තෙක් (Guest Mode) - ඡායාරූප බොඳ කර ඇත</span>
+        <span id="firebaseStatus" class="db-badge">🔄 Firebase සම්බන්ධ වෙමින්...</span>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-outline" onclick="toggleCurrency()" id="currencyBtn">💱 මුදල් ඒකකය: LKR (රු.)</button>
+        <button class="btn btn-primary" onclick="openModal('loginModal')" id="loginBtn">🔑 Member / Admin Login</button>
+        <button class="btn btn-danger" onclick="logout()" id="logoutBtn" style="display:none;">🚪 Logout</button>
+    </div>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" id="tab-proposals" onclick="switchTab('proposals', this)">👩‍❤️‍👨 මංගල යෝජනා බලන්න</button>
+    <button class="tab-btn" id="tab-register" onclick="switchTab('register', this)">📝 අලුතින් ලියාපදිංචි වන්න (<span class="price-tag">රු. 2,000</span>)</button>
+    <button class="tab-btn" id="tab-porondam" onclick="switchTab('porondam', this)">🔮 20 පොරොන්දම් පරීක්ෂකය (නොමිලේ)</button>
+    <button class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none; border-color:#2e7d32; color:#2e7d32;">⚙️ Admin Panel</button>
+</div>
+
+<div class="container">
+
+    <!-- 1. PROPOSALS LIST -->
+    <div id="proposals" class="section active">
+        <div style="background: #fff; padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.04);">
+            <strong>පෙරහන (Filter):</strong>
+            <select id="genderFilter" onchange="renderProposals()" style="padding: 6px 10px; border-radius: 5px; border: 1px solid #ccc;">
+                <option value="ALL">සියල්ල (All)</option>
+                <option value="F">මනාලියන් (Female - F)</option>
+                <option value="M">මනාලයන් (Male - M)</option>
+            </select>
+            <span style="font-size: 0.85rem; color: #555;">* ඡායාරූප පැහැදිලිව බැලීමට සහ දුරකථන අංක ලබා ගැනීමට ඔබේ <b>Secret Code</b> එක යොදා Login වන්න.</span>
+        </div>
+
+        <div class="grid" id="proposalsGrid"></div>
+    </div>
+
+    <!-- 2. REGISTRATION FORM -->
+    <div id="register" class="section">
+        <div class="form-box">
+            <h2 style="color: var(--primary); margin-bottom: 10px;">💍 මංගල යෝජනා ලියාපදිංචිය</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9rem; background: #fce4ec; padding: 12px; border-radius: 6px;">
+                ලියාපදිංචි ගාස්තුව: <strong class="price-tag" style="font-size: 1.1rem; color: var(--primary-dark);">රු. 2,000</strong> (එක්වරක් පමණි). 
+                ආරක්ෂාව සඳහා උප්පැන්න සහතිකය පරීක්ෂා කරනු ලබන අතර, ඔබේ ඡායාරූප 2 අන් අයට <b>Blur (බොඳ)</b> කර පෙන්වයි.
+            </p>
+
+            <form id="regForm" onsubmit="submitRegistration(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>සම්පූර්ණ නම (ප්‍රසිද්ධ නොකෙරේ):</label>
+                        <input type="text" id="regName" required placeholder="උදා: කසුන් පෙරේරා">
+                    </div>
+                    <div class="form-group">
+                        <label>ස්ත්‍රී / පුරුෂ භාවය:</label>
+                        <select id="regGender" required>
+                            <option value="F">මනාලියක් (Female)</option>
+                            <option value="M">මනාලයෙක් (Male)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>වයස (අවුරුදු):</label>
+                        <input type="number" id="regAge" min="18" max="75" required placeholder="උදා: 27">
+                    </div>
+                    <div class="form-group">
+                        <label>උස (අඩි සහ අඟල්):</label>
+                        <input type="text" id="regHeight" required placeholder="උදා: 5' 6''">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ආගම සහ කුලය:</label>
+                        <input type="text" id="regReligion" required placeholder="උදා: බෞද්ධ / ගොවි">
+                    </div>
+                    <div class="form-group">
+                        <label>පදිංචි ප්‍රදේශය:</label>
+                        <input type="text" id="regCity" required placeholder="උදා: අනුරාධපුර">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>රැකියාව / අධ්‍යාපනය:</label>
+                        <input type="text" id="regJob" required placeholder="උදා: ගුරු / ඉංජිනේරු / ව්‍යාපාරික">
+                    </div>
+                    <div class="form-group">
+                        <label>උපන් නැකත (පොරොන්දම් සඳහා):</label>
+                        <select id="regNakatha" required></select>
+                    </div>
+                </div>
+
                 <div class="form-group">
-                    <label for="adminPassInput">Admin මුරපදය ඇතුළත් කරන්න:</label>
-                    <input type="password" id="adminPassInput" autocomplete="new-password" placeholder="මුරපදය">
-                </div>
-                <button type="button" class="btn" onclick="loginAdmin()">ඇතුළු වන්න</button>
-            </div>
-
-            <div id="adminControlsArea" class="hidden">
-                <!-- Tabs -->
-                <div class="admin-tabs">
-                    <button type="button" id="tabBtnProfiles" class="tab-btn active" onclick="switchAdminTab('profiles')">➕ මංගල යෝජනා (Profiles)</button>
-                    <button type="button" id="tabBtnSettings" class="tab-btn" onclick="switchAdminTab('settings')">🔧 මිල & සැකසුම්</button>
+                    <label>WhatsApp දුරකථන අංකය (Secret Code එවීමට):</label>
+                    <input type="tel" id="regPhone" required placeholder="උදා: 0712345678">
                 </div>
 
-                <!-- Tab 1: Manage Profiles -->
-                <div id="adminTabProfiles">
-                    <div style="background: #fef2f2; padding: 12px; border-radius: 8px; border: 1px solid #fecaca; margin-bottom: 15px;">
-                        <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 8px;">නව මංගල යෝජනාවක් පළ කරන්න</h4>
-                        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                            <div style="flex: 1;">
-                                <label style="font-size: 0.8rem; font-weight: 600;">අංශය:</label>
-                                <select id="newProfGender" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px;">
-                                    <option value="F">මනාලියක් (F)</option>
-                                    <option value="M">මනාලයෙක් (M)</option>
-                                </select>
-                            </div>
-                            <div style="flex: 1;">
-                                <label style="font-size: 0.8rem; font-weight: 600;">යෝජනා අංකය:</label>
-                                <input type="text" id="newProfCode" placeholder="උදා: F-102" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px;">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label style="font-size: 0.8rem;">සම්පූර්ණ විස්තරය (වයස, උස, රැකියාව, ප්‍රදේශය, ආදායම):</label>
-                            <textarea id="newProfDesc" rows="3" placeholder="උදා: වයස 27, උස 5' 5&quot;, බැංකු නිලධාරිනියකි (අනුරාධපුර). බෞද්ධ, ගොවි. රු. 100,000 - 500,000 අතර ආදායම්."></textarea>
-                        </div>
-                        <button type="button" class="btn btn-whatsapp" style="margin-top:0; padding: 10px;" onclick="addNewProfile()">➕ වෙබ් අඩවියට එක් කරන්න (Publish Live)</button>
+                <div class="form-group">
+                    <label>අමතර විස්තර (බලාපොරොත්තු වන සහකරු/සහකාරිය ගැන):</label>
+                    <textarea id="regDesc" rows="3" required placeholder="කෙටි විස්තරයක් ඇතුළත් කරන්න..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📄 උප්පැන්න සහතිකයේ පිටපතක් (Admin පරීක්ෂාවට):</label>
+                        <input type="file" id="regBirthCert" accept="image/*,.pdf" required>
                     </div>
-
-                    <h4 style="font-size: 0.9rem; margin-bottom: 8px;">දැනට පළ කර ඇති යෝජනා (මැකීමට Delete ඔබන්න):</h4>
-                    <div id="adminProfilesList" style="max-height: 200px; overflow-y: auto;">
-                        <p style="font-size: 0.8rem; color: #666;">පූරණය වෙමින්...</p>
+                    <div class="form-group">
+                        <label>🖼️ ඡායාරූප 2ක් තෝරන්න (Blur කර පෙන්වනු ලැබේ):</label>
+                        <input type="file" id="regPhotos" accept="image/*" multiple required>
+                        <small style="color:#666;">* ඡායාරූප 2ක්ම එකවර Select කරන්න</small>
                     </div>
                 </div>
 
-                <!-- Tab 2: Settings -->
-                <div id="adminTabSettings" class="hidden">
-                    <div class="form-group">
-                        <label for="adminFeeInput">ලියාපදිංචි ගාස්තුව (රු.):</label>
-                        <input type="number" id="adminFeeInput" value="2000">
-                    </div>
-                    <div class="form-group">
-                        <label for="adminSecretCodeInput">පරිශීලකයින්ට දෙන Secret Access Code එක:</label>
-                        <input type="text" id="adminSecretCodeInput" value="2026">
-                    </div>
-                    <div class="form-group">
-                        <label for="adminWhatsappInput">Admin WhatsApp අංකය (947... ආකෘතියෙන්):</label>
-                        <input type="text" id="adminWhatsappInput" value="94715668008">
-                    </div>
-                    <div class="form-group">
-                        <label for="adminNewPassInput">නව Admin මුරපදය (වෙනස් කිරීමට අවශ්‍ය නම් පමණක්):</label>
-                        <input type="text" id="adminNewPassInput" placeholder="නව මුරපදය ඇතුළත් කරන්න">
-                    </div>
-                    <button type="button" class="btn btn-whatsapp" onclick="saveAdminSettings()">💾 සැකසුම් සුරකින්න (Save Live)</button>
-                </div>
-
-                <button type="button" class="btn btn-logout" onclick="logoutAdmin()">🚪 Admin Logout වන්න</button>
-            </div>
-
-            <button type="button" class="btn" style="background: #6b7280; margin-top: 10px;" onclick="closeAdminModal()">වසන්න</button>
+                <button type="submit" id="submitRegBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">
+                    📲 ලියාපදිංචි වී WhatsApp හරහා ගෙවීම් තහවුරු කරන්න
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <!-- 3. 20 PORONDAM CHECKER -->
+    <div id="porondam" class="section">
+        <div class="form-box">
+            <h2 style="color: var(--primary); margin-bottom: 8px;">🔮 20 පොරොන්දම් පරීක්ෂකය (නොමිලේ)</h2>
+            <p style="margin-bottom: 18px; font-size: 0.9rem; color: #555;">
+                Login වී සිටියත් නැතත් ඕනෑම කෙනෙක්ට නැකැත් අනුව විසි පොරොන්දම් ගැළපීම මෙතැනින් පරීක්ෂා කළ හැක.
+            </p>
 
-    <script>
-        // Your web app's Firebase configuration (wijesingheapp)
-        const firebaseConfig = {
-            apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
-            authDomain: "wijesingheapp.firebaseapp.com",
-            databaseURL: "https://wijesingheapp-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "wijesingheapp",
-            storageBucket: "wijesingheapp.firebasestorage.app",
-            messagingSenderId: "791191649732",
-            appId: "1:791191649732:web:ffb77cbad39f61bd717891",
-            measurementId: "G-Y5YP574NBY"
-        };
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🤵 මනාලයාගේ උපන් නැකත:</label>
+                    <select id="maleNakatha"></select>
+                </div>
+                <div class="form-group">
+                    <label>👰 මනාලියගේ උපන් නැකත:</label>
+                    <select id="femaleNakatha"></select>
+                </div>
+            </div>
 
-        // Helper to normalize Sri Lankan WhatsApp numbers (071... -> 9471...)
-        function formatWaNumber(num) {
-            let clean = String(num || "94715668008").replace(/[^0-9]/g, "");
-            if (clean.startsWith("0") && clean.length === 10) {
-                clean = "94" + clean.substring(1);
-            }
-            return clean;
+            <button class="btn btn-primary" onclick="checkPorondam()" style="width: 100%; padding: 12px; font-size: 1rem;">
+                ✨ පොරොන්දම් පරීක්ෂා කරන්න
+            </button>
+
+            <div class="porondam-result" id="porondamResult">
+                <h3 id="porondamScore" style="color: var(--primary-dark); margin-bottom: 6px;"></h3>
+                <p id="porondamSummary" style="font-weight: bold; margin-bottom: 12px;"></p>
+                <div class="porondam-grid" id="porondamList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ADMIN PANEL -->
+    <div id="admin" class="section">
+        <div class="table-wrap">
+            <h2 style="color: #2e7d32; margin-bottom: 8px;">⚙️ Admin පාලක පුවරුව (Firebase Live)</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 12px;">
+                අලුතින් ලියාපදිංචි වන අයගේ උප්පැන්න සහතිකය සහ ගෙවීම් පරීක්ෂා කර <b>Approve (අනුමත)</b> කර WhatsApp හරහා Secret Code යවන්න.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>අංකය</th>
+                        <th>නම සහ විස්තර</th>
+                        <th>දුරකථන</th>
+                        <th>Secret Code</th>
+                        <th>තත්ත්වය</th>
+                        <th>ක්‍රියාමාර්ග</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+        <h3 style="color: var(--primary); margin-bottom: 15px;">🔑 පද්ධතියට පිවිසෙන්න</h3>
+
+        <div class="form-group">
+            <label>පිවිසෙන ආකාරය:</label>
+            <select id="loginRole" onchange="toggleLoginFields()">
+                <option value="member">සාමාජික (Member Secret Code)</option>
+                <option value="admin">පරිපාලක (Admin Login)</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="memberLoginBox">
+            <label>ඔබේ Secret Code එක ඇතුළත් කරන්න:</label>
+            <input type="text" id="secretCodeInput" placeholder="ඔබේ රහස් කේතය ඇතුළත් කරන්න">
+        </div>
+
+        <div class="form-group" id="adminLoginBox" style="display: none;">
+            <label>Admin මුරපදය (Password):</label>
+            <input type="password" id="adminPassInput" placeholder="Admin මුරපදය ඇතුළත් කරන්න">
+        </div>
+
+        <button class="btn btn-primary" onclick="processLogin()" style="width: 100%; padding: 10px;">Login වන්න</button>
+    </div>
+</div>
+
+<!-- Firebase SDK (Compat for GitHub Pages) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// =========================================================================
+// 1. FIREBASE CONFIGURATION (ඔබේ අනිත් පිටුවල ඇති firebaseConfig මෙතැනට දමන්න)
+// =========================================================================
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+// Admin WhatsApp Number (Replace with your real number without +)
+const ADMIN_WHATSAPP = "94700000000";
+
+let db = null;
+let useFirebase = false;
+
+try {
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        useFirebase = true;
+        document.getElementById('firebaseStatus').innerText = "🟢 Firebase Live සම්බන්ධයි";
+        document.getElementById('firebaseStatus').style.background = "#e8f5e9";
+        document.getElementById('firebaseStatus').style.color = "#2e7d32";
+    } else {
+        document.getElementById('firebaseStatus').innerText = "🟡 Local Mode (Firebase Config දමන්න)";
+        document.getElementById('firebaseStatus').style.background = "#fff8e1";
+        document.getElementById('firebaseStatus').style.color = "#ef6c00";
+    }
+} catch (err) {
+    console.error("Firebase Init Error:", err);
+}
+
+// 27 Nakath List
+const nakathList = [
+    "අස්විද", "බෙරණ", "කැති", "රෙහෙන", "මුවසිරස", "අද", "පුනාවස", "පුෂ", "අස්ලිස",
+    "මා", "පුවපල්", "උත්‍රපල්", "හත", "සිත", "සා", "විසා", "අනුර", "දෙට",
+    "මුල", "පුවසල", "උත්‍රසල", "සුවන", "දෙනට", "සියාවස", "පුවපුටුප", "උත්‍රපුටුප", "රේවතී"
+];
+
+// 20 Porondam Names
+const twentyPorondam = [
+    "නැකැත් පොරොන්දම", "ගණ පොරොන්දම", "මහේන්ද්‍ර පොරොන්දම", "ස්ත්‍රී දීර්ඝ පොරොන්දම",
+    "යෝනි පොරොන්දම", "රාශි පොරොන්දම", "රාශ්‍යාධිපති පොරොන්දම", "වශ්‍ය පොරොන්දම",
+    "රජ්ජු පොරොන්දම", "වේධ පොරොන්දම", "වෘක්ෂ පොරොන්දම", "ආයුෂ පොරොන්දම",
+    "පක්ෂි පොරොන්දම", "භූත පොරොන්දම", "ගෝත්‍ර පොරොන්දම", "වර්ණ පොරොන්දම",
+    "ලිංග පොරොන්දම", "නාඩි පොරොන්දම", "දින පොරොන්දම", "ග්‍රහ පොරොන්දම"
+];
+
+function createAvatarSVG(label, bg1, bg2) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="220" height="220" fill="url(#g)"/>
+        <circle cx="110" cy="82" r="36" fill="rgba(255,255,255,0.85)"/>
+        <path d="M50 195 C50 145, 170 145, 170 195 Z" fill="rgba(255,255,255,0.85)"/>
+        <text x="110" y="210" font-family="sans-serif" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+// Initial Sample Proposals
+const defaultProposals = [
+    {
+        docId: "sample1", id: "F-101", name: "නිර්මලා", gender: "F", age: 26, height: "5' 4''", religion: "බෞද්ධ / ගොවි",
+        city: "කුරුණෑගල", job: "රජයේ ගුරුවරියකි", nakatha: "රෙහෙන",
+        desc: "චාම් ගතිගුණ ඇති, උගත් ගුණවත් සහකරුවෙක් දෙමව්පියන් විසින් සොයයි.",
+        phone: "071-2345678", code: "VIP2026", approved: true,
+        photo1: createAvatarSVG("F-101 Photo 1", "#f48fb1", "#ad1457"),
+        photo2: createAvatarSVG("F-101 Photo 2", "#ce93d8", "#6a1b9a")
+    },
+    {
+        docId: "sample2", id: "M-201", name: "කසුන්", gender: "M", age: 29, height: "5' 9''", religion: "බෞද්ධ",
+        city: "මහනුවර", job: "පරිගණක ඉංජිනේරු", nakatha: "හත",
+        desc: "තමාගේම නිවසක් සහ වාහනයක් හිමි, දුසිරිතෙන් තොර අයෙකි. කරුණාවන්ත මනාලියක් සොයයි.",
+        phone: "077-9876543", code: "VIP2026", approved: true,
+        photo1: createAvatarSVG("M-201 Photo 1", "#64b5f6", "#1565c0"),
+        photo2: createAvatarSVG("M-201 Photo 2", "#4db6ac", "#00695c")
+    }
+];
+
+let proposals = JSON.parse(localStorage.getItem('cheapsite_marriage')) || defaultProposals;
+let currentUserRole = sessionStorage.getItem('marriage_role') || 'guest';
+let currency = 'LKR';
+
+window.onload = () => {
+    populateNakathDropdowns();
+    updateAuthUI();
+    if (useFirebase) {
+        listenToFirebaseProposals();
+    } else {
+        renderProposals();
+    }
+};
+
+// Real-time Firestore Listener
+function listenToFirebaseProposals() {
+    db.collection("marriage_proposals").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+        const liveData = [];
+        snapshot.forEach((doc) => {
+            liveData.push({ docId: doc.id, ...doc.data() });
+        });
+        proposals = liveData.length > 0 ? liveData : defaultProposals;
+        renderProposals();
+        if (currentUserRole === 'admin') renderAdminTable();
+    }, (error) => {
+        console.error("Firestore read error:", error);
+        renderProposals();
+    });
+}
+
+// Compress uploaded images to Base64 so they save smoothly inside Firestore (< 1MB doc limit)
+function compressImage(file, maxWidth = 450, quality = 0.65) {
+    return new Promise((resolve) => {
+        if (!file || !file.type.startsWith('image/')) {
+            resolve(null);
+            return;
         }
-
-        // Default Settings & Sample Profiles
-        let currentFee = localStorage.getItem('matrimonyFee') || "2000";
-        let secretCode = localStorage.getItem('matrimonySecret') || "2026";
-        let adminWhatsapp = formatWaNumber(localStorage.getItem('matrimonyWhatsapp') || "94715668008");
-        let adminPassword = localStorage.getItem('matrimonyAdminPass') || "Anuradhapura2027";
-        let isAdminLoggedIn = false;
-        let db = null;
-        let isFirebaseReady = false;
-
-        let allProfiles = {
-            "sample1": {
-                gender: "F",
-                code: "F-101",
-                desc: "වයස 26, උස 5' 4", ගුරුවරියකි (අනුරාධපුර). බෞද්ධ, ගොවි. රු. 100,000 ට අඩු ආදායම්. උගත්, ගුණගරුක මනාලයෙකු සොයයි."
-            },
-            "sample2": {
-                gender: "M",
-                code: "M-204",
-                desc: "වයස 30, උස 5' 9", මෘදුකාංග ඉංජිනේරු (කොළඹ). ආදායම රු. 100,000 - 500,000 අතර. නිවසක් සහ වාහනයක් ඇත."
-            }
-        };
-
-        // Initialize Firebase Real-time Database
-        try {
-            firebase.initializeApp(firebaseConfig);
-            db = firebase.database();
-            isFirebaseReady = true;
-            updateFbBadge(true);
-            initFirebaseLiveSync();
-        } catch (e) {
-            console.error("Firebase Init Error:", e);
-            updateFbBadge(false);
-            initLocalFallback();
-        }
-
-        function updateFbBadge(connected) {
-            const badge = document.getElementById('fbConnectionBadge');
-            if (connected) {
-                badge.style.background = "#dcfce7";
-                badge.style.color = "#166534";
-                badge.innerText = "🟢 wijesingheapp Firebase සම්බන්ධයි (Live Sync)";
-            } else {
-                badge.style.background = "#fee2e2";
-                badge.style.color = "#991b1b";
-                badge.innerText = "⚠️ Firebase සම්බන්ධතා දෝෂයකි (Local Mode)";
-            }
-        }
-
-        // Real-time Sync with Firebase
-        function initFirebaseLiveSync() {
-            const settingsRef = db.ref('cheapsite_marriage/settings');
-            const profilesRef = db.ref('cheapsite_marriage/profiles');
-            const viewsRef = db.ref('cheapsite_marriage/stats/views');
-            const onlineRef = db.ref('cheapsite_marriage/presence');
-            const connectedRef = db.ref('.info/connected');
-
-            // 1. Sync Settings Live
-            settingsRef.on('value', (snapshot) => {
-                const data = snapshot.val();
-                if (data) {
-                    if (data.fee) currentFee = data.fee;
-                    if (data.secretCode) secretCode = data.secretCode;
-                    if (data.whatsapp) adminWhatsapp = formatWaNumber(data.whatsapp);
-                    if (data.adminPassword) adminPassword = data.adminPassword;
-                    updateFeeDisplay();
-                } else {
-                    settingsRef.set({
-                        fee: currentFee,
-                        secretCode: secretCode,
-                        whatsapp: adminWhatsapp,
-                        adminPassword: adminPassword
-                    });
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let width = img.width;
+                let height = img.height;
+                if (width > maxWidth) {
+                    height = Math.round((height * maxWidth) / width);
+                    width = maxWidth;
                 }
-            }, (error) => {
-                console.warn("Database permission error:", error);
-                updateFbBadge(false);
-            });
-
-            // 2. Sync Profiles Live
-            profilesRef.on('value', (snapshot) => {
-                const data = snapshot.val();
-                if (data) {
-                    allProfiles = data;
-                } else {
-                    profilesRef.set(allProfiles);
-                }
-                renderProfiles();
-                renderAdminProfiles();
-            });
-
-            // 3. Increment Real Page Views atomically
-            viewsRef.transaction((currentViews) => {
-                return (currentViews || 0) + 1;
-            });
-
-            viewsRef.on('value', (snapshot) => {
-                const totalViews = snapshot.val() || 1;
-                document.getElementById('viewsCount').innerText = Number(totalViews).toLocaleString();
-            });
-
-            // 4. Real-time Online Users Presence Tracking
-            connectedRef.on('value', (snap) => {
-                if (snap.val() === true) {
-                    const userSessionRef = onlineRef.push();
-                    userSessionRef.onDisconnect().remove();
-                    userSessionRef.set({
-                        joinedAt: firebase.database.ServerValue.TIMESTAMP
-                    });
-                }
-            });
-
-            onlineRef.on('value', (snapshot) => {
-                const onlineCount = snapshot.numChildren() || 1;
-                document.getElementById('onlineCount').innerText = onlineCount.toLocaleString();
-            });
-        }
-
-        // Local fallback
-        function initLocalFallback() {
-            updateFeeDisplay();
-            let savedLocalProfiles = localStorage.getItem('matrimonyLocalProfiles');
-            if (savedLocalProfiles) {
-                allProfiles = JSON.parse(savedLocalProfiles);
-            }
-            renderProfiles();
-            renderAdminProfiles();
-            let views = parseInt(localStorage.getItem('matrimonyRealViews') || "0") + 1;
-            localStorage.setItem('matrimonyRealViews', views);
-            document.getElementById('viewsCount').innerText = views.toLocaleString();
-            document.getElementById('onlineCount').innerText = "1";
-        }
-
-        function updateFeeDisplay() {
-            let formattedFee = Number(currentFee).toLocaleString();
-            document.getElementById('displayFee').innerText = formattedFee;
-            let noteEl = document.getElementById('displayFeeNote');
-            if (noteEl) noteEl.innerText = formattedFee;
-            document.getElementById('adminFeeInput').value = currentFee;
-            document.getElementById('adminSecretCodeInput').value = secretCode;
-            document.getElementById('adminWhatsappInput').value = adminWhatsapp;
-        }
-
-        // Render Profiles for Visitors with Filter
-        function renderProfiles() {
-            const container = document.getElementById('profilesListContainer');
-            if (!container) return;
-
-            const genderFilter = document.getElementById('filterGender') ? document.getElementById('filterGender').value : "ALL";
-            const searchFilter = document.getElementById('filterSearch') ? document.getElementById('filterSearch').value.toLowerCase().trim() : "";
-
-            container.innerHTML = "";
-            let keys = Object.keys(allProfiles).reverse();
-            let count = 0;
-
-            keys.forEach((key) => {
-                const prof = allProfiles[key];
-                if (!prof) return;
-
-                if (genderFilter !== "ALL" && prof.gender !== genderFilter) return;
-                if (searchFilter && !prof.code.toLowerCase().includes(searchFilter) && !prof.desc.toLowerCase().includes(searchFilter)) return;
-
-                count++;
-                const isMale = prof.gender === "M";
-                const titleLabel = isMale ? "මනාලයා:" : "මනාලිය:";
-                const tagClass = isMale ? "code-tag male" : "code-tag";
-
-                const div = document.createElement("div");
-                div.className = "profile-item";
-                div.innerHTML = `
-                    <div class="profile-header">
-                        <span class="${tagClass}">${prof.code}</span>
-                        <span class="verified-badge">✔ NIC & Birth Cert Verified</span>
-                    </div>
-                    <p style="font-size: 0.9rem;"><strong>${titleLabel}</strong> ${prof.desc}</p>
-                    <button type="button" class="btn" style="padding: 8px; font-size: 0.85rem; margin-top: 10px;" onclick="inquireProfile('${prof.code}')">${prof.code} ගැන විමසන්න (WhatsApp)</button>
-                `;
-                container.appendChild(div);
-            });
-
-            if (count === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#6b7280; padding:20px;">ගැලපෙන මංගල යෝජනා හමු නොවීය.</p>`;
-            }
-        }
-
-        // Render Profiles inside Admin Panel for Management
-        function renderAdminProfiles() {
-            const adminList = document.getElementById('adminProfilesList');
-            if (!adminList) return;
-
-            adminList.innerHTML = "";
-            let keys = Object.keys(allProfiles).reverse();
-
-            if (keys.length === 0) {
-                adminList.innerHTML = `<p style="font-size: 0.8rem; color: #666;">දැනට පළ කර ඇති යෝජනා නොමැත.</p>`;
-                return;
-            }
-
-            keys.forEach((key) => {
-                const prof = allProfiles[key];
-                if (!prof) return;
-
-                const row = document.createElement("div");
-                row.className = "admin-profile-row";
-                row.innerHTML = `
-                    <div style="flex: 1; padding-right: 10px;">
-                        <strong>${prof.code}</strong> (${prof.gender === 'M' ? 'මනාලයා' : 'මනාලිය'})<br>
-                        <span style="color: #4b5563; font-size: 0.8rem;">${prof.desc.substring(0, 65)}...</span>
-                    </div>
-                    <button type="button" class="btn-sm-delete" onclick="deleteProfile('${key}', '${prof.code}')">🗑️ Delete</button>
-                `;
-                adminList.appendChild(row);
-            });
-        }
-
-        // Add New Profile from Admin Panel
-        function addNewProfile() {
-            const gender = document.getElementById('newProfGender').value;
-            const code = document.getElementById('newProfCode').value.trim().toUpperCase();
-            const desc = document.getElementById('newProfDesc').value.trim();
-
-            if (!code || !desc) {
-                alert("කරුණාකර යෝජනා අංකය (උදා: F-102) සහ විස්තරය ඇතුළත් කරන්න.");
-                return;
-            }
-
-            const newProfileObj = {
-                gender: gender,
-                code: code,
-                desc: desc,
-                createdAt: Date.now()
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
             };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
 
-            if (isFirebaseReady && db) {
-                db.ref('cheapsite_marriage/profiles').push(newProfileObj)
-                    .then(() => {
-                        document.getElementById('newProfCode').value = "";
-                        document.getElementById('newProfDesc').value = "";
-                        alert(code + " මංගල යෝජනාව වෙබ් අඩවියට සජීවීව එක් කළා!");
-                    })
-                    .catch((err) => {
-                        alert("Firebase දෝෂයකි (Database Rules පරීක්ෂා කරන්න): " + err.message);
-                    });
-            } else {
-                const localKey = "prof_" + Date.now();
-                allProfiles[localKey] = newProfileObj;
-                localStorage.setItem('matrimonyLocalProfiles', JSON.stringify(allProfiles));
-                renderProfiles();
-                renderAdminProfiles();
-                document.getElementById('newProfCode').value = "";
-                document.getElementById('newProfDesc').value = "";
-                alert(code + " මංගල යෝජනාව එක් කළා!");
-            }
+function populateNakathDropdowns() {
+    const selects = ['regNakatha', 'maleNakatha', 'femaleNakatha'];
+    selects.forEach(id => {
+        const el = document.getElementById(id);
+        nakathList.forEach((n, index) => {
+            let opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `${index + 1}. ${n}`;
+            el.appendChild(opt);
+        });
+    });
+}
+
+function toggleCurrency() {
+    currency = currency === 'LKR' ? 'USD' : 'LKR';
+    document.getElementById('currencyBtn').innerText = currency === 'LKR' ? '💱 මුදල් ඒකකය: LKR (රු.)' : '💱 Currency: USD ($)';
+    document.querySelectorAll('.price-tag').forEach(tag => {
+        tag.innerText = currency === 'LKR' ? 'රු. 2,000' : '$10 USD';
+    });
+}
+
+function switchTab(tabId, btnEl) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btnEl) {
+        btnEl.classList.add('active');
+    } else {
+        const fallbackBtn = document.getElementById('tab-' + tabId);
+        if (fallbackBtn) fallbackBtn.classList.add('active');
+    }
+    if (tabId === 'admin') renderAdminTable();
+}
+
+function renderProposals() {
+    const grid = document.getElementById('proposalsGrid');
+    const filter = document.getElementById('genderFilter').value;
+    grid.innerHTML = '';
+
+    const isUnlocked = (currentUserRole === 'member' || currentUserRole === 'admin');
+
+    proposals.forEach(p => {
+        // Hide unapproved proposals from normal guests/members (Admin sees all)
+        if (!p.approved && currentUserRole !== 'admin') return;
+        if (filter !== 'ALL' && p.gender !== filter) return;
+
+        const blurClass = isUnlocked ? '' : 'blurred';
+        const lockOverlay = isUnlocked ? '' : `<div class="lock-badge">🔒 ඡායාරූප අගුළු දමා ඇත<br><small>Secret Code යොදා Login වන්න</small></div>`;
+        const cleanDigits = (p.phone || "").replace(/[^0-9]/g, '').slice(-9);
+        const contactHTML = isUnlocked
+            ? `<div class="contact-box">📞 <strong>දුරකථන / WhatsApp:</strong> ${p.phone}<br><a href="https://wa.me/94${cleanDigits}" target="_blank" style="color:#2e7d32; font-weight:bold; font-size:0.85rem;">💬 WhatsApp පණිවිඩයක් යවන්න</a></div>`
+            : `<div class="contact-box" style="background:#fff3e0; border-color:#ffe0b2;">🔒 දුරකථන අංකය බැලීමට <a href="#" onclick="openModal('loginModal'); return false;" style="color:var(--primary); font-weight:bold;">Secret Code</a> යොදා Login වන්න.</div>`;
+
+        const statusBadge = p.approved
+            ? `<span class="badge-verified">✔ උප්පැන්න තහවුරුයි</span>`
+            : `<span style="background:#ef6c00; color:white; padding:2px 7px; border-radius:4px; font-size:0.75rem;">⏳ අනුමැතියට යොමු කර ඇත</span>`;
+
+        grid.innerHTML += `
+            <div class="card">
+                <div class="card-header">
+                    <span>${p.id} (${p.gender === 'F' ? 'මනාලිය' : 'මනාලයා'})</span>
+                    ${statusBadge}
+                </div>
+                <div class="photo-box">
+                    <div class="photo-avatar ${blurClass}"><img src="${p.photo1}" alt="Photo 1"></div>
+                    <div class="photo-avatar ${blurClass}"><img src="${p.photo2}" alt="Photo 2"></div>
+                    ${lockOverlay}
+                </div>
+                <div class="card-body">
+                    <p><strong>වයස / උස:</strong> අවු. ${p.age} | ${p.height}</p>
+                    <p><strong>ආගම / කුලය:</strong> ${p.religion}</p>
+                    <p><strong>පදිංචිය:</strong> ${p.city}</p>
+                    <p><strong>රැකියාව:</strong> ${p.job}</p>
+                    <p><strong>නැකත:</strong> ${p.nakatha}</p>
+                    <p style="margin-top:8px; font-style:italic; color:#555;">"${p.desc}"</p>
+                    ${contactHTML}
+                </div>
+            </div>
+        `;
+    });
+
+    if (grid.innerHTML === '') {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding:30px; background:white; border-radius:8px;">දැනට පෙන්වීමට යෝජනා නොමැත.</p>`;
+    }
+}
+
+async function submitRegistration(e) {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submitRegBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerText = "⏳ ඡායාරූප සකසමින් පවතී...";
+
+    try {
+        const name = document.getElementById('regName').value.trim();
+        const gender = document.getElementById('regGender').value;
+        const newId = `${gender}-${Math.floor(300 + Math.random() * 600)}`;
+        const age = parseInt(document.getElementById('regAge').value);
+        const height = document.getElementById('regHeight').value.trim();
+        const religion = document.getElementById('regReligion').value.trim();
+        const city = document.getElementById('regCity').value.trim();
+        const job = document.getElementById('regJob').value.trim();
+        const nakathaIdx = document.getElementById('regNakatha').value;
+        const nakatha = nakathList[nakathaIdx];
+        const phone = document.getElementById('regPhone').value.trim();
+        const desc = document.getElementById('regDesc').value.trim();
+        const generatedCode = "CS" + Math.floor(1000 + Math.random() * 9000);
+
+        const photoFiles = document.getElementById('regPhotos').files;
+        let photo1 = createAvatarSVG(newId + " Photo 1", "#f06292", "#880e4f");
+        let photo2 = createAvatarSVG(newId + " Photo 2", "#ba68c8", "#4a148c");
+
+        if (photoFiles.length >= 1) {
+            const compressed1 = await compressImage(photoFiles[0]);
+            if (compressed1) photo1 = compressed1;
+        }
+        if (photoFiles.length >= 2) {
+            const compressed2 = await compressImage(photoFiles[1]);
+            if (compressed2) photo2 = compressed2;
+        } else if (photoFiles.length === 1) {
+            photo2 = photo1;
         }
 
-        // Delete Profile from Admin Panel
-        function deleteProfile(key, code) {
-            if (!confirm("ඔබට " + code + " මංගල යෝජනාව ස්ථිරවම මකා දැමීමට අවශ්‍යද?")) return;
+        const newProposal = {
+            id: newId, name, gender, age, height, religion, city, job, nakatha, desc, phone,
+            code: generatedCode,
+            approved: useFirebase ? false : true, // In Firebase mode, Admin approves after checking birth cert & payment
+            photo1, photo2,
+            createdAt: Date.now()
+        };
 
-            if (isFirebaseReady && db) {
-                db.ref('cheapsite_marriage/profiles/' + key).remove()
-                    .then(() => {
-                        alert(code + " මංගල යෝජනාව මකා දැමුණි.");
-                    })
-                    .catch((err) => {
-                        alert("මකා දැමීමේ දෝෂයකි: " + err.message);
-                    });
-            } else {
-                delete allProfiles[key];
-                localStorage.setItem('matrimonyLocalProfiles', JSON.stringify(allProfiles));
-                renderProfiles();
-                renderAdminProfiles();
-                alert(code + " මකා දැමුණි.");
-            }
+        if (useFirebase) {
+            await db.collection("marriage_proposals").add(newProposal);
+        } else {
+            proposals.unshift(newProposal);
+            localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
+            renderProposals();
         }
 
-        // Secret Access Code Verification
-        function verifyAccessCode() {
-            let entered = document.getElementById('secretInput').value.trim();
-            if (entered === secretCode) {
-                document.getElementById('accessGate').classList.add('hidden');
-                document.getElementById('mainContent').classList.remove('hidden');
-                document.getElementById('profilesSection').classList.remove('hidden');
-                document.getElementById('errorMsg').style.display = 'none';
-                renderProfiles();
-            } else {
-                document.getElementById('errorMsg').style.display = 'block';
-            }
+        const feeText = currency === 'LKR' ? 'රු. 2,000' : '$10 USD';
+        const waMsg = `ආයුබෝවන් CheapSite.lk! මම මංගල යෝජනා සඳහා ලියාපදිංචි වුණා.%0A%0A*අංකය:* ${newId}%0A*නම:* ${name}%0A*නගරය:* ${city}%0A*ගාස්තුව:* ${feeText}%0A%0Aමගේ උප්පැන්න සහතිකය සහ ගෙවීම් රිසිට්පත මෙයට අමුණා එවමි. කරුණාකර මගේ ගිණුම අනුමත කර Secret Code (${generatedCode}) ලබා දෙන්න.`;
+
+        alert(`ඔබේ ලියාපදිංචිය සාර්ථකයි! (අංකය: ${newId})\nදැන් WhatsApp හරහා ගෙවීම් රිසිට්පත සහ උප්පැන්න සහතිකය යොමු කර ඔබේ Secret Code එක ලබා ගන්න.`);
+        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waMsg}`, '_blank');
+
+        document.getElementById('regForm').reset();
+        switchTab('proposals');
+    } catch (err) {
+        alert("දෝෂයක් සිදු විය: " + err.message);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "📲 ලියාපදිංචි වී WhatsApp හරහා ගෙවීම් තහවුරු කරන්න";
+    }
+}
+
+function checkPorondam() {
+    const mIdx = parseInt(document.getElementById('maleNakatha').value);
+    const fIdx = parseInt(document.getElementById('femaleNakatha').value);
+
+    let diff = (mIdx - fIdx + 27) % 27 + 1;
+    let matchedCount = 0;
+    const listEl = document.getElementById('porondamList');
+    listEl.innerHTML = '';
+
+    twentyPorondam.forEach((pName, i) => {
+        const isMatch = ((diff + i * 3) % 5 !== 0) && ((diff + i) % 7 !== 0);
+        if (isMatch) matchedCount++;
+
+        listEl.innerHTML += `
+            <div class="p-item ${isMatch ? '' : 'bad'}">
+                <span>${i + 1}. ${pName}</span>
+                <strong>${isMatch ? '✔ ගැළපේ' : '✖ නොගැළපේ'}</strong>
+            </div>
+        `;
+    });
+
+    const percentage = Math.round((matchedCount / 20) * 100);
+    document.getElementById('porondamScore').innerText = `පොරොන්දම් 20 න් ${matchedCount} ක් ගැළපේ (${percentage}%)`;
+
+    let verdict = percentage >= 70 ? "🌟 ඉතා සුබයි! විවාහයට ඉතාමත් යෝග්‍යයි." :
+                  percentage >= 50 ? "👍 සුබයි! සාමාන්‍යයෙන් ගැළපීමක් ඇත (හඳහන් පරීක්ෂා කිරීම සුදුසුයි)." :
+                                     "⚠️ ගැළපීම අඩුයි. ජ්‍යෝතිෂ්‍යවේදියෙකු ලවා පරීක්ෂා කරගන්න.";
+
+    document.getElementById('porondamSummary').innerText = verdict;
+    document.getElementById('porondamResult').style.display = 'block';
+}
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function toggleLoginFields() {
+    const role = document.getElementById('loginRole').value;
+    document.getElementById('memberLoginBox').style.display = role === 'member' ? 'block' : 'none';
+    document.getElementById('adminLoginBox').style.display = role === 'admin' ? 'block' : 'none';
+}
+
+function processLogin() {
+    const role = document.getElementById('loginRole').value;
+    if (role === 'member') {
+        const code = document.getElementById('secretCodeInput').value.trim().toUpperCase();
+        const valid = proposals.some(p => p.approved && p.code === code) || code === 'VIP2026';
+        if (valid) {
+            currentUserRole = 'member';
+            sessionStorage.setItem('marriage_role', 'member');
+            closeModal('loginModal');
+            updateAuthUI();
+            renderProposals();
+            alert("✅ සාර්ථකව Login විය! දැන් ඔබට සියලුම ඡායාරූප පැහැදිලිව සහ දුරකථන අංක බැලිය හැක.");
+        } else {
+            alert("❌ වැරදි Secret Code එකකි හෝ ඔබේ ගිණුම තවම අනුමත කර නැත!");
         }
-
-        // Allow registration without seeing other profiles first
-        function showRegistrationOnly() {
-            document.getElementById('accessGate').classList.add('hidden');
-            document.getElementById('mainContent').classList.remove('hidden');
-            document.getElementById('profilesSection').innerHTML = `
-                <h3>🔒 සත්‍යාපිත මංගල යෝජනා</h3>
-                <p style="font-size: 0.9rem; color: #4b5563; margin-bottom: 15px;">අනෙකුත් මංගල යෝජනා පරීක්ෂා කිරීමට ඔබ ලියාපදිංචි වී ලබාගන්නා Secret Access Code එක අවශ්‍ය වේ.</p>
-                <button type="button" class="btn" onclick="location.reload()">දැනටමත් කේතයක් ඇත්නම් ඇතුළත් කරන්න</button>
-            `;
+    } else {
+        const pass = document.getElementById('adminPassInput').value;
+        if (pass === 'Anuradhapura2027') {
+            currentUserRole = 'admin';
+            sessionStorage.setItem('marriage_role', 'admin');
+            closeModal('loginModal');
+            updateAuthUI();
+            renderProposals();
+            alert("✅ Admin ලෙස සාර්ථකව Login විය!");
+        } else {
+            alert("❌ Admin මුරපදය වැරදියි!");
         }
+    }
+}
 
-        // Send Registration & Verification Request via WhatsApp
-        function sendToWhatsApp() {
-            let gender = document.getElementById('gender').value;
-            let ageHeight = document.getElementById('ageHeight').value.trim();
-            let city = document.getElementById('city').value.trim();
-            let income = document.getElementById('income').value;
-            let birth = document.getElementById('birthDetails').value.trim();
-            let details = document.getElementById('details').value.trim();
+function logout() {
+    currentUserRole = 'guest';
+    sessionStorage.removeItem('marriage_role');
+    updateAuthUI();
+    renderProposals();
+    switchTab('proposals');
+}
 
-            if (!ageHeight || !city) {
-                alert("කරුණාකර වයස, උස සහ පදිංචි ප්‍රදේශය ඇතුළත් කරන්න.");
-                return;
-            }
+function updateAuthUI() {
+    const statusText = document.getElementById('userStatusText');
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const adminTab = document.getElementById('adminTabBtn');
 
-            let msg = "*CheapSite.lk - නව මංගල යෝජනා ලියාපදිංචිය*\n" +
-                      "----------------------------------\n" +
-                      "*අංශය:* " + (gender === 'M' ? 'මනාලයෙක් (M)' : 'මනාලියක් (F)') + "\n" +
-                      "*වයස/උස:* " + ageHeight + "\n" +
-                      "*ප්‍රදේශය:* " + city + "\n" +
-                      "*ආදායම:* " + income + "\n" +
-                      "*උපන් විස්තර:* " + birth + "\n" +
-                      "*අමතර විස්තර:* " + details + "\n" +
-                      "*ලියාපදිංචි ගාස්තුව:* රු. " + Number(currentFee).toLocaleString() + "\n" +
-                      "----------------------------------\n" +
-                      "මම NIC / උප්පැන්න සහතිකයේ ඡායාරූපය සහ ගෙවීම් රිසිට්පත මේ සමඟ එවමි. කරුණාකර මට Secret Access Code එක ලබා දෙන්න.";
+    if (currentUserRole === 'member') {
+        statusText.innerText = "🔓 සාමාජික (Member Logged In) - ඡායාරූප සහ අංක විවෘතයි";
+        statusText.style.color = "#2e7d32";
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        adminTab.style.display = 'none';
+    } else if (currentUserRole === 'admin') {
+        statusText.innerText = "👑 පරිපාලක (Admin Logged In)";
+        statusText.style.color = "#1565c0";
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        adminTab.style.display = 'inline-block';
+    } else {
+        statusText.innerText = "🔒 අමුත්තෙක් (Guest Mode) - ඡායාරූප බොඳ කර ඇත";
+        statusText.style.color = "var(--primary)";
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+        adminTab.style.display = 'none';
+    }
+}
 
-            window.open("https://wa.me/" + formatWaNumber(adminWhatsapp) + "?text=" + encodeURIComponent(msg), '_blank');
+function renderAdminTable() {
+    const tbody = document.getElementById('adminTableBody');
+    tbody.innerHTML = '';
+    proposals.forEach((p, index) => {
+        const statusHTML = p.approved
+            ? `<span class="status-pill status-approved">✔ අනුමතයි</span>`
+            : `<span class="status-pill status-pending">⏳ අනුමත කරන්න</span>`;
+
+        const approveBtn = p.approved ? '' : `<button class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem; margin-right:4px;" onclick="approveProposal('${p.docId}', ${index})">✔ Approve</button>`;
+
+        tbody.innerHTML += `
+            <tr>
+                <td><strong>${p.id}</strong></td>
+                <td><strong>${p.name || ''}</strong> - වයස ${p.age}, ${p.city} (${p.job})</td>
+                <td>${p.phone}</td>
+                <td><span style="background:#eee; padding:3px 6px; border-radius:4px; font-weight:bold;">${p.code}</span></td>
+                <td>${statusHTML}</td>
+                <td>
+                    ${approveBtn}
+                    <button class="btn btn-success" style="padding:4px 8px; font-size:0.8rem;" onclick="sendCodeWA('${p.phone}', '${p.code}', '${p.id}')">📲 Code</button>
+                    <button class="btn btn-danger" style="padding:4px 8px; font-size:0.8rem;" onclick="deleteProposal('${p.docId}', ${index})">🗑️</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+async function approveProposal(docId, index) {
+    if (useFirebase && docId && !docId.startsWith('sample')) {
+        await db.collection("marriage_proposals").doc(docId).update({ approved: true });
+    } else {
+        proposals[index].approved = true;
+        localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
+        renderAdminTable();
+        renderProposals();
+    }
+}
+
+function sendCodeWA(phone, code, id) {
+    const cleanPhone = "94" + phone.replace(/[^0-9]/g, '').slice(-9);
+    const msg = `ආයුබෝවන්! CheapSite.lk මංගල යෝජනා සඳහා ඔබේ ගිණුම (${id}) අනුමත කර සක්‍රීය කර ඇත.%0A%0Aඔබේ රහස් කේතය (Secret Code): *${code}*%0A%0Aමෙම කේතය භාවිතා කර Login වී අනෙකුත් යෝජනා වල ඡායාරූප සහ දුරකථන අංක බලාගත හැක.`;
+    window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
+}
+
+async function deleteProposal(docId, index) {
+    if (confirm("මෙම මංගල යෝජනාව මැකීමට අවශ්‍යද?")) {
+        if (useFirebase && docId && !docId.startsWith('sample')) {
+            await db.collection("marriage_proposals").doc(docId).delete();
+        } else {
+            proposals.splice(index, 1);
+            localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
+            renderAdminTable();
+            renderProposals();
         }
-
-        // Inquire about a specific profile
-        function inquireProfile(code) {
-            let msg = "ආයුබෝවන් CheapSite.lk, මම මංගල යෝජනා අංක *" + code + "* පිළිබඳව වැඩිදුර විස්තර දැනගැනීමට කැමතියි.";
-            window.open("https://wa.me/" + formatWaNumber(adminWhatsapp) + "?text=" + encodeURIComponent(msg), '_blank');
-        }
-
-        // Admin Modal Controls & Tabs
-        function switchAdminTab(tab) {
-            if (tab === 'profiles') {
-                document.getElementById('adminTabProfiles').classList.remove('hidden');
-                document.getElementById('adminTabSettings').classList.add('hidden');
-                document.getElementById('tabBtnProfiles').classList.add('active');
-                document.getElementById('tabBtnSettings').classList.remove('active');
-            } else {
-                document.getElementById('adminTabProfiles').classList.add('hidden');
-                document.getElementById('adminTabSettings').classList.remove('hidden');
-                document.getElementById('tabBtnProfiles').classList.remove('active');
-                document.getElementById('tabBtnSettings').classList.add('active');
-            }
-        }
-
-        function openAdminModal() {
-            document.getElementById('adminPassInput').value = "";
-            if (isAdminLoggedIn) {
-                document.getElementById('adminLoginArea').classList.add('hidden');
-                document.getElementById('adminControlsArea').classList.remove('hidden');
-                renderAdminProfiles();
-            } else {
-                document.getElementById('adminLoginArea').classList.remove('hidden');
-                document.getElementById('adminControlsArea').classList.add('hidden');
-            }
-            document.getElementById('adminModal').style.display = 'flex';
-        }
-        function closeAdminModal() {
-            document.getElementById('adminModal').style.display = 'none';
-        }
-        function loginAdmin() {
-            let pass = document.getElementById('adminPassInput').value;
-            if (pass === adminPassword) {
-                isAdminLoggedIn = true;
-                document.getElementById('adminLoginArea').classList.add('hidden');
-                document.getElementById('adminControlsArea').classList.remove('hidden');
-                renderAdminProfiles();
-            } else {
-                alert("Admin මුරපදය වැරදියි!");
-            }
-        }
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            document.getElementById('adminPassInput').value = "";
-            document.getElementById('adminControlsArea').classList.add('hidden');
-            document.getElementById('adminLoginArea').classList.remove('hidden');
-            alert("Admin ගිණුමෙන් සාර්ථකව ඉවත් විය (Logged Out)!");
-            closeAdminModal();
-        }
-        function saveAdminSettings() {
-            currentFee = document.getElementById('adminFeeInput').value;
-            secretCode = document.getElementById('adminSecretCodeInput').value.trim();
-            adminWhatsapp = formatWaNumber(document.getElementById('adminWhatsappInput').value.trim());
-            let newPass = document.getElementById('adminNewPassInput').value.trim();
-
-            if (newPass) {
-                adminPassword = newPass;
-                document.getElementById('adminNewPassInput').value = "";
-            }
-
-            localStorage.setItem('matrimonyFee', currentFee);
-            localStorage.setItem('matrimonySecret', secretCode);
-            localStorage.setItem('matrimonyWhatsapp', adminWhatsapp);
-            localStorage.setItem('matrimonyAdminPass', adminPassword);
-
-            if (isFirebaseReady && db) {
-                db.ref('cheapsite_marriage/settings').set({
-                    fee: currentFee,
-                    secretCode: secretCode,
-                    whatsapp: adminWhatsapp,
-                    adminPassword: adminPassword
-                }).then(() => {
-                    updateFeeDisplay();
-                    alert("wijesingheapp Firebase හරහා සැකසුම් සජීවීව සුරැකුණි!");
-                    closeAdminModal();
-                }).catch((err) => {
-                    alert("Firebase Database Rules පරීක්ෂා කරන්න: " + err.message);
-                });
-            } else {
-                updateFeeDisplay();
-                alert("සැකසුම් සුරැකුණි!");
-                closeAdminModal();
-            }
-        }
-    </script>
+    }
+}
+</script>
 </body>
 </html>
