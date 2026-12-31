@@ -18,21 +18,24 @@
   style.textContent = `
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
 
-    /* Hide existing page navbars so only the unified bar shows */
+    /* Hide all old page navbars and top headers so ONLY the unified bar shows */
     body > nav:not(#cs-unified-nav),
-    body > header > nav:not(#cs-unified-nav) {
+    body > header:first-of-type:not(#cs-unified-nav),
+    body > div > nav:not(#cs-unified-nav),
+    body > div > header:first-of-type:not(#cs-unified-nav) {
       display: none !important;
     }
 
     #cs-unified-nav {
-      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
       color: #ffffff;
       font-family: 'Noto Sans Sinhala', sans-serif;
       position: sticky;
       top: 0;
       z-index: 9990;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      padding: 10px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.35);
+      padding: 11px 16px;
     }
 
     #cs-nav-inner {
@@ -46,7 +49,7 @@
     }
 
     #cs-brand {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #ffffff;
       text-decoration: none;
@@ -68,13 +71,14 @@
     }
 
     .cs-nav-btn {
-      color: #e0e7ff;
+      color: #f1f5f9;
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       transition: all 0.2s ease;
       white-space: nowrap;
     }
@@ -82,24 +86,22 @@
     .cs-nav-btn:hover {
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
+      transform: translateY(-1px);
     }
 
-    .cs-nav-btn.cs-active {
-      background: #facc15;
-      color: #111827;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(250, 204, 21, 0.4);
+    /* Active Page Highlight in Bright Gold/Yellow */
+    .cs-nav-btn.cs-active,
+    .cs-nav-help.cs-active {
+      background: #facc15 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      border-color: #fde047 !important;
+      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.55) !important;
     }
 
     .cs-nav-help {
-      border: 1px solid #4ade80;
-      color: #bbf7d0;
-    }
-
-    .cs-nav-help.cs-active {
-      background: #22c55e;
-      color: #ffffff;
-      border-color: #22c55e;
+      border: 1px solid #34d399;
+      color: #a7f3d0;
     }
 
     /* Bottom Left: Live Viewer & Language Bar */
@@ -154,9 +156,9 @@
     }
 
     .cs-lang-btn:hover {
-      background: #2563eb;
+      background: #0f766e;
       color: #fff;
-      border-color: #2563eb;
+      border-color: #14b8a6;
     }
 
     /* Bottom Right: Floating Voice AI Chatbot */
@@ -165,7 +167,7 @@
       bottom: 14px;
       right: 14px;
       z-index: 9996;
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
       color: #ffffff;
       border: none;
       border-radius: 9999px;
@@ -174,7 +176,7 @@
       font-weight: 700;
       font-family: 'Noto Sans Sinhala', sans-serif;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.4);
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.45);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -204,7 +206,7 @@
     }
 
     #cs-ai-header {
-      background: linear-gradient(90deg, #047857 0%, #059669 100%);
+      background: linear-gradient(90deg, #0f172a 0%, #0f766e 100%);
       color: #ffffff;
       padding: 12px 14px;
       display: flex;
@@ -235,7 +237,7 @@
     }
 
     .cs-msg-user {
-      background: #059669;
+      background: #0f766e;
       color: #ffffff;
       padding: 9px 12px;
       border-radius: 12px 12px 2px 12px;
@@ -298,12 +300,15 @@
     { name: "🤝 උදව් (Help)", href: "help.html", isHelp: true }
   ];
 
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  // Cleanly detect current filename even with query params or trailing slashes
+  let rawPath = window.location.pathname.split("/").pop() || "index.html";
+  rawPath = rawPath.split("?")[0].split("#")[0].toLowerCase();
+  if (!rawPath || rawPath === "") rawPath = "index.html";
 
   const nav = document.createElement("nav");
   nav.id = "cs-unified-nav";
   const linksHtml = navItems.map(item => {
-    const isActive = currentPath === item.href || (item.alt && currentPath === item.alt);
+    const isActive = (rawPath === item.href) || (item.alt && rawPath === item.alt);
     const cls = `cs-nav-btn ${item.isHelp ? "cs-nav-help" : ""} ${isActive ? "cs-active" : ""}`;
     return `<a href="${item.href}" class="${cls}">${item.name}</a>`;
   }).join("");
@@ -315,6 +320,20 @@
     </div>
   `;
   document.body.insertBefore(nav, document.body.firstChild);
+
+  // Extra safeguard: hide any remaining old header bars after DOM finishes loading
+  function cleanOldHeaders() {
+    document.querySelectorAll("nav, header").forEach(el => {
+      if (el.id !== "cs-unified-nav" && !el.closest("#cs-unified-nav")) {
+        // Only hide top-level navigation headers, not small section headers inside cards
+        if (el.offsetTop < 250 && el.offsetHeight < 180) {
+          el.style.setProperty("display", "none", "important");
+        }
+      }
+    });
+  }
+  cleanOldHeaders();
+  window.addEventListener("DOMContentLoaded", cleanOldHeaders);
 
   // 3. Build Bottom-Left Live Counter & IP Country Language Switcher
   const bottomLeft = document.createElement("div");
@@ -472,7 +491,7 @@
     <div id="cs-ai-input-row">
       <button id="cs-mic-btn" class="cs-icon-btn" style="background:#fee2e2; color:#dc2626;" title="කටහඬින් අසන්න">🎤</button>
       <input type="text" id="cs-ai-input" placeholder="ප්‍රශ්නය මෙතන ලියන්න..." />
-      <button id="cs-send-btn" class="cs-icon-btn" style="background:#059669; color:#fff;">➤</button>
+      <button id="cs-send-btn" class="cs-icon-btn" style="background:#0f766e; color:#fff;">➤</button>
     </div>
   `;
   document.body.appendChild(aiWindow);
