@@ -4,179 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CheapSite.lk - උදව් පිටුව (Free Help & Charity)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, 'Noto Sans Sinhala', sans-serif; background-color: #f3f4f6; color: #1f2937; line-height: 1.5; }
-        
-        /* Navbar */
-        nav { background: linear-gradient(90deg, #047857, #0d9488); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        .nav-container { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .logo { font-size: 1.5rem; font-weight: bold; color: #fff; text-decoration: none; }
-        .logo span { color: #fde047; }
-        .nav-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.875rem; font-weight: 600; align-items: center; }
-        .nav-links a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 999px; }
-        .nav-links a:hover { color: #fde047; }
-        .nav-links a.active { background: #fff; color: #047857; padding: 4px 12px; }
-        .btn-req { background: #facc15; color: #111827; font-weight: bold; border: none; padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 0.875rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .btn-req:hover { background: #eab308; }
-
-        /* Hero */
-        header { background: #065f46; color: #fff; padding: 32px 16px; text-align: center; }
-        header h1 { font-size: 1.875rem; margin-bottom: 8px; }
-        header p { color: #d1fae5; max-width: 650px; margin: 0 auto; font-size: 0.95rem; }
-        .hero-badge { display: inline-block; margin-top: 16px; background: rgba(6, 78, 59, 0.8); border: 1px solid #059669; color: #fde047; padding: 8px 16px; border-radius: 8px; font-size: 0.75rem; }
-
-        /* Main */
-        main { max-width: 1200px; margin: 0 auto; padding: 32px 16px; }
-        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 8px; }
-        .section-header h2 { font-size: 1.25rem; border-left: 4px solid #059669; padding-left: 12px; }
-        .count-badge { background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
-
-        /* Grid & Cards */
-        .help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-        .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
-        .card.urgent { border: 2px solid #ef4444; background: #fef2f2; }
-        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .ref-code { background: #1f2937; color: #fff; font-family: monospace; font-size: 0.75rem; font-weight: bold; padding: 4px 10px; border-radius: 6px; }
-        
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
+        body { font-family: 'Noto Sans Sinhala', sans-serif; background-color: #f3f4f6; }
         @keyframes pulse-red {
             0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
             50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
         }
-        .urgent-tag { background: #dc2626; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 999px; animation: pulse-red 2s infinite; }
-        .loc-tag { font-size: 0.75rem; color: #4b5563; font-weight: 600; }
-        .cat-title { font-size: 1rem; font-weight: bold; color: #047857; margin-bottom: 6px; }
-        .card.urgent .cat-title { color: #b91c1c; }
-        .desc-text { font-size: 0.9rem; color: #374151; margin-bottom: 16px; white-space: pre-line; }
-
-        .hidden-info { display: flex; justify-content: space-between; background: #f3f4f6; padding: 10px; border-radius: 8px; font-size: 0.75rem; color: #6b7280; margin-bottom: 10px; }
-        .btn-help { width: 100%; background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.875rem; }
-        .btn-help:hover { background: #1d4ed8; }
-        .card.urgent .btn-help { background: #dc2626; }
-        .card.urgent .btn-help:hover { background: #b91c1c; }
-
-        .unlocked-box { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px; padding: 12px; text-align: center; }
-        .unlocked-box .verified { font-size: 0.75rem; color: #047857; font-weight: bold; display: block; }
-        .unlocked-box .u-name { font-size: 0.9rem; font-weight: bold; margin-top: 4px; }
-        .unlocked-box .u-phone { font-size: 1.125rem; font-weight: bold; color: #065f46; text-decoration: none; display: block; margin: 4px 0; }
-        .btn-wa { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; font-size: 0.75rem; padding: 4px 12px; border-radius: 999px; font-weight: bold; }
-
-        /* Modals */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
-        .modal-overlay.active { display: flex; }
-        .modal-box { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
-        .modal-box.wide { max-width: 850px; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px; }
-        .modal-header h3 { font-size: 1.2rem; color: #047857; }
-        .close-btn { background: none; border: none; font-size: 1.5rem; color: #9ca3af; cursor: pointer; }
-
-        /* Forms */
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-        .form-control { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-size: 0.875rem; font-family: inherit; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .alert-box { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px; border-radius: 8px; font-size: 0.75rem; margin-bottom: 14px; }
-        .alert-box.blue { background: #eff6ff; border-left: 4px solid #2563eb; border-color: #bfdbfe; color: #1e3a8a; }
-        .urgent-check-box { background: #fef2f2; border: 1px solid #fecaca; padding: 10px; border-radius: 8px; margin-bottom: 14px; }
-        .urgent-check-box label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: bold; color: #b91c1c; cursor: pointer; }
-        .consent-box { background: #f3f4f6; border: 1px solid #e5e7eb; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 0.75rem; }
-        .btn-submit { width: 100%; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
-        .btn-submit.blue { background: #2563eb; }
-
-        /* Admin Tabs & Logs */
-        .tab-bar { display: flex; gap: 8px; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px; }
-        .tab-btn { padding: 8px 16px; border: none; border-radius: 8px 8px 0 0; font-weight: bold; font-size: 0.85rem; cursor: pointer; background: #e5e7eb; color: #374151; }
-        .tab-btn.active-green { background: #059669; color: #fff; }
-        .tab-btn.active-blue { background: #2563eb; color: #fff; }
-        .admin-item { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #f9fafb; }
-        .admin-actions { display: flex; gap: 8px; margin-top: 10px; }
-        .btn-sm { padding: 6px 12px; border: none; border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer; color: #fff; }
-        .btn-approve { background: #059669; }
-        .btn-delete { background: #dc2626; }
-        .log-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
-        .nic-preview { max-height: 150px; border-radius: 8px; border: 1px solid #d1d5db; display: block; margin: 4px auto; }
-
-        /* Footer */
-        footer { background: #111827; color: #9ca3af; text-align: center; padding: 24px 16px; margin-top: 48px; font-size: 0.85rem; }
-        .admin-link { background: none; border: 1px solid #374151; color: #9ca3af; padding: 6px 14px; border-radius: 6px; margin-top: 10px; cursor: pointer; font-size: 0.75rem; }
-        .admin-link:hover { color: #fff; border-color: #6b7280; }
-
-        @media (max-width: 600px) {
-            .grid-2, .log-grid { grid-template-columns: 1fr; }
-        }
+        .urgent-badge { animation: pulse-red 2s infinite; }
     </style>
 </head>
-<body>
+<body class="text-gray-800">
 
     <!-- Navbar -->
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="logo">CheapSite<span>.lk</span></a>
-            <div class="nav-links">
-                <a href="index.html">මුල් පිටුව</a>
-                <a href="jobs.html">රැකියා</a>
-                <a href="services.html">සේවා</a>
-                <a href="marriage.html">මංගල</a>
-                <a href="books.html">පොත්</a>
-                <a href="music.html">සංගීත</a>
-                <a href="art.html">කලා</a>
-                <a href="software.html">මෘදුකාංග</a>
-                <a href="help.html" class="active">උදව් (Help)</a>
+    <nav class="bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-hands-helping"></i> CheapSite<span class="text-yellow-300">.lk</span>
+            </a>
+            <div class="hidden md:flex space-x-4 text-sm font-semibold">
+                <a href="index.html" class="hover:text-yellow-300">මුල් පිටුව</a>
+                <a href="jobs.html" class="hover:text-yellow-300">රැකියා</a>
+                <a href="services.html" class="hover:text-yellow-300">සේවා</a>
+                <a href="marriage.html" class="hover:text-yellow-300">මංගල</a>
+                <a href="books.html" class="hover:text-yellow-300">පොත්</a>
+                <a href="software.html" class="hover:text-yellow-300">මෘදුකාංග</a>
+                <a href="help.html" class="bg-white text-emerald-700 px-3 py-1 rounded-full">උදව් (Help)</a>
             </div>
-            <button onclick="openModal('requestModal')" class="btn-req">+ උදව්වක් ඉල්ලන්න</button>
+            <button onclick="openRequestModal()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-4 py-2 rounded-full text-sm shadow transition">
+                <i class="fas fa-plus-circle mr-1"></i> උදව්වක් ඉල්ලන්න
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header>
-        <h1>මානුෂීය උපකාර සහ පරිත්‍යාග සේවාව</h1>
-        <p>උදව් ඉල්ලන්නන්ගේ පෞද්ගලිකත්වය සුරකිමින් (නම සහ දුරකථන අංකය සඟවා) සැබෑ පරිත්‍යාගශීලීන් සම්බන්ධ කරන ආරක්ෂිත සේවාවයි.</p>
-        <div class="hero-badge">
-            🔒 නම හෝ අංකය ප්‍රසිද්ධ නොවේ (යොමු අංකය පමණි) | 🚨 හදිසි ලේ සහ ශල්‍යකර්ම ඉල්ලීම් සඳහා ප්‍රමුඛතාවය
+    <header class="bg-emerald-800 text-white py-8 px-4 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">මානුෂීය උපකාර සහ පරිත්‍යාග සේවාව</h1>
+        <p class="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base">
+            උදව් ඉල්ලන්නන්ගේ පෞද්ගලිකත්වය සුරකිමින් (නම සහ දුරකථන අංකය සඟවා) සැබෑ පරිත්‍යාගශීලීන් සම්බන්ධ කරන ආරක්ෂිත සේවාවයි.
+        </p>
+        <div class="mt-4 inline-flex flex-wrap justify-center items-center gap-2 bg-emerald-900/70 px-4 py-2 rounded-lg text-xs text-yellow-300 border border-emerald-600">
+            <i class="fas fa-user-secret"></i>
+            <span>නම හෝ අංකය ප්‍රසිද්ධ නොවේ (යොමු අංකය පමණි) | හදිසි ලේ සහ ශල්‍යකර්ම ඉල්ලීම් සඳහා ප්‍රමුඛතාවය</span>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main>
-        <div class="section-header">
-            <h2>අනුමත කරන ලද උදව් ඉල්ලීම්</h2>
-            <span id="requestCount" class="count-badge">පූරණය වෙමින්...</span>
+    <!-- Main Content: Approved Help Requests -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 border-l-4 border-emerald-600 pl-3">අනුමත කරන ලද උදව් ඉල්ලීම්</h2>
+            <span id="requestCount" class="text-sm bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-semibold">පූරණය වෙමින්...</span>
         </div>
 
-        <div id="helpList" class="help-grid"></div>
+        <div id="helpList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Help Cards will be loaded here dynamically -->
+        </div>
     </main>
 
     <!-- 1. Modal: Submit a Help Request (Goes to Admin Approval) -->
-    <div id="requestModal" class="modal-overlay">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>🤝 උදව්වක් ඉල්ලීම</h3>
-                <button onclick="closeModal('requestModal')" class="close-btn">&times;</button>
+    <div id="requestModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-emerald-700"><i class="fas fa-hand-holding-heart mr-2"></i>උදව්වක් ඉල්ලීම</h3>
+                <button onclick="closeModal('requestModal')" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
             </div>
-            <form id="helpRequestForm">
-                <div class="alert-box">
-                    🔒 <strong>පෞද්ගලිකත්වය සුරැකේ:</strong> ඔබේ නම සහ දුරකථන අංකය පිටුවේ ප්‍රසිද්ධ නොවේ. පිටුවේ පෙන්වන්නේ ඔබට ලැබෙන <strong>යොමු අංකය (Ref ID)</strong> පමණි.
+            <form id="helpRequestForm" class="space-y-4">
+                <div class="bg-emerald-50 p-3 rounded-lg text-xs text-emerald-800 border border-emerald-200">
+                    <i class="fas fa-lock mr-1"></i> <strong>පෞද්ගලිකත්වය සුරැකේ:</strong> ඔබේ නම සහ දුරකථන අංකය පිටුවේ ප්‍රසිද්ධ නොවේ. පිටුවේ පෙන්වන්නේ ඔබට ලැබෙන <strong>යොමු අංකය (Ref ID)</strong> පමණි.
                 </div>
 
-                <div class="form-group">
-                    <label>ඔබේ නම * (පිටුවේ ප්‍රසිද්ධ නොවේ)</label>
-                    <input type="text" id="reqName" required class="form-control" placeholder="උදා: කමල් පෙරේරා">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">ඔබේ නම * (පිටුවේ ප්‍රසිද්ධ නොවේ)</label>
+                    <input type="text" id="reqName" required class="w-full border rounded-lg p-2.5 text-sm" placeholder="උදා: කමල් පෙරේරා">
                 </div>
-
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label>දුරකථන අංකය * (සඟවා තබයි)</label>
-                        <input type="tel" id="reqPhone" required class="form-control" placeholder="07XXXXXXXX">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">දුරකථන අංකය * (සඟවා තබයි)</label>
+                        <input type="tel" id="reqPhone" required class="w-full border rounded-lg p-2.5 text-sm" placeholder="07XXXXXXXX">
                     </div>
-                    <div class="form-group">
-                        <label>ප්‍රදේශය / දිස්ත්‍රික්කය *</label>
-                        <input type="text" id="reqLocation" required class="form-control" placeholder="උදා: අනුරාධපුර">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">ප්‍රදේශය / දිස්ත්‍රික්කය *</label>
+                        <input type="text" id="reqLocation" required class="w-full border rounded-lg p-2.5 text-sm" placeholder="උදා: අනුරාධපුර">
                     </div>
                 </div>
-
-                <div class="form-group">
-                    <label>උදව්වේ වර්ගය *</label>
-                    <select id="reqCategory" onchange="autoCheckUrgent()" class="form-control">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">උදව්වේ වර්ගය *</label>
+                    <select id="reqCategory" onchange="autoCheckUrgent()" class="w-full border rounded-lg p-2.5 text-sm">
                         <option value="ලේ අවශ්‍යතාවයක් (Blood)">🩸 හදිසි ලේ අවශ්‍යතාවයක් (Blood Donation)</option>
                         <option value="ශල්‍යකර්ම / වෛද්‍ය ආධාර">🏥 හදිසි ශල්‍යකර්ම / වෛද්‍ය ආධාර</option>
                         <option value="අධ්‍යාපන ආධාර">📚 අධ්‍යාපන / පාසල් උපකරණ</option>
@@ -185,235 +103,247 @@
                     </select>
                 </div>
 
-                <div class="urgent-check-box">
-                    <label>
-                        <input type="checkbox" id="reqUrgent" checked>
+                <!-- Urgent Checkbox -->
+                <div class="bg-red-50 border border-red-200 p-3 rounded-lg">
+                    <label class="flex items-center gap-2 cursor-pointer text-sm font-bold text-red-700">
+                        <input type="checkbox" id="reqUrgent" checked class="w-4 h-4 accent-red-600">
                         <span>🚨 මෙය ඉතා හදිසි (URGENT) අවශ්‍යතාවයකි (රතු ටැග් එකක් සමඟ උඩින්ම පෙන්වන්න)</span>
                     </label>
                 </div>
 
-                <div class="form-group">
-                    <label>අවශ්‍ය උදව්ව පැහැදිලිව විස්තර කරන්න *</label>
-                    <textarea id="reqDesc" rows="4" required class="form-control" placeholder="ලේ වර්ගය, රෝහල, හෝ අවශ්‍ය උදව්ව කුමක්ද යන්න සවිස්තරව ලියන්න (මෙහි ඔබේ නම හෝ දුරකථන අංකය ලිවීමෙන් වළකින්න)..."></textarea>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">අවශ්‍ය උදව්ව පැහැදිලිව විස්තර කරන්න *</label>
+                    <textarea id="reqDesc" rows="4" required class="w-full border rounded-lg p-2.5 text-sm" placeholder="ලේ වර්ගය, රෝහල, හෝ අවශ්‍ය උදව්ව කුමක්ද යන්න සවිස්තරව ලියන්න (මෙහි ඔබේ නම හෝ දුරකථන අංකය ලිවීමෙන් වළකින්න)..."></textarea>
                 </div>
 
-                <button type="submit" id="submitReqBtn" class="btn-submit">ඉල්ලීම Admin අනුමැතියට යොමු කරන්න</button>
+                <button type="submit" id="submitReqBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition">
+                    ඉල්ලීම Admin අනුමැතියට යොමු කරන්න
+                </button>
             </form>
         </div>
     </div>
 
     <!-- 2. Modal: Donor Verification (Instant Unlock without Admin Delay) -->
-    <div id="donorModal" class="modal-overlay">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 style="color:#1d4ed8;">🛡️ උදව් කරන්නාගේ අනන්‍යතාවය තහවුරු කිරීම</h3>
-                <button onclick="closeModal('donorModal')" class="close-btn">&times;</button>
+    <div id="donorModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-blue-700"><i class="fas fa-user-shield mr-2"></i>උදව් කරන්නාගේ අනන්‍යතාවය තහවුරු කිරීම</h3>
+                <button onclick="closeModal('donorModal')" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
             </div>
             
-            <div class="alert-box blue">
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-3 mb-4 text-xs text-blue-900">
                 <strong>ආරක්ෂක කොන්දේසිය:</strong> උදව් ඉල්ලන්නාගේ නම සහ දුරකථන අංකය ලබා ගැනීමට ඔබගේ සත්‍ය තොරතුරු ලබා දිය යුතුය. තොරතුරු ලබා දුන් සැණින් ඇඩ්මින් අනුමැතියකින් තොරවම <strong>නම සහ දුරකථන අංකය විවෘත (Unlock)</strong> වේ.
             </div>
 
-            <form id="donorVerifyForm">
+            <form id="donorVerifyForm" class="space-y-4">
                 <input type="hidden" id="targetHelpId">
                 <input type="hidden" id="targetRefCode">
-
-                <div class="form-group">
-                    <label>ඔබේ සම්පූර්ණ නම *</label>
-                    <input type="text" id="donorName" required class="form-control" placeholder="හැඳුනුම්පතේ ඇති නම">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">ඔබේ සම්පූර්ණ නම *</label>
+                    <input type="text" id="donorName" required class="w-full border rounded-lg p-2.5 text-sm" placeholder="හැඳුනුම්පතේ ඇති නම">
                 </div>
-
-                <div class="form-group">
-                    <label>ඔබේ දුරකථන අංකය *</label>
-                    <input type="tel" id="donorPhone" required class="form-control" placeholder="07XXXXXXXX">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">ඔබේ දුරකථන අංකය *</label>
+                    <input type="tel" id="donorPhone" required class="w-full border rounded-lg p-2.5 text-sm" placeholder="07XXXXXXXX">
                 </div>
-
-                <div class="form-group">
-                    <label>ජාතික හැඳුනුම්පතේ (NIC) ඡායාරූපයක් *</label>
-                    <input type="file" id="donorNicFile" accept="image/*" required class="form-control">
-                    <small style="color:#6b7280; font-size:0.7rem;">මෙය ප්‍රසිද්ධ නොවන අතර ආරක්ෂක වාර්තා සඳහා පමණක් Admin සතුව පවතී.</small>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">ජාතික හැඳුනුම්පතේ (NIC) ඡායාරූපයක් *</label>
+                    <input type="file" id="donorNicFile" accept="image/*" required class="w-full border rounded-lg p-2 text-sm bg-gray-50">
+                    <p class="text-[11px] text-gray-500 mt-1">මෙය ප්‍රසිද්ධ නොවන අතර ආරක්ෂක වාර්තා සඳහා පමණක් Admin සතුව පවතී.</p>
                 </div>
-
-                <div class="consent-box">
-                    <label style="display:flex; gap:8px; cursor:pointer; align-items:flex-start;">
-                        <input type="checkbox" id="consentCheck" required style="margin-top:3px;">
+                
+                <div class="bg-gray-100 p-3 rounded-lg border">
+                    <label class="flex items-start gap-2 cursor-pointer text-xs">
+                        <input type="checkbox" id="consentCheck" required class="mt-1">
                         <span>මගේ <strong>GPS ස්ථානය (Location)</strong> සහ <strong>IP ලිපිනය</strong> ආරක්ෂක වාර්තා සඳහා ලබා ගැනීමට මම එකඟ වෙමි.</span>
                     </label>
-                    <div id="locationStatus" style="color:#047857; font-weight:bold; margin-top:6px; display:none;"></div>
+                    <div id="locationStatus" class="text-xs text-emerald-700 font-semibold mt-2 hidden"></div>
                 </div>
 
-                <button type="submit" id="unlockBtn" class="btn-submit blue">🔓 තොරතුරු තහවුරු කර සම්බන්ධ වන්න</button>
+                <button type="submit" id="unlockBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-lg">
+                    <i class="fas fa-unlock-alt mr-2"></i> තොරතුරු තහවුරු කර සම්බන්ධ වන්න
+                </button>
             </form>
         </div>
     </div>
 
     <!-- 3. Modal: Admin Panel -->
-    <div id="adminModal" class="modal-overlay">
-        <div class="modal-box wide">
-            <div class="modal-header">
-                <h3>⚙️ Admin පාලන පුවරුව (Help & Donor Logs)</h3>
-                <button onclick="closeModal('adminModal')" class="close-btn">&times;</button>
+    <div id="adminModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-gray-800"><i class="fas fa-user-cog mr-2 text-emerald-600"></i>Admin පාලන පුවරුව (Help & Donor Logs)</h3>
+                <button onclick="closeModal('adminModal')" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
             </div>
 
-            <div class="tab-bar">
-                <button id="tabPending" onclick="switchAdminTab('pending')" class="tab-btn active-green">අනුමැතිය සඳහා ඇති ඉල්ලීම්</button>
-                <button id="tabLogs" onclick="switchAdminTab('logs')" class="tab-btn">උදව් කරන්නන්ගේ වාර්තා (Donor Logs)</button>
+            <div class="flex gap-2 border-b mb-4">
+                <button id="tabPending" onclick="switchAdminTab('pending')" class="px-4 py-2 font-bold text-sm bg-emerald-600 text-white rounded-t-lg">
+                    අනුමැතිය සඳහා ඇති ඉල්ලීම්
+                </button>
+                <button id="tabLogs" onclick="switchAdminTab('logs')" class="px-4 py-2 font-bold text-sm bg-gray-200 text-gray-700 rounded-t-lg">
+                    උදව් කරන්නන්ගේ වාර්තා (Donor Logs)
+                </button>
             </div>
 
-            <div id="adminPendingSection">පූරණය වෙමින්...</div>
-            <div id="adminLogsSection" style="display:none;">පූරණය වෙමින්...</div>
+            <div id="adminPendingSection" class="space-y-3">
+                <p class="text-sm text-gray-500">පූරණය වෙමින්...</p>
+            </div>
+
+            <div id="adminLogsSection" class="space-y-4 hidden">
+                <p class="text-sm text-gray-500">පූරණය වෙමින්...</p>
+            </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer>
-        <p>© 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි.</p>
-        <button onclick="openAdminPanel()" class="admin-link">🔒 Admin Control Panel</button>
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-16 text-center text-sm">
+        <p>&copy; 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි.</p>
+        <button onclick="openAdminPanel()" class="mt-3 text-xs text-gray-600 hover:text-gray-400 underline">
+            <i class="fas fa-lock mr-1"></i> Admin Control Panel
+        </button>
     </footer>
 
-    <!-- Firebase REST API Integration -->
-    <script>
-        // ==========================================
-        // 1. FIREBASE PROJECT SETTINGS
-        // ==========================================
-        const PROJECT_ID = "wijesingheapp";
-        const FIRESTORE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
-        const ADMIN_PASS = "Anuradhapura2027";
+    <!-- Global AI Assistant + IP Auto Language + Live Counter -->
+    <script src="cheapsite-global.js"></script>
 
+    <script>
+        // 1. FIREBASE CONFIGURATION
+        const firebaseConfig = {
+            apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+            authDomain: "wijesingheapp.firebaseapp.com",
+            databaseURL: "https://wijesingheapp-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "wijesingheapp",
+            storageBucket: "wijesingheapp.firebasestorage.app",
+            messagingSenderId: "791191649732",
+            appId: "1:791191649732:web:ffb77cbad39f61bd717891",
+            measurementId: "G-Y5YP574NBY"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.firestore();
+
+        const ADMIN_PASS = "Anuradhapura2027";
         let unlockedIds = JSON.parse(localStorage.getItem('unlocked_helps') || "[]");
 
-        // Auto-check Urgent box for Blood/Surgery
         function autoCheckUrgent() {
             const cat = document.getElementById("reqCategory").value;
             const urgentBox = document.getElementById("reqUrgent");
             urgentBox.checked = (cat.includes("ලේ") || cat.includes("ශල්‍යකර්ම"));
         }
 
-        // Helper to parse Firestore REST document fields
-        function parseFirestoreDoc(doc) {
-            const fields = doc.fields || {};
-            const id = doc.name.split('/').pop();
-            return {
-                id: id,
-                refCode: fields.refCode?.stringValue || ("HLP-" + id.substring(0, 5).toUpperCase()),
-                name: fields.name?.stringValue || "",
-                phone: fields.phone?.stringValue || "",
-                location: fields.location?.stringValue || "",
-                category: fields.category?.stringValue || "",
-                isUrgent: fields.isUrgent?.booleanValue || false,
-                description: fields.description?.stringValue || "",
-                status: fields.status?.stringValue || "pending",
-                createdAt: fields.createdAt?.integerValue || 0
-            };
-        }
-
-        // ==========================================
         // 2. LOAD APPROVED HELP REQUESTS
-        // ==========================================
-        async function loadApprovedHelps() {
-            const list = document.getElementById("helpList");
-            const count = document.getElementById("requestCount");
-            try {
-                const res = await fetch(`${FIRESTORE_URL}/help_requests`);
-                const data = await res.json();
-                const docs = data.documents || [];
-                
-                let items = docs.map(parseFirestoreDoc).filter(item => item.status === "approved");
-                
-                // Sort: Urgent items first, then newest
+        function loadApprovedHelps() {
+            db.collection("help_requests").where("status", "==", "approved")
+            .onSnapshot((snapshot) => {
+                const list = document.getElementById("helpList");
+                const count = document.getElementById("requestCount");
+                list.innerHTML = "";
+                count.innerText = `ඉල්ලීම් ${snapshot.size} ක් ඇත`;
+
+                if (snapshot.empty) {
+                    list.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">දැනට අනුමත කළ උදව් ඉල්ලීම් නොමැත.</div>`;
+                    return;
+                }
+
+                let items = [];
+                snapshot.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
                 items.sort((a, b) => {
                     if (a.isUrgent === b.isUrgent) {
-                        return Number(b.createdAt) - Number(a.createdAt);
+                        return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
                     }
                     return a.isUrgent ? -1 : 1;
                 });
 
-                list.innerHTML = "";
-                count.innerText = `ඉල්ලීම් ${items.length} ක් ඇත`;
+                items.forEach((data) => {
+                    const id = data.id;
+                    const refCode = data.refCode || ("HLP-" + id.substring(0, 5).toUpperCase());
+                    const isUnlocked = unlockedIds.includes(id);
+                    const borderClass = data.isUrgent ? "border-2 border-red-500 bg-red-50/30" : "border border-gray-200 bg-white";
 
-                if (items.length === 0) {
-                    list.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:#6b7280;">දැනට අනුමත කළ උදව් ඉල්ලීම් නොමැත.</div>`;
-                    return;
-                }
-
-                items.forEach(item => {
-                    const isUnlocked = unlockedIds.includes(item.id);
-                    const waPhone = item.phone.replace(/^0/, '94');
-                    
-                    const cardHTML = `
-                        <div class="card ${item.isUrgent ? 'urgent' : ''}">
+                    const card = `
+                        <div class="${borderClass} rounded-2xl p-5 shadow-md flex flex-col justify-between transition hover:shadow-lg">
                             <div>
-                                <div class="card-top">
-                                    <span class="ref-code">#${item.refCode}</span>
-                                    ${item.isUrgent 
-                                        ? `<span class="urgent-tag">🚨 ඉතා හදිසි (URGENT)</span>` 
-                                        : `<span class="loc-tag">📍 ${item.location}</span>`}
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="bg-gray-800 text-white text-xs font-mono font-bold px-2.5 py-1 rounded">
+                                        #${refCode}
+                                    </span>
+                                    ${data.isUrgent ? `
+                                        <span class="urgent-badge bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                                            <i class="fas fa-exclamation-triangle"></i> ඉතා හදිසි (URGENT)
+                                        </span>
+                                    ` : `
+                                        <span class="text-xs text-gray-500 font-semibold">
+                                            <i class="fas fa-map-marker-alt text-red-500"></i> ${data.location}
+                                        </span>
+                                    `}
                                 </div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                                    <div class="cat-title">${item.category}</div>
-                                    ${item.isUrgent ? `<span class="loc-tag">📍 ${item.location}</span>` : ''}
+
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md">
+                                        ${data.category}
+                                    </span>
+                                    ${data.isUrgent ? `
+                                        <span class="text-xs text-gray-600 font-semibold">
+                                            <i class="fas fa-map-marker-alt text-red-500"></i> ${data.location}
+                                        </span>
+                                    ` : ''}
                                 </div>
-                                <div class="desc-text">${item.description}</div>
+
+                                <p class="text-gray-700 text-sm leading-relaxed mt-3 mb-4 bg-white p-3 rounded-lg border border-gray-100">
+                                    ${data.description}
+                                </p>
                             </div>
-                            <div>
+
+                            <div class="pt-3 border-t">
                                 ${isUnlocked ? `
-                                    <div class="unlocked-box">
-                                        <span class="verified">✅ අනන්‍යතාවය තහවුරුයි - විස්තර විවෘතයි</span>
-                                        <div class="u-name">නම: ${item.name}</div>
-                                        <a href="tel:${item.phone}" class="u-phone">📞 ${item.phone}</a>
-                                        <a href="https://wa.me/${waPhone}" target="_blank" class="btn-wa">💬 WhatsApp පණිවිඩයක්</a>
+                                    <div class="bg-green-50 border border-green-300 rounded-lg p-3 text-center">
+                                        <span class="text-xs text-green-700 font-bold block"><i class="fas fa-check-circle"></i> අනන්‍යතාවය තහවුරුයි - විස්තර විවෘතයි</span>
+                                        <div class="text-sm font-bold text-gray-800 mt-1">නම: ${data.name}</div>
+                                        <a href="tel:${data.phone}" class="text-lg font-bold text-green-800 hover:underline block">${data.phone}</a>
+                                        <a href="https://wa.me/94${data.phone.replace(/^0/, '')}" target="_blank" class="inline-block mt-1 text-xs bg-green-600 text-white px-3 py-1 rounded-full">
+                                            <i class="fab fa-whatsapp"></i> WhatsApp පණිවිඩයක්
+                                        </a>
                                     </div>
                                 ` : `
-                                    <div class="hidden-info">
-                                        <span>👤 නම: සඟවා ඇත</span>
-                                        <span>📵 අංකය: සඟවා ඇත</span>
+                                    <div class="flex items-center justify-between bg-gray-100 p-2.5 rounded-lg mb-2 text-xs text-gray-500">
+                                        <span><i class="fas fa-user-slash mr-1"></i> නම: සඟවා ඇත</span>
+                                        <span><i class="fas fa-phone-slash mr-1"></i> අංකය: සඟවා ඇත</span>
                                     </div>
-                                    <button onclick="openDonorModal('${item.id}', '${item.refCode}')" class="btn-help">
-                                        🤝 උදව් කරන්න (විස්තර ලබාගන්න)
+                                    <button onclick="openDonorModal('${id}', '${refCode}')" class="w-full ${data.isUrgent ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'} text-white font-bold py-2.5 rounded-lg text-sm transition flex items-center justify-center gap-2 shadow">
+                                        <i class="fas fa-hand-holding-heart"></i> උදව් කරන්න (විස්තර ලබාගන්න)
                                     </button>
                                 `}
                             </div>
                         </div>
                     `;
-                    list.innerHTML += cardHTML;
+                    list.innerHTML += card;
                 });
-            } catch (err) {
-                count.innerText = "දෝෂයකි";
-                list.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:#dc2626;">දත්ත ලබාගැනීමේ දෝෂයකි. අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.</div>`;
-            }
+            });
         }
 
-        // ==========================================
-        // 3. SUBMIT NEW HELP REQUEST (PENDING APPROVAL)
-        // ==========================================
+        // 3. SUBMIT NEW HELP REQUEST
         document.getElementById("helpRequestForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const btn = document.getElementById("submitReqBtn");
             btn.disabled = true;
             btn.innerText = "යොමු කරමින් පවතී...";
 
-            const refCode = "HLP-" + Math.floor(1000 + Math.random() * 9000);
-            const payload = {
-                fields: {
-                    refCode: { stringValue: refCode },
-                    name: { stringValue: document.getElementById("reqName").value },
-                    phone: { stringValue: document.getElementById("reqPhone").value },
-                    location: { stringValue: document.getElementById("reqLocation").value },
-                    category: { stringValue: document.getElementById("reqCategory").value },
-                    isUrgent: { booleanValue: document.getElementById("reqUrgent").checked },
-                    description: { stringValue: document.getElementById("reqDesc").value },
-                    status: { stringValue: "pending" },
-                    createdAt: { integerValue: Date.now().toString() }
-                }
-            };
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const refCode = "HLP-" + randomNum;
 
             try {
-                const res = await fetch(`${FIRESTORE_URL}/help_requests`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
+                await db.collection("help_requests").add({
+                    refCode: refCode,
+                    name: document.getElementById("reqName").value,
+                    phone: document.getElementById("reqPhone").value,
+                    location: document.getElementById("reqLocation").value,
+                    category: document.getElementById("reqCategory").value,
+                    isUrgent: document.getElementById("reqUrgent").checked,
+                    description: document.getElementById("reqDesc").value,
+                    status: "pending",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                if (!res.ok) throw new Error("Save failed");
 
                 alert(`ඔබේ උදව් ඉල්ලීම (${refCode}) සාර්ථකව යොමු විය! Admin පරීක්ෂා කිරීමෙන් පසු එය පිටුවේ දිස්වනු ඇත.`);
                 document.getElementById("helpRequestForm").reset();
@@ -425,13 +355,12 @@
             btn.innerText = "ඉල්ලීම Admin අනුමැතියට යොමු කරන්න";
         });
 
-        // ==========================================
         // 4. DONOR VERIFICATION & INSTANT UNLOCK
-        // ==========================================
         function openDonorModal(helpId, refCode) {
             document.getElementById("targetHelpId").value = helpId;
             document.getElementById("targetRefCode").value = refCode;
-            openModal("donorModal");
+            document.getElementById("donorModal").classList.remove("hidden");
+            document.getElementById("donorModal").classList.add("flex");
         }
 
         function compressImage(file) {
@@ -443,13 +372,13 @@
                     img.src = event.target.result;
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
-                        const MAX_WIDTH = 500;
+                        const MAX_WIDTH = 600;
                         const scaleSize = MAX_WIDTH / img.width;
                         canvas.width = MAX_WIDTH;
                         canvas.height = img.height * scaleSize;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        resolve(canvas.toDataURL('image/jpeg', 0.65));
+                        resolve(canvas.toDataURL('image/jpeg', 0.7));
                     };
                 };
             });
@@ -461,7 +390,7 @@
             const statusDiv = document.getElementById("locationStatus");
             btn.disabled = true;
             btn.innerText = "GPS සහ IP තොරතුරු ලබාගනිමින්...";
-            statusDiv.style.display = "block";
+            statusDiv.classList.remove("hidden");
             statusDiv.innerText = "කරුණාකර Location අවසරය (Allow) ලබා දෙන්න...";
 
             let ipAddress = "Unknown";
@@ -471,17 +400,13 @@
                 ipAddress = ipData.ip;
             } catch (err) {}
 
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(async (pos) => {
-                    const gpsCoords = `${pos.coords.latitude}, ${pos.coords.longitude}`;
-                    const mapLink = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
-                    await finalizeDonorSave(ipAddress, gpsCoords, mapLink);
-                }, async () => {
-                    await finalizeDonorSave(ipAddress, "GPS Denied by User", "");
-                }, { timeout: 8000 });
-            } else {
-                await finalizeDonorSave(ipAddress, "GPS Not Supported", "");
-            }
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const gpsCoords = `${pos.coords.latitude}, ${pos.coords.longitude}`;
+                const mapLink = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+                await finalizeDonorSave(ipAddress, gpsCoords, mapLink);
+            }, async (err) => {
+                await finalizeDonorSave(ipAddress, "GPS Denied by User", "");
+            }, { timeout: 8000 });
         });
 
         async function finalizeDonorSave(ip, gps, mapLink) {
@@ -492,50 +417,39 @@
             const nicFile = document.getElementById("donorNicFile").files[0];
             const nicBase64 = await compressImage(nicFile);
 
-            const payload = {
-                fields: {
-                    helpRequestId: { stringValue: helpId },
-                    helpRefCode: { stringValue: refCode },
-                    donorName: { stringValue: document.getElementById("donorName").value },
-                    donorPhone: { stringValue: document.getElementById("donorPhone").value },
-                    nicImage: { stringValue: nicBase64 },
-                    ipAddress: { stringValue: ip },
-                    gpsLocation: { stringValue: gps },
-                    mapLink: { stringValue: mapLink },
-                    timestamp: { integerValue: Date.now().toString() }
-                }
-            };
-
             try {
-                const res = await fetch(`${FIRESTORE_URL}/donor_logs`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
+                await db.collection("donor_logs").add({
+                    helpRequestId: helpId,
+                    helpRefCode: refCode,
+                    donorName: document.getElementById("donorName").value,
+                    donorPhone: document.getElementById("donorPhone").value,
+                    nicImage: nicBase64,
+                    ipAddress: ip,
+                    gpsLocation: gps,
+                    mapLink: mapLink,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                if (!res.ok) throw new Error("Verification log failed");
 
                 unlockedIds.push(helpId);
                 localStorage.setItem('unlocked_helps', JSON.stringify(unlockedIds));
 
                 alert("තහවුරු කිරීම සාර්ථකයි! දැන් ඔබට උදව් ඉල්ලන්නාගේ නම සහ දුරකථන අංකය දැකගත හැක.");
                 document.getElementById("donorVerifyForm").reset();
-                document.getElementById("locationStatus").style.display = "none";
                 closeModal("donorModal");
                 loadApprovedHelps();
             } catch (err) {
                 alert("දෝෂයක් ඇති විය: " + err.message);
             }
             btn.disabled = false;
-            btn.innerText = "🔓 තොරතුරු තහවුරු කර සම්බන්ධ වන්න";
+            btn.innerHTML = `<i class="fas fa-unlock-alt mr-2"></i> තොරතුරු තහවුරු කර සම්බන්ධ වන්න`;
         }
 
-        // ==========================================
         // 5. ADMIN PANEL FUNCTIONS
-        // ==========================================
         function openAdminPanel() {
             const pass = prompt("Admin මුරපදය (Password) ඇතුළත් කරන්න:");
             if (pass === ADMIN_PASS) {
-                openModal("adminModal");
+                document.getElementById("adminModal").classList.remove("hidden");
+                document.getElementById("adminModal").classList.add("flex");
                 loadAdminPending();
                 loadAdminDonorLogs();
             } else if (pass !== null) {
@@ -544,125 +458,105 @@
         }
 
         function switchAdminTab(tab) {
-            const pSec = document.getElementById("adminPendingSection");
-            const lSec = document.getElementById("adminLogsSection");
-            const tPen = document.getElementById("tabPending");
-            const tLog = document.getElementById("tabLogs");
-
             if (tab === 'pending') {
-                pSec.style.display = "block";
-                lSec.style.display = "none";
-                tPen.className = "tab-btn active-green";
-                tLog.className = "tab-btn";
+                document.getElementById("adminPendingSection").classList.remove("hidden");
+                document.getElementById("adminLogsSection").classList.add("hidden");
+                document.getElementById("tabPending").className = "px-4 py-2 font-bold text-sm bg-emerald-600 text-white rounded-t-lg";
+                document.getElementById("tabLogs").className = "px-4 py-2 font-bold text-sm bg-gray-200 text-gray-700 rounded-t-lg";
             } else {
-                pSec.style.display = "none";
-                lSec.style.display = "block";
-                tLog.className = "tab-btn active-blue";
-                tPen.className = "tab-btn";
+                document.getElementById("adminPendingSection").classList.add("hidden");
+                document.getElementById("adminLogsSection").classList.remove("hidden");
+                document.getElementById("tabLogs").className = "px-4 py-2 font-bold text-sm bg-blue-600 text-white rounded-t-lg";
+                document.getElementById("tabPending").className = "px-4 py-2 font-bold text-sm bg-gray-200 text-gray-700 rounded-t-lg";
             }
         }
 
-        async function loadAdminPending() {
-            const container = document.getElementById("adminPendingSection");
-            try {
-                const res = await fetch(`${FIRESTORE_URL}/help_requests`);
-                const data = await res.json();
-                const docs = (data.documents || []).map(parseFirestoreDoc).filter(i => i.status === "pending");
-
-                if (docs.length === 0) {
-                    container.innerHTML = `<p style="color:#6b7280; font-size:0.875rem;">අනුමැතිය සඳහා නව ඉල්ලීම් නොමැත.</p>`;
+        function loadAdminPending() {
+            db.collection("help_requests").where("status", "==", "pending").onSnapshot((snap) => {
+                const container = document.getElementById("adminPendingSection");
+                container.innerHTML = "";
+                if (snap.empty) {
+                    container.innerHTML = `<p class="text-sm text-gray-500">අනුමැතිය සඳහා නව ඉල්ලීම් නොමැත.</p>`;
                     return;
                 }
-
-                container.innerHTML = docs.map(d => `
-                    <div class="admin-item">
-                        <div style="font-size:0.75rem; font-weight:bold; color:#047857;">
-                            #${d.refCode} | ${d.isUrgent ? '<span style="color:#dc2626;">🚨 URGENT</span> | ' : ''}${d.category}
+                snap.forEach((doc) => {
+                    const d = doc.data();
+                    container.innerHTML += `
+                        <div class="border rounded-xl p-4 bg-gray-50 flex flex-col md:flex-row justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="font-mono font-bold text-xs bg-gray-800 text-white px-2 py-0.5 rounded">${d.refCode || 'N/A'}</span>
+                                    ${d.isUrgent ? '<span class="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded">URGENT</span>' : ''}
+                                    <span class="text-xs font-bold text-emerald-700">${d.category}</span>
+                                </div>
+                                <div class="text-sm font-bold text-gray-800">${d.name} - ${d.phone} (${d.location})</div>
+                                <p class="text-xs text-gray-600 mt-1">${d.description}</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button onclick="approveHelp('${doc.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                                    Approve (පළ කරන්න)
+                                </button>
+                                <button onclick="deleteHelp('${doc.id}')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                                    Delete
+                                </button>
+                            </div>
                         </div>
-                        <div style="font-weight:bold; margin:4px 0;">${d.name} - ${d.phone} (${d.location})</div>
-                        <div style="font-size:0.85rem; color:#374151;">${d.description}</div>
-                        <div class="admin-actions">
-                            <button onclick="approveHelp('${d.id}')" class="btn-sm btn-approve">✅ Approve (පළ කරන්න)</button>
-                            <button onclick="deleteHelp('${d.id}')" class="btn-sm btn-delete">🗑️ Delete</button>
-                        </div>
-                    </div>
-                `).join("");
-            } catch (err) {
-                container.innerHTML = `<p style="color:#dc2626;">දෝෂයකි.</p>`;
-            }
+                    `;
+                });
+            });
         }
 
         async function approveHelp(id) {
-            await fetch(`${FIRESTORE_URL}/help_requests/${id}?updateMask.fieldPaths=status`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ fields: { status: { stringValue: "approved" } } })
-            });
+            await db.collection("help_requests").doc(id).update({ status: "approved" });
             alert("ඉල්ලීම අනුමත කරන ලදී!");
-            loadAdminPending();
-            loadApprovedHelps();
         }
 
         async function deleteHelp(id) {
             if (confirm("මෙම ඉල්ලීම මකා දැමීමට විශ්වාසද?")) {
-                await fetch(`${FIRESTORE_URL}/help_requests/${id}`, { method: "DELETE" });
-                loadAdminPending();
-                loadApprovedHelps();
+                await db.collection("help_requests").doc(id).delete();
             }
         }
 
-        async function loadAdminDonorLogs() {
-            const container = document.getElementById("adminLogsSection");
-            try {
-                const res = await fetch(`${FIRESTORE_URL}/donor_logs`);
-                const data = await res.json();
-                const docs = (data.documents || []).map(doc => {
-                    const f = doc.fields || {};
-                    return {
-                        ref: f.helpRefCode?.stringValue || f.helpRequestId?.stringValue || "",
-                        name: f.donorName?.stringValue || "",
-                        phone: f.donorPhone?.stringValue || "",
-                        nic: f.nicImage?.stringValue || "",
-                        ip: f.ipAddress?.stringValue || "",
-                        gps: f.gpsLocation?.stringValue || "",
-                        map: f.mapLink?.stringValue || "",
-                        ts: Number(f.timestamp?.integerValue || 0)
-                    };
-                }).sort((a, b) => b.ts - a.ts);
-
-                if (docs.length === 0) {
-                    container.innerHTML = `<p style="color:#6b7280; font-size:0.875rem;">තවමත් උදව් කරන්නන්ගේ වාර්තා නොමැත.</p>`;
+        function loadAdminDonorLogs() {
+            db.collection("donor_logs").orderBy("timestamp", "desc").onSnapshot((snap) => {
+                const container = document.getElementById("adminLogsSection");
+                container.innerHTML = "";
+                if (snap.empty) {
+                    container.innerHTML = `<p class="text-sm text-gray-500">තවමත් උදව් කරන්නන්ගේ වාර්තා නොමැත.</p>`;
                     return;
                 }
-
-                container.innerHTML = docs.map(d => `
-                    <div class="admin-item" style="background:#eff6ff;">
-                        <div class="log-grid">
+                snap.forEach((doc) => {
+                    const d = doc.data();
+                    container.innerHTML += `
+                        <div class="border rounded-xl p-4 bg-blue-50/40 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                             <div>
-                                <span style="background:#2563eb; color:#fff; font-size:0.7rem; padding:2px 8px; border-radius:4px; font-weight:bold;">ඉල්ලීමේ අංකය: #${d.ref}</span>
-                                <div style="font-weight:bold; margin-top:6px;">නම: ${d.name}</div>
-                                <div style="font-size:0.85rem;">දුරකථන: ${d.phone}</div>
-                                <div style="font-size:0.75rem; color:#4b5563; margin-top:4px;"><strong>IP:</strong> ${d.ip}</div>
-                                <div style="font-size:0.75rem; color:#4b5563;"><strong>GPS:</strong> ${d.gps}</div>
-                                ${d.map ? `<a href="${d.map}" target="_blank" style="display:inline-block; margin-top:4px; font-size:0.75rem; color:#1d4ed8; font-weight:bold;">🗺️ Google Map බලන්න</a>` : ''}
+                                <span class="text-xs font-bold bg-blue-600 text-white px-2 py-0.5 rounded">ඉල්ලීමේ අංකය: ${d.helpRefCode || d.helpRequestId}</span>
+                                <div class="text-sm font-bold text-gray-800 mt-2">නම: ${d.donorName}</div>
+                                <div class="text-sm text-gray-700">දුරකථන: ${d.donorPhone}</div>
+                                <div class="text-xs text-gray-600 mt-1"><strong>IP:</strong> ${d.ipAddress}</div>
+                                <div class="text-xs text-gray-600"><strong>GPS:</strong> ${d.gpsLocation}</div>
+                                ${d.mapLink ? `<a href="${d.mapLink}" target="_blank" class="inline-block mt-1 text-xs text-blue-600 underline font-bold"><i class="fas fa-map-marked-alt"></i> Google Map බලන්න</a>` : ''}
                             </div>
-                            <div style="text-align:center;">
-                                <span style="font-size:0.7rem; font-weight:bold; color:#4b5563;">හැඳුනුම්පතේ ඡායාරූපය (NIC):</span>
-                                <img src="${d.nic}" alt="NIC" class="nic-preview">
+                            <div class="text-center">
+                                <span class="block text-xs font-bold text-gray-600 mb-1">හැඳුනුම්පතේ ඡායාරූපය (NIC):</span>
+                                <img src="${d.nicImage}" alt="NIC Photo" class="max-h-36 mx-auto rounded-lg border shadow-sm">
                             </div>
                         </div>
-                    </div>
-                `).join("");
-            } catch (err) {
-                container.innerHTML = `<p style="color:#dc2626;">වාර්තා ලබාගැනීමේ දෝෂයකි.</p>`;
-            }
+                    `;
+                });
+            });
         }
 
-        // Modal Controls
-        function openModal(id) { document.getElementById(id).classList.add("active"); }
-        function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+        function openRequestModal() {
+            document.getElementById("requestModal").classList.remove("hidden");
+            document.getElementById("requestModal").classList.add("flex");
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add("hidden");
+            document.getElementById(id).classList.remove("flex");
+        }
 
-        // Initialize
+        // Start App
         loadApprovedHelps();
     </script>
 </body>
