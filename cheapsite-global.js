@@ -1,6 +1,6 @@
 // CheapSite.lk Global Script - Unified Navigation, Live Counter, IP Language Switcher & Voice AI Assistant
 (function () {
-  // Prevent duplicate execution if script is included twice on any page
+  // Prevent duplicate execution if script is included multiple times
   if (window.__CS_GLOBAL_LOADED__) return;
   window.__CS_GLOBAL_LOADED__ = true;
 
@@ -17,8 +17,8 @@
     measurementId: "G-Y5YP574NBY"
   };
 
-  // Remove any previously injected unified navbars just in case
-  document.querySelectorAll("#cs-unified-nav").forEach(el => el.remove());
+  // Remove any previously injected elements
+  document.querySelectorAll("#cs-unified-nav, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window").forEach(el => el.remove());
 
   // 1. Inject Google Font & Global CSS for Unified Navigation & Floating Widgets
   const style = document.createElement("style");
@@ -33,6 +33,11 @@
       display: none !important;
     }
 
+    /* Guarantee only ONE unified nav ever displays even if cached script runs alongside */
+    #cs-unified-nav ~ #cs-unified-nav {
+      display: none !important;
+    }
+
     #cs-unified-nav {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
       color: #ffffff;
@@ -42,28 +47,30 @@
       z-index: 9990;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
       border-bottom: 2px solid rgba(250, 204, 21, 0.35);
-      padding: 11px 16px;
+      padding: 9px 16px;
     }
 
     #cs-nav-inner {
-      max-width: 1280px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      overflow-x: auto;
     }
 
     #cs-brand {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #ffffff;
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 6px;
-      letter-spacing: -0.5px;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     #cs-brand span {
@@ -72,17 +79,17 @@
 
     #cs-nav-links {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .cs-nav-btn {
       color: #f1f5f9;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 6px 13px;
+      padding: 5px 10px;
       border-radius: 9999px;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -93,7 +100,6 @@
     .cs-nav-btn:hover {
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      transform: translateY(-1px);
     }
 
     /* Active Page Highlight in Bright Gold/Yellow */
@@ -294,7 +300,7 @@
   `;
   document.head.appendChild(style);
 
-  // 2. Build Unified Navigation Bar (All 9 Pages)
+  // 2. Build Unified Navigation Bar (All 9 Pages in One Clean Row)
   const navItems = [
     { name: "🏠 මුල් පිටුව", href: "index.html" },
     { name: "💼 රැකියා (Jobs)", href: "jobs.html" },
@@ -328,6 +334,11 @@
   document.body.insertBefore(nav, document.body.firstChild);
 
   function cleanOldHeaders() {
+    // Keep only the first unified nav if duplicates ever exist
+    const allUnified = document.querySelectorAll("#cs-unified-nav");
+    for (let i = 1; i < allUnified.length; i++) {
+      allUnified[i].remove();
+    }
     document.querySelectorAll("nav, header").forEach(el => {
       if (el.id !== "cs-unified-nav" && !el.closest("#cs-unified-nav")) {
         if (el.offsetTop < 250 && el.offsetHeight < 180) {
@@ -340,7 +351,6 @@
   window.addEventListener("DOMContentLoaded", cleanOldHeaders);
 
   // 3. Build Bottom-Left Live Counter & IP Country Language Switcher
-  document.querySelectorAll("#cs-bottom-left").forEach(el => el.remove());
   const bottomLeft = document.createElement("div");
   bottomLeft.id = "cs-bottom-left";
   bottomLeft.innerHTML = `
@@ -348,7 +358,7 @@
       <span class="cs-dot"></span>
       <span>Online: <strong id="cs-online-count">1</strong></span>
       <span>|</span>
-      <span>Views: <strong id="cs-views-count">...</strong></span>
+      <span>Views: <strong id="cs-views-count">1</strong></span>
     </div>
     <div class="cs-pill-box" id="cs-lang-bar">
       <span>🌐 භාෂාව:</span>
@@ -461,14 +471,11 @@
         });
         document.getElementById("cs-online-count").innerText = Math.max(1, active);
       });
-    } catch (e) {
-      document.getElementById("cs-views-count").innerText = "1";
-    }
+    } catch (e) {}
   }
   initLiveCounter();
 
   // 5. Floating Voice AI Chatbot
-  document.querySelectorAll("#cs-ai-trigger, #cs-ai-window").forEach(el => el.remove());
   let voiceEnabled = true;
 
   const aiTrigger = document.createElement("button");
