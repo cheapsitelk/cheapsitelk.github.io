@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheapSite.lk - සේවා පියස (Sewa Piyasa - Digital Services & Bidding)</title>
+    <style>
+        :root {
+            --primary: #0277bd;
+            --primary-dark: #01579b;
+            --accent: #00897b;
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text: #263238;
+            --success: #2e7d32;
+            --warning: #ef6c00;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* Header & Nav */
+        header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.45rem; font-weight: bold; text-decoration: none; color: white; }
+        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.88rem; padding: 5px 10px; border-radius: 5px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.22); }
+
+        /* Controls Bar */
+        .controls-bar { background: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; max-width: 1200px; margin: 12px auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .btn { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s; font-size: 0.88rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: #c62828; color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+
+        /* Tabs */
+        .tabs { max-width: 1200px; margin: 12px auto; display: flex; gap: 10px; padding: 0 15px; flex-wrap: wrap; }
+        .tab-btn { padding: 12px 16px; background: white; border: 2px solid var(--primary); color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: bold; flex: 1; min-width: 165px; text-align: center; transition: 0.2s; }
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        /* Container & Sections */
+        .container { max-width: 1200px; margin: auto; padding: 15px; }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Task Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+        .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.07); border: 1px solid #d9e6f2; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-header { background: #e1f5fe; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: var(--primary-dark); }
+        .card-body { padding: 15px; }
+        .card-body p { margin-bottom: 8px; font-size: 0.92rem; }
+        .status-tag { padding: 3px 9px; border-radius: 12px; font-size: 0.78rem; font-weight: bold; }
+        .st-open { background: #e8f5e9; color: #2e7d32; }
+        .st-progress { background: #fff3e0; color: #ef6c00; }
+        .st-preview { background: #f3e5f5; color: #7b1fa2; }
+        .st-completed { background: #eceff1; color: #455a64; }
+
+        /* Bids Box inside Card */
+        .bids-section { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 12px 15px; }
+        .bid-item { background: white; border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 0.86rem; }
+        .bid-accepted { border: 2px solid var(--success); background: #f1f8e9; }
+
+        /* Forms */
+        .form-box { background: white; padding: 25px; border-radius: 12px; max-width: 740px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+        /* Wallet Dashboard */
+        .wallet-card { background: linear-gradient(135deg, #00695c, #00897b); color: white; padding: 22px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .wallet-amount { font-size: 2rem; font-weight: bold; }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #eee; padding: 10px; text-align: left; font-size: 0.88rem; }
+        th { background: #e1f5fe; color: var(--primary-dark); }
+
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 25px; border-radius: 10px; width: 92%; max-width: 440px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; font-weight: bold; }
+        .db-badge { font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; background: #e3f2fd; color: #1565c0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">💼 CheapSite.lk - සේවා පියස</a>
+        <div class="nav-links">
+            <a href="index.html">මුල් පිටුව</a>
+            <a href="software.html">Software</a>
+            <a href="music.html">සිංදු</a>
+            <a href="books.html">පොත්</a>
+            <a href="creations.html">නිර්මාණ</a>
+            <a href="marriage.html">මංගල යෝජනා</a>
+            <a href="services.html" class="active">සේවා පියස</a>
+        </div>
+    </div>
+</header>
+
+<div class="controls-bar">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span id="userStatusText" style="font-weight: bold; color: var(--primary);">👤 අමුත්තෙක් (Guest Mode)</span>
+        <span id="firebaseStatus" class="db-badge">🔄 Firebase සම්බන්ධ වෙමින්...</span>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-outline" onclick="toggleCurrency()" id="currencyBtn">💱 මුදල් ඒකකය: LKR (රු.)</button>
+        <button class="btn btn-primary" onclick="openModal('loginModal')" id="loginBtn">🔑 Provider / Admin Login</button>
+        <button class="btn btn-danger" onclick="logout()" id="logoutBtn" style="display:none;">🚪 Logout</button>
+    </div>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" id="tab-tasks" onclick="switchTab('tasks', this)">📋 පවතින සේවා ඇණවුම් (ලංසු තබන්න)</button>
+    <button class="tab-btn" id="tab-postTask" onclick="switchTab('postTask', this)">➕ අවශ්‍ය සේවාවක් පළ කරන්න</button>
+    <button class="tab-btn" id="tab-registerProvider" onclick="switchTab('registerProvider', this)">🛠️ සේවා සපයන්නෙකු ලෙස ලියාපදිංචි වන්න (නොමිලේ)</button>
+    <button class="tab-btn" id="walletTabBtn" onclick="switchTab('wallet', this)" style="display:none; border-color:#00897b; color:#00897b;">💰 මගේ Wallet ගිණුම (90% ඉපැයීම්)</button>
+    <button class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none; border-color:#2e7d32; color:#2e7d32;">⚙️ Admin පාලක පුවරුව (10% කොමිස්)</button>
+</div>
+
+<div class="container">
+
+    <!-- 1. ACTIVE SERVICE REQUESTS & BIDDING -->
+    <div id="tasks" class="section active">
+        <div style="background: #fff; padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.04);">
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <strong>අංශය (Category):</strong>
+                <select id="categoryFilter" onchange="renderTasks()" style="padding: 6px 10px; border-radius: 5px; border: 1px solid #ccc;">
+                    <option value="ALL">සියලුම සේවාවන් (All)</option>
+                    <option value="Graphic Design">Graphic Design / Logo</option>
+                    <option value="Typing & Data Entry">Typing / Data Entry / Excel</option>
+                    <option value="Web & Software">Web / Software / App</option>
+                    <option value="Video & Audio">Video Editing / Audio</option>
+                    <option value="Other Digital">වෙනත් පරිගණක සේවා</option>
+                </select>
+            </div>
+            <span style="font-size: 0.85rem; color: #555;">🛡️ <b>100% ගනුදෙනු ආරක්ෂාව:</b> වැඩේ Preview කර තහවුරු කළ පසු පමණක් ගෙවීම් මුදා හැරේ (10% සේවා ගාස්තු / 90% සැපයුම්කරුට).</span>
+        </div>
+
+        <div class="grid" id="tasksGrid"></div>
+    </div>
+
+    <!-- 2. POST A SERVICE REQUEST (CLIENT) -->
+    <div id="postTask" class="section">
+        <div class="form-box">
+            <h2 style="color: var(--primary); margin-bottom: 8px;">➕ ඔබට අවශ්‍ය පරිගණක සේවාව ඉදිරිපත් කරන්න</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9rem; background: #e1f5fe; padding: 10px; border-radius: 6px;">
+                ඔබේ අවශ්‍යතාවය ඇතුළත් කළ පසු <b>Admin විසින් පරීක්ෂා කර පළ කරනු ලැබේ</b>. ඉන්පසු දක්ෂ සේවා සපයන්නන් විසින් ලංසු (Bids) ඉදිරිපත් කරනු ඇත.
+            </p>
+
+            <form id="postTaskForm" onsubmit="submitTask(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>සේවාවේ මාතෘකාව (Title):</label>
+                        <input type="text" id="taskTitle" required placeholder="උදා: ආයතනයට Logo එකක් නිර්මාණය කිරීම">
+                    </div>
+                    <div class="form-group">
+                        <label>අංශය (Category):</label>
+                        <select id="taskCategory" required>
+                            <option value="Graphic Design">Graphic Design / Logo</option>
+                            <option value="Typing & Data Entry">Typing / Data Entry / Excel</option>
+                            <option value="Web & Software">Web / Software / App</option>
+                            <option value="Video & Audio">Video Editing / Audio</option>
+                            <option value="Other Digital">වෙනත් පරිගණක සේවා</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ඔබේ නම (Client Name):</label>
+                        <input type="text" id="clientName" required placeholder="උදා: චමින්ද සිල්වා">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp දුරකථන අංකය:</label>
+                        <input type="tel" id="clientPhone" required placeholder="උදා: 0712345678">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ඇස්තමේන්තුගත අයවැය (Budget - LKR):</label>
+                        <input type="number" id="taskBudget" min="500" required placeholder="උදා: 3500">
+                    </div>
+                    <div class="form-group">
+                        <label>අවශ්‍ය කාල සීමාව (Delivery Time):</label>
+                        <input type="text" id="taskDeadline" required placeholder="උදා: දින 2ක් ඇතුළත">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>කාර්යය පිළිබඳ සම්පූර්ණ විස්තරය:</label>
+                    <textarea id="taskDesc" rows="4" required placeholder="ඔබට අවශ්‍ය දේ පැහැදිලිව විස්තර කරන්න..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">
+                    📤 සේවා ඇණවුම Admin අනුමැතිය සඳහා යොමු කරන්න
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. REGISTER AS SERVICE PROVIDER (FREE) -->
+    <div id="registerProvider" class="section">
+        <div class="form-box">
+            <h2 style="color: var(--accent); margin-bottom: 8px;">🛠️ සේවා සපයන්නෙකු ලෙස නොමිලේ ලියාපදිංචි වන්න</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9rem; background: #e0f2f1; padding: 10px; border-radius: 6px;">
+                ලියාපදිංචිය <b>සම්පූර්ණයෙන්ම නොමිලේ!</b> ඔබ ඉටු කරන සෑම කාර්යයකින්ම <b>90% ක මුදලක්</b> ඔබේ Wallet ගිණුමට සහ බැංකු ගිණුමට බැර වේ (10% වෙබ් අඩවි සේවා ගාස්තුවකි).
+            </p>
+
+            <form id="providerForm" onsubmit="registerProvider(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>සම්පූර්ණ නම:</label>
+                        <input type="text" id="provName" required placeholder="උදා: නුවන් ප්‍රදීප්">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp දුරකථන අංකය:</label>
+                        <input type="tel" id="provPhone" required placeholder="උදා: 0771234567">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ප්‍රධාන දක්ෂතාවය (Skill):</label>
+                        <select id="provSkill" required>
+                            <option value="Graphic Design">Graphic Design / Logo</option>
+                            <option value="Typing & Data Entry">Typing / Data Entry / Excel</option>
+                            <option value="Web & Software">Web / Software / App</option>
+                            <option value="Video & Audio">Video Editing / Audio</option>
+                            <option value="All Digital Services">සියලුම පරිගණක සේවා</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ඔබේ Login මුරපදයක් සාදාගන්න:</label>
+                        <input type="password" id="provPass" required placeholder="මුරපදයක් ඇතුළත් කරන්න">
+                    </div>
+                </div>
+
+                <h4 style="margin: 12px 0 8px; color: var(--primary-dark);">🏦 90% ඉපැයීම් බැර කිරීමට බැංකු ගිණුම් විස්තර:</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>බැංකුවේ නම (Bank Name):</label>
+                        <input type="text" id="provBank" required placeholder="උදා: BOC / Commercial / Sampath">
+                    </div>
+                    <div class="form-group">
+                        <label>ශාඛාව (Branch):</label>
+                        <input type="text" id="provBranch" required placeholder="උදා: අනුරාධපුර">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ගිණුම් අංකය (Account Number):</label>
+                        <input type="text" id="provAccNo" required placeholder="ගිණුම් අංකය">
+                    </div>
+                    <div class="form-group">
+                        <label>ගිණුම් හිමියාගේ නම (Account Holder):</label>
+                        <input type="text" id="provAccName" required placeholder="බැංකු පොතේ ඇති නම">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-accent" style="width: 100%; padding: 12px; font-size: 1rem;">
+                    ✅ නොමිලේ ලියාපදිංචි වී සේවා සපයන්නෙකු වන්න
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. PROVIDER WALLET & ACTIVE JOBS -->
+    <div id="wallet" class="section">
+        <div class="wallet-card">
+            <div>
+                <h2 id="walletProvName">සේවා සපයන්නාගේ Wallet ගිණුම</h2>
+                <p id="walletBankInfo" style="font-size: 0.9rem; opacity: 0.9;"></p>
+                <p style="font-size: 0.85rem; margin-top: 4px;">* සෑම සාර්ථක කාර්යයකින්ම 90% ක් ස්වයංක්‍රීයව මෙම ශේෂයට එකතු වේ.</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 0.9rem;">ලබාගත හැකි ශේෂය (90% Earnings)</div>
+                <div class="wallet-amount" id="walletBalanceDisplay">රු. 0.00</div>
+                <button class="btn" style="background:white; color:#00695c; margin-top:8px;" onclick="requestWithdrawal()">🏦 බැංකු ගිණුමට මුදල් ලබාගන්න (Withdraw)</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <h3>📌 මා විසින් භාරගත් කාර්යයන් සහ Preview යොමු කිරීම</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>කාර්යය</th>
+                        <th>මුළු මුදල</th>
+                        <th>ඔබේ 90% කොටස</th>
+                        <th>තත්ත්වය</th>
+                        <th>ක්‍රියාමාර්ග (Preview / Delivery)</th>
+                    </tr>
+                </thead>
+                <tbody id="providerTasksBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 5. ADMIN PANEL -->
+    <div id="admin" class="section">
+        <div class="wallet-card" style="background: linear-gradient(135deg, #1b5e20, #2e7d32);">
+            <div>
+                <h2>👑 Admin කොමිස් ගිණුම (10% Platform Commission)</h2>
+                <p style="font-size: 0.9rem;">සේවාලාභියාගෙන් ලැබුණු මුළු මුදලින් 10% කොමිස් මුදල මෙහි සටහන් වේ.</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 0.9rem;">මුළු කොමිස් ආදායම (10%)</div>
+                <div class="wallet-amount" id="adminCommissionDisplay">රු. 0.00</div>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <h3>📋 සේවා ඇණවුම් පාලනය සහ 10% / 90% මුදල් බෙදා හැරීම</h3>
+            <p style="font-size: 0.85rem; color: #555; margin-bottom: 10px;">
+                1. අලුත් ඇණවුම් <b>Approve</b> කර පළ කරන්න. <br>
+                2. සේවාලාභියා Preview බලා 100% මුදල ඔබේ ගිණුමට ගෙවූ පසු <b>"💸 10% / 90% බෙදා හරින්න"</b> ක්ලික් කළ විට 10% ඔබේ ගිණුමටත්, 90% සැපයුම්කරුගේ Wallet එකටත් Auto බැර වේ.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>අංකය & කාර්යය</th>
+                        <th>සේවාලාභියා</th>
+                        <th>තෝරාගත් ලංසුව (100%)</th>
+                        <th>Preview Link</th>
+                        <th>තත්ත්වය</th>
+                        <th>Admin ක්‍රියාමාර්ග</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTasksBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-wrap">
+            <h3>🛠️ ලියාපදිංචි සේවා සපයන්නන් සහ Wallet ශේෂයන් (90%)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID & නම</th>
+                        <th>දක්ෂතාවය</th>
+                        <th>දුරකථන</th>
+                        <th>බැංකු ගිණුම් විස්තර</th>
+                        <th>Wallet ශේෂය (90%)</th>
+                    </tr>
+                </thead>
+                <tbody id="adminProvidersBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+        <h3 style="color: var(--primary); margin-bottom: 15px;">🔑 පද්ධතියට පිවිසෙන්න</h3>
+
+        <div class="form-group">
+            <label>පිවිසෙන ආකාරය:</label>
+            <select id="loginRole" onchange="toggleLoginFields()">
+                <option value="provider">සේවා සපයන්නා (Service Provider)</option>
+                <option value="admin">පරිපාලක (Admin Login)</option>
+            </select>
+        </div>
+
+        <div id="providerLoginBox">
+            <div class="form-group">
+                <label>ඔබේ WhatsApp දුරකථන අංකය:</label>
+                <input type="tel" id="loginProvPhone" placeholder="උදා: 0771234567">
+            </div>
+            <div class="form-group">
+                <label>මුරපදය (Password):</label>
+                <input type="password" id="loginProvPass" placeholder="ඔබේ මුරපදය">
+            </div>
+        </div>
+
+        <div id="adminLoginBox" style="display: none;">
+            <div class="form-group">
+                <label>Admin මුරපදය:</label>
+                <input type="password" id="adminPassInput" placeholder="Admin මුරපදය ඇතුළත් කරන්න">
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="processLogin()" style="width: 100%; padding: 10px;">Login වන්න</button>
+    </div>
+</div>
+
+<!-- BID MODAL -->
+<div class="modal" id="bidModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('bidModal')">&times;</span>
+        <h3 style="color: var(--primary); margin-bottom: 10px;">🙋‍♂️ ලංසුවක් ඉදිරිපත් කරන්න (Place a Bid)</h3>
+        <p id="bidTaskTitle" style="font-weight: bold; font-size: 0.9rem; margin-bottom: 12px; color: #333;"></p>
+        <input type="hidden" id="bidTaskId">
+
+        <div class="form-group">
+            <label>ඔබ ඉදිරිපත් කරන මුළු මිල (LKR):</label>
+            <input type="number" id="bidAmount" min="300" placeholder="උදා: 3000" oninput="calcBidSplit()">
+            <small id="bidSplitHint" style="color: var(--accent); font-weight: bold; display: block; margin-top: 4px;"></small>
+        </div>
+        <div class="form-group">
+            <label>කාර්යය නිම කර දෙන කාලය:</label>
+            <input type="text" id="bidDays" placeholder="උදා: දින 2කින්">
+        </div>
+        <div class="form-group">
+            <label>සේවාලාභියාට පණිවිඩයක් (Proposal Note):</label>
+            <textarea id="bidNote" rows="3" placeholder="ඔබට මෙම වැඩේ හොඳින් කළ හැකි ආකාරය කෙටියෙන් ලියන්න..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" onclick="submitBid()" style="width: 100%; padding: 10px;">ලංසුව ඉදිරිපත් කරන්න</button>
+    </div>
+</div>
+
+<!-- Firebase SDK (Compat for GitHub Pages) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// =========================================================================
+// 1. FIREBASE CONFIGURATION (ඔබේ අනිත් පිටුවල ඇති firebaseConfig මෙතැනට දමන්න)
+// =========================================================================
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+const ADMIN_WHATSAPP = "94700000000";
+
+let db = null;
+let useFirebase = false;
+
+try {
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        useFirebase = true;
+        document.getElementById('firebaseStatus').innerText = "🟢 Firebase Live සම්බන්ධයි";
+        document.getElementById('firebaseStatus').style.background = "#e8f5e9";
+        document.getElementById('firebaseStatus').style.color = "#2e7d32";
+    } else {
+        document.getElementById('firebaseStatus').innerText = "🟡 Local Mode (Firebase Config දමන්න)";
+        document.getElementById('firebaseStatus').style.background = "#fff8e1";
+        document.getElementById('firebaseStatus').style.color = "#ef6c00";
+    }
+} catch (err) {
+    console.error("Firebase Init Error:", err);
+}
+
+// Default Sample Data
+const defaultProviders = [
+    {
+        docId: "prov1", id: "SP-101", name: "නුවන් ප්‍රදීප්", phone: "0771234567",
+        skill: "Graphic Design", pass: "1234", bank: "BOC", branch: "අනුරාධපුර",
+        accNo: "800456123", accName: "K.A. Nuwan Pradeep", walletBalance: 4500
+    }
+];
+
+const defaultTasks = [
+    {
+        docId: "task1", id: "JOB-501", title: "ව්‍යාපාරයට ආකර්ෂණීය Logo එකක් සෑදීම",
+        category: "Graphic Design", clientName: "චමින්ද සිල්වා", clientPhone: "0715556677",
+        budget: 4000, deadline: "දින 2ක් ඇතුළත",
+        desc: "අපගේ අලුත් අවන්හල සඳහා නවීන පන්නයේ Logo එකක් නිර්මාණය කර ගැනීමට අවශ්‍යයි.",
+        approved: true, status: "OPEN", acceptedBid: null, previewUrl: "",
+        bids: [
+            { provId: "SP-101", provName: "නුවන් ප්‍රදීප්", amount: 3500, days: "දින 2කින්", note: "වසර 5ක පළපුරුද්ද ඇත. විකල්ප 3ක් ලබා දෙමි." }
+        ],
+        createdAt: Date.now()
+    }
+];
+
+let providers = JSON.parse(localStorage.getItem('cs_service_providers')) || defaultProviders;
+let tasks = JSON.parse(localStorage.getItem('cs_service_tasks')) || defaultTasks;
+let adminCommissionTotal = parseFloat(localStorage.getItem('cs_admin_commission')) || 500;
+
+let currentUserRole = sessionStorage.getItem('sp_role') || 'guest';
+let loggedProvider = JSON.parse(sessionStorage.getItem('sp_user')) || null;
+let currency = 'LKR';
+
+window.onload = () => {
+    updateAuthUI();
+    if (useFirebase) {
+        listenToFirebase();
+    } else {
+        renderTasks();
+    }
+};
+
+function listenToFirebase() {
+    db.collection("service_tasks").orderBy("createdAt", "desc").onSnapshot((snap) => {
+        const list = [];
+        snap.forEach(doc => list.push({ docId: doc.id, ...doc.data() }));
+        tasks = list.length > 0 ? list : defaultTasks;
+        renderTasks();
+        if (currentUserRole === 'admin') renderAdminPanel();
+        if (currentUserRole === 'provider') renderProviderWallet();
+    });
+
+    db.collection("service_providers").onSnapshot((snap) => {
+        const list = [];
+        snap.forEach(doc => list.push({ docId: doc.id, ...doc.data() }));
+        providers = list.length > 0 ? list : defaultProviders;
+        if (loggedProvider) {
+            const updated = providers.find(p => p.id === loggedProvider.id);
+            if (updated) {
+                loggedProvider = updated;
+                sessionStorage.setItem('sp_user', JSON.stringify(updated));
+            }
+        }
+        if (currentUserRole === 'admin') renderAdminPanel();
+        if (currentUserRole === 'provider') renderProviderWallet();
+    });
+}
+
+function formatMoney(lkrAmount) {
+    if (currency === 'LKR') {
+        return `රු. ${Number(lkrAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    } else {
+        const usd = (lkrAmount / 300).toFixed(2);
+        return `$${usd} USD`;
+    }
+}
+
+function toggleCurrency() {
+    currency = currency === 'LKR' ? 'USD' : 'LKR';
+    document.getElementById('currencyBtn').innerText = currency === 'LKR' ? '💱 මුදල් ඒකකය: LKR (රු.)' : '💱 Currency: USD ($)';
+    renderTasks();
+    if (currentUserRole === 'provider') renderProviderWallet();
+    if (currentUserRole === 'admin') renderAdminPanel();
+}
+
+function switchTab(tabId, btnEl) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btnEl) {
+        btnEl.classList.add('active');
+    } else {
+        const el = document.getElementById('tab-' + tabId);
+        if (el) el.classList.add('active');
+    }
+    if (tabId === 'wallet') renderProviderWallet();
+    if (tabId === 'admin') renderAdminPanel();
+}
+
+function renderTasks() {
+    const grid = document.getElementById('tasksGrid');
+    const filter = document.getElementById('categoryFilter').value;
+    grid.innerHTML = '';
+
+    tasks.forEach((t, tIndex) => {
+        if (!t.approved && currentUserRole !== 'admin') return;
+        if (filter !== 'ALL' && t.category !== filter) return;
+
+        let statusBadge = '';
+        if (!t.approved) statusBadge = `<span class="status-tag st-progress">⏳ Admin අනුමැතියට</span>`;
+        else if (t.status === 'OPEN') statusBadge = `<span class="status-tag st-open">🟢 ලංසු භාරගැනේ</span>`;
+        else if (t.status === 'IN_PROGRESS') statusBadge = `<span class="status-tag st-progress">🔨 වැඩ කෙරෙමින් පවතී</span>`;
+        else if (t.status === 'PREVIEW_READY') statusBadge = `<span class="status-tag st-preview">👁️ Preview සූදානම්</span>`;
+        else statusBadge = `<span class="status-tag st-completed">✅ නිම කර ගෙවීම් අවසන්</span>`;
+
+        let bidsHTML = '';
+        if (t.bids && t.bids.length > 0) {
+            bidsHTML += `<p style="font-size:0.85rem; font-weight:bold; margin-bottom:6px;">ඉදිරිපත් වූ ලංසු (${t.bids.length}):</p>`;
+            t.bids.forEach((b, bIndex) => {
+                const isAccepted = t.acceptedBid && t.acceptedBid.provId === b.provId;
+                const acceptBtn = (t.status === 'OPEN' && !t.acceptedBid)
+                    ? `<button class="btn btn-success" style="padding:3px 8px; font-size:0.78rem; margin-top:5px;" onclick="acceptBid(${tIndex}, ${bIndex})">✔ සේවාලාභියා ලෙස කැමැත්ත දෙන්න</button>`
+                    : (isAccepted ? `<span style="color:#2e7d32; font-weight:bold; font-size:0.8rem;">✔ තෝරාගත් ලංසුව</span>` : '');
+
+                bidsHTML += `
+                    <div class="bid-item ${isAccepted ? 'bid-accepted' : ''}">
+                        <div style="display:flex; justify-content:space-between;">
+                            <strong>🛠️ ${b.provName} (${b.provId})</strong>
+                            <strong style="color:var(--primary);">${formatMoney(b.amount)}</strong>
+                        </div>
+                        <div style="color:#555; font-size:0.82rem;">කාලය: ${b.days} | "${b.note}"</div>
+                        ${acceptBtn}
+                    </div>
+                `;
+            });
+        } else {
+            bidsHTML = `<p style="font-size:0.83rem; color:#777;">තවම ලංසු ඉදිරිපත් වී නොමැත.</p>`;
+        }
+
+        let actionArea = '';
+        if (t.status === 'OPEN') {
+            actionArea = `<button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="openBidModal(${tIndex})">🙋‍♂️ ලංසුවක් ඉදිරිපත් කරන්න (Place Bid)</button>`;
+        } else if (t.status === 'PREVIEW_READY' && t.previewUrl) {
+            actionArea = `
+                <div style="background:#f3e5f5; padding:8px; border-radius:6px; margin-top:8px; text-align:center;">
+                    <a href="${t.previewUrl}" target="_blank" style="color:#7b1fa2; font-weight:bold; font-size:0.88rem;">👁️ නිම කළ කාර්යයේ Preview බලන්න</a><br>
+                    <button class="btn btn-success" style="margin-top:6px; font-size:0.8rem;" onclick="clientConfirmAndPay(${tIndex})">💳 Preview සතුටුදායකයි - 100% ගෙවීම් කරන්න</button>
+                </div>
+            `;
+        }
+
+        grid.innerHTML += `
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <span>${t.id} • ${t.category}</span>
+                        ${statusBadge}
+                    </div>
+                    <div class="card-body">
+                        <h3 style="margin-bottom:8px; color:#1e293b;">${t.title}</h3>
+                        <p><strong>සේවාලාභියා:</strong> ${t.clientName}</p>
+                        <p><strong>ඇස්තමේන්තු අයවැය:</strong> <span style="color:var(--success); font-weight:bold;">${formatMoney(t.budget)}</span> (${t.deadline})</p>
+                        <p style="color:#475569; margin-top:6px;">${t.desc}</p>
+                    </div>
+                </div>
+                <div class="bids-section">
+                    ${bidsHTML}
+                    ${actionArea}
+                </div>
+            </div>
+        `;
+    });
+}
+
+// 1. Submit New Task (Client)
+async function submitTask(e) {
+    e.preventDefault();
+    const newId = "JOB-" + Math.floor(600 + Math.random() * 399);
+    const title = document.getElementById('taskTitle').value.trim();
+    const category = document.getElementById('taskCategory').value;
+    const clientName = document.getElementById('clientName').value.trim();
+    const clientPhone = document.getElementById('clientPhone').value.trim();
+    const budget = parseFloat(document.getElementById('taskBudget').value);
+    const deadline = document.getElementById('taskDeadline').value.trim();
+    const desc = document.getElementById('taskDesc').value.trim();
+
+    const newTask = {
+        id: newId, title, category, clientName, clientPhone, budget, deadline, desc,
+        approved: useFirebase ? false : true,
+        status: "OPEN", acceptedBid: null, previewUrl: "", bids: [],
+        createdAt: Date.now()
+    };
+
+    if (useFirebase) {
+        await db.collection("service_tasks").add(newTask);
+    } else {
+        tasks.unshift(newTask);
+        localStorage.setItem('cs_service_tasks', JSON.stringify(tasks));
+        renderTasks();
+    }
+
+    const waMsg = `ආයුබෝවන් CheapSite.lk! මම සේවා පියසට අලුත් සේවා ඇණවුමක් යොමු කළා.%0A%0A*අංකය:* ${newId}%0A*මාතෘකාව:* ${title}%0A*අයවැය:* රු. ${budget}%0A%0Aකරුණාකර මෙය පරීක්ෂා කර පළ කරන්න.`;
+    alert(`ඔබේ සේවා ඇණවුම (${newId}) යොමු කරන ලදී! Admin අනුමත කළ පසු එය පළ වේ.`);
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waMsg}`, '_blank');
+
+    document.getElementById('postTaskForm').reset();
+    switchTab('tasks');
+}
+
+// 2. Register Service Provider (Free)
+async function registerProvider(e) {
+    e.preventDefault();
+    const newId = "SP-" + Math.floor(200 + Math.random() * 799);
+    const name = document.getElementById('provName').value.trim();
+    const phone = document.getElementById('provPhone').value.trim();
+    const skill = document.getElementById('provSkill').value;
+    const pass = document.getElementById('provPass').value;
+    const bank = document.getElementById('provBank').value.trim();
+    const branch = document.getElementById('provBranch').value.trim();
+    const accNo = document.getElementById('provAccNo').value.trim();
+    const accName = document.getElementById('provAccName').value.trim();
+
+    const newProv = {
+        id: newId, name, phone, skill, pass, bank, branch, accNo, accName, walletBalance: 0
+    };
+
+    if (useFirebase) {
+        const docRef = await db.collection("service_providers").add(newProv);
+        newProv.docId = docRef.id;
+    } else {
+        providers.push(newProv);
+        localStorage.setItem('cs_service_providers', JSON.stringify(providers));
+    }
+
+    currentUserRole = 'provider';
+    loggedProvider = newProv;
+    sessionStorage.setItem('sp_role', 'provider');
+    sessionStorage.setItem('sp_user', JSON.stringify(newProv));
+
+    updateAuthUI();
+    alert(`🎉 සාදරයෙන් පිළිගනිමු ${name}! ඔබේ සේවා සපයන්නාගේ අංකය: ${newId}. දැන් ඔබට ඕනෑම කාර්යයකට ලංසු තැබිය හැක.`);
+    document.getElementById('providerForm').reset();
+    switchTab('tasks');
+}
+
+// 3. Bidding Logic
+function openBidModal(tIndex) {
+    if (currentUserRole !== 'provider') {
+        alert("ලංසු ඉදිරිපත් කිරීමට කරුණාකර පළමුව සේවා සපයන්නෙකු (Service Provider) ලෙස Login වන්න හෝ නොමිලේ ලියාපදිංචි වන්න.");
+        openModal('loginModal');
+        return;
+    }
+    const task = tasks[tIndex];
+    document.getElementById('bidTaskId').value = tIndex;
+    document.getElementById('bidTaskTitle').innerText = `${task.id}: ${task.title}`;
+    document.getElementById('bidAmount').value = '';
+    document.getElementById('bidSplitHint').innerText = '';
+    openModal('bidModal');
+}
+
+function calcBidSplit() {
+    const amt = parseFloat(document.getElementById('bidAmount').value) || 0;
+    if (amt > 0) {
+        const provShare = amt * 0.90;
+        const adminFee = amt * 0.10;
+        document.getElementById('bidSplitHint').innerText = `ඔබට ලැබෙන 90% මුදල: රු. ${provShare.toFixed(2)} (10% සේවා ගාස්තුව: රු. ${adminFee.toFixed(2)})`;
+    } else {
+        document.getElementById('bidSplitHint').innerText = '';
+    }
+}
+
+async function submitBid() {
+    const tIndex = parseInt(document.getElementById('bidTaskId').value);
+    const amount = parseFloat(document.getElementById('bidAmount').value);
+    const days = document.getElementById('bidDays').value.trim();
+    const note = document.getElementById('bidNote').value.trim();
+
+    if (!amount || !days || !note) {
+        alert("කරුණාකර සියලුම විස්තර ඇතුළත් කරන්න.");
+        return;
+    }
+
+    const task = tasks[tIndex];
+    const newBid = {
+        provId: loggedProvider.id,
+        provName: loggedProvider.name,
+        amount, days, note
+    };
+
+    task.bids = task.bids || [];
+    task.bids.push(newBid);
+
+    if (useFirebase && task.docId && !task.docId.startsWith('task')) {
+        await db.collection("service_tasks").doc(task.docId).update({ bids: task.bids });
+    } else {
+        localStorage.setItem('cs_service_tasks', JSON.stringify(tasks));
+        renderTasks();
+    }
+
+    closeModal('bidModal');
+    alert("✅ ඔබේ ලංසුව සාර්ථකව ඉදිරිපත් කරන ලදී!");
+}
+
+// 4. Client Accepts Bid
+async function acceptBid(tIndex, bIndex) {
+    const task = tasks[tIndex];
+    const chosenBid = task.bids[bIndex];
+    const verifyPhone = prompt(`සේවාලාභියා තහවුරු කිරීම:\nඔබ මෙම ඇණවුම පළ කළ WhatsApp අංකය (${task.clientPhone.slice(0,4)}XXXXXX) ඇතුළත් කරන්න:`);
+
+    if (!verifyPhone || verifyPhone.trim().slice(-6) !== task.clientPhone.slice(-6)) {
+        alert("❌ දුරකථන අංකය නොගැළපේ! මෙම ඇණවුම පළ කළ සේවාලාභියාට පමණක් ලංසුව තෝරාගත හැක.");
+        return;
+    }
+
+    task.acceptedBid = chosenBid;
+    task.status = "IN_PROGRESS";
+
+    if (useFirebase && task.docId && !task.docId.startsWith('task')) {
+        await db.collection("service_tasks").doc(task.docId).update({
+            acceptedBid: chosenBid,
+            status: "IN_PROGRESS"
+        });
+    } else {
+        localStorage.setItem('cs_service_tasks', JSON.stringify(tasks));
+        renderTasks();
+    }
+
+    alert(`🎉 ඔබ ${chosenBid.provName} (${formatMoney(chosenBid.amount)}) ගේ ලංසුව තෝරාගත්තා! දැන් සේවා සපයන්නා කාර්යය ආරම්භ කරනු ඇත.`);
+}
+
+// 5. Provider Submits Preview
+async function submitTaskPreview(tIndex) {
+    const url = prompt("නිම කළ කාර්යයේ Preview Link එක (Google Drive / Watermark Image Link) ඇතුළත් කරන්න:");
+    if (!url || !url.trim()) return;
+
+    const task = tasks[tIndex];
+    task.previewUrl = url.trim();
+    task.status = "PREVIEW_READY";
+
+    if (useFirebase && task.docId && !task.docId.startsWith('task')) {
+        await db.collection("service_tasks").doc(task.docId).update({
+            previewUrl: task.previewUrl,
+            status: "PREVIEW_READY"
+        });
+    } else {
+        localStorage.setItem('cs_service_tasks', JSON.stringify(tasks));
+        renderProviderWallet();
+        renderTasks();
+    }
+
+    alert("✅ Preview Link එක සේවාලාභියා වෙත යොමු කරන ලදී!");
+}
+
+// 6. Client Confirms Preview & Initiates Payment to Admin
+function clientConfirmAndPay(tIndex) {
+    const task = tasks[tIndex];
+    const total = task.acceptedBid.amount;
+    const msg = `ආයුබෝවන් CheapSite.lk! මම *${task.id} (${task.title})* කාර්යයේ Preview එක පරීක්ෂා කළා.%0A%0Aමුළු මුදල වන *රු. ${total}* ඔබගේ ගිණුමට බැර කර රිසිට්පත මෙයට අමුණා එවමි. කරුණාකර අවසන් ෆයිල් ලබා දී සේවා සපයන්නාට ගෙවීම් නිදහස් කරන්න.`;
+    alert(`කරුණාකර මුළු මුදල (රු. ${total}) CheapSite.lk ගිණුමට බැර කර WhatsApp හරහා රිසිට්පත එවන්න. Admin තහවුරු කළ විගස 10% කොමිස් අඩු වී 90% සැපයුම්කරුට බැර වේ.`);
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
+}
+
+// 7. Admin Approves Task & Splits 10% / 90% Automatically
+async function approveTaskAdmin(tIndex) {
+    const task = tasks[tIndex];
+    task.approved = true;
+    if (useFirebase && task.docId && !task.docId.startsWith('task')) {
+        await db.collection("service_tasks").doc(task.docId).update({ approved: true });
+    } else {
+        localStorage.setItem('cs_service_tasks', JSON.stringify(tasks));
+        renderAdminPanel();
+        renderTasks();
+    }
+}
+
+async function settlePaymentSplit(tIndex) {
+    const task = tasks[tIndex];
+    if (!task.acceptedBid) return;
+
+    const totalAmount = parseFloat(task.acceptedBid.amount);
+    const adminShare = totalAmount * 0.10;
+    const providerShare = totalAmount * 0.90;
+
+    if (!confirm(`ගෙවීම් තහවුරු කිරීම:\n\n• මුළු මුදල (100%): රු. ${totalAmount.toFixed(2)}\n• ඔබේ කොමිස් (10%): රු. ${adminShare.toFixed(2)}\n• සේවා සපයන්නාගේ Wallet එකට (90%): රු. ${providerShare.toFixed(2)}\n\nමෙම ගනුදෙනුව සම්පූර්ණ කරන්නද?`)) {
+        return;
+    }
+
+    task.status = "COMPLETED";
+    adminCommissionTotal += adminShare;
+    localStorage.setItem('cs_admin_commission', adminCommissionTotal.toString());
+
+    const provIndex = providers.findIndex(p => p.id === task.acceptedBid.provId);
+    if (provIndex !== -1) {
+        providers[provIndex].walletBalance = (parseFloat(providers[provIndex].walletBalance) || 0) + providerShare;
+    }
+
+    if (useFirebase) {
+        if (task.docId && !task.docId.startsWith('task')) {
+            await db.collection("service_tasks").doc(task.docId).update({ status: "COMPLETED" });
+        }
+        if (provIndex !== -1 && providers[provIndex].docId && !providers[provIndex].docId.startsWith('prov')) {
+            await db.collection("service_providers").doc(providers[provIndex].docId).update({
+                walletBalance: providers[provIndex].walletBalance
+            });
+        }
+    } else {
+        localStorage.setItem('cs_service_tasks', JSON.stringify(tasks));
+        localStorage.setItem('cs_service_providers', JSON.stringify(providers));
+        renderAdminPanel();
+        renderTasks();
+    }
+
+    alert(`✅ සාර්ථකයි! රු. ${adminShare.toFixed(2)} කොමිස් ගිණුමටත්, රු. ${providerShare.toFixed(2)} සේවා සපයන්නාගේ Wallet එකටත් බැර විය.`);
+}
+
+// Provider Wallet & Withdrawal
+function renderProviderWallet() {
+    if (!loggedProvider) return;
+    document.getElementById('walletProvName').innerText = `👋 ආයුබෝවන්, ${loggedProvider.name} (${loggedProvider.id})`;
+    document.getElementById('walletBankInfo').innerText = `🏦 බැංකුව: ${loggedProvider.bank} (${loggedProvider.branch}) | ගිණුම් අංකය: ${loggedProvider.accNo}`;
+    document.getElementById('walletBalanceDisplay').innerText = formatMoney(loggedProvider.walletBalance || 0);
+
+    const tbody = document.getElementById('providerTasksBody');
+    tbody.innerHTML = '';
+
+    tasks.forEach((t, tIndex) => {
+        if (t.acceptedBid && t.acceptedBid.provId === loggedProvider.id) {
+            const total = t.acceptedBid.amount;
+            const share90 = total * 0.90;
+            let actionBtn = '';
+            if (t.status === 'IN_PROGRESS') {
+                actionBtn = `<button class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem;" onclick="submitTaskPreview(${tIndex})">📤 Preview Link දමන්න</button>`;
+            } else if (t.status === 'PREVIEW_READY') {
+                actionBtn = `<span style="color:#7b1fa2; font-size:0.82rem;">⏳ සේවාලාභියාගේ ගෙවීම අපේක්ෂාවෙන්</span>`;
+            } else {
+                actionBtn = `<span style="color:#2e7d32; font-weight:bold; font-size:0.82rem;">✔ 90% Wallet එකට බැර වී ඇත</span>`;
+            }
+
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${t.id}</strong>: ${t.title}</td>
+                    <td>${formatMoney(total)}</td>
+                    <td><strong>${formatMoney(share90)}</strong></td>
+                    <td>${t.status}</td>
+                    <td>${actionBtn}</td>
+                </tr>
+            `;
+        }
+    });
+}
+
+function requestWithdrawal() {
+    const bal = loggedProvider.walletBalance || 0;
+    if (bal < 500) {
+        alert("මුදල් ලබා ගැනීමට අවම වශයෙන් රු. 500 ක ශේෂයක් තිබිය යුතුය.");
+        return;
+    }
+    const msg = `ආයුබෝවන් CheapSite.lk! මගේ සේවා පියස Wallet ශේෂය බැංකු ගිණුමට ලබා ගැනීමට අවශ්‍යයි.%0A%0A*ID:* ${loggedProvider.id}%0A*නම:* ${loggedProvider.name}%0A*මුදල:* රු. ${bal.toFixed(2)}%0A*බැංකුව:* ${loggedProvider.bank} (${loggedProvider.branch})%0A*ගිණුම් අංකය:* ${loggedProvider.accNo}`;
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
+}
+
+// Render Admin Tables
+function renderAdminPanel() {
+    document.getElementById('adminCommissionDisplay').innerText = formatMoney(adminCommissionTotal);
+
+    const tasksBody = document.getElementById('adminTasksBody');
+    tasksBody.innerHTML = '';
+    tasks.forEach((t, index) => {
+        const bidInfo = t.acceptedBid ? `${t.acceptedBid.provName} (${formatMoney(t.acceptedBid.amount)})` : 'තවම තෝරාගෙන නැත';
+        const previewHTML = t.previewUrl ? `<a href="${t.previewUrl}" target="_blank">Preview බලන්න</a>` : '-';
+
+        let btns = '';
+        if (!t.approved) {
+            btns += `<button class="btn btn-primary" style="padding:4px 8px; font-size:0.78rem;" onclick="approveTaskAdmin(${index})">✔ Approve</button> `;
+        }
+        if (t.acceptedBid && t.status !== 'COMPLETED') {
+            btns += `<button class="btn btn-success" style="padding:4px 8px; font-size:0.78rem;" onclick="settlePaymentSplit(${index})">💸 10% / 90% බෙදා හරින්න</button>`;
+        }
+        if (t.status === 'COMPLETED') {
+            btns += `<span style="color:#2e7d32; font-weight:bold; font-size:0.8rem;">✔ ගෙවීම් අවසන්</span>`;
+        }
+
+        tasksBody.innerHTML += `
+            <tr>
+                <td><strong>${t.id}</strong><br>${t.title}</td>
+                <td>${t.clientName}<br><small>${t.clientPhone}</small></td>
+                <td>${bidInfo}</td>
+                <td>${previewHTML}</td>
+                <td>${t.approved ? t.status : 'PENDING'}</td>
+                <td>${btns}</td>
+            </tr>
+        `;
+    });
+
+    const provBody = document.getElementById('adminProvidersBody');
+    provBody.innerHTML = '';
+    providers.forEach(p => {
+        provBody.innerHTML += `
+            <tr>
+                <td><strong>${p.id}</strong> - ${p.name}</td>
+                <td>${p.skill}</td>
+                <td>${p.phone}</td>
+                <td>${p.bank} (${p.branch})<br><strong>${p.accNo}</strong> - ${p.accName}</td>
+                <td><strong>${formatMoney(p.walletBalance || 0)}</strong></td>
+            </tr>
+        `;
+    });
+}
+
+// Auth & Modals
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function toggleLoginFields() {
+    const role = document.getElementById('loginRole').value;
+    document.getElementById('providerLoginBox').style.display = role === 'provider' ? 'block' : 'none';
+    document.getElementById('adminLoginBox').style.display = role === 'admin' ? 'block' : 'none';
+}
+
+function processLogin() {
+    const role = document.getElementById('loginRole').value;
+    if (role === 'provider') {
+        const phone = document.getElementById('loginProvPhone').value.trim();
+        const pass = document.getElementById('loginProvPass').value;
+        const found = providers.find(p => p.phone === phone && p.pass === pass);
+        if (found) {
+            currentUserRole = 'provider';
+            loggedProvider = found;
+            sessionStorage.setItem('sp_role', 'provider');
+            sessionStorage.setItem('sp_user', JSON.stringify(found));
+            closeModal('loginModal');
+            updateAuthUI();
+            renderTasks();
+            alert(`✅ සාර්ථකව Login විය! ආයුබෝවන් ${found.name}`);
+        } else {
+            alert("❌ දුරකථන අංකය හෝ මුරපදය වැරදියි!");
+        }
+    } else {
+        const pass = document.getElementById('adminPassInput').value;
+        if (pass === 'Anuradhapura2027') {
+            currentUserRole = 'admin';
+            sessionStorage.setItem('sp_role', 'admin');
+            closeModal('loginModal');
+            updateAuthUI();
+            renderTasks();
+            alert("✅ Admin ලෙස සාර්ථකව Login විය!");
+        } else {
+            alert("❌ Admin මුරපදය වැරදියි!");
+        }
+    }
+}
+
+function logout() {
+    currentUserRole = 'guest';
+    loggedProvider = null;
+    sessionStorage.removeItem('sp_role');
+    sessionStorage.removeItem('sp_user');
+    updateAuthUI();
+    renderTasks();
+    switchTab('tasks');
+}
+
+function updateAuthUI() {
+    const statusText = document.getElementById('userStatusText');
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const walletTab = document.getElementById('walletTabBtn');
+    const adminTab = document.getElementById('adminTabBtn');
+
+    if (currentUserRole === 'provider' && loggedProvider) {
+        statusText.innerText = `🛠️ සේවා සපයන්නා: ${loggedProvider.name} (${loggedProvider.id})`;
+        statusText.style.color = "#00897b";
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        walletTab.style.display = 'inline-block';
+        adminTab.style.display = 'none';
+    } else if (currentUserRole === 'admin') {
+        statusText.innerText = "👑 පරිපාලක (Admin Logged In)";
+        statusText.style.color = "#2e7d32";
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        walletTab.style.display = 'none';
+        adminTab.style.display = 'inline-block';
+    } else {
+        statusText.innerText = "👤 අමුත්තෙක් (Guest Mode)";
+        statusText.style.color = "var(--primary)";
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+        walletTab.style.display = 'none';
+        adminTab.style.display = 'none';
+    }
+}
+</script>
+</body>
+</html>
