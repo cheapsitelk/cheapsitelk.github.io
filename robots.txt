@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cheapsitelk.netlify.app/sitemap.xml
