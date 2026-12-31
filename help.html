@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheapSite.lk - උදව් පිටුව (Free Help & Charity)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, 'Noto Sans Sinhala', sans-serif; background-color: #f3f4f6; color: #1f2937; line-height: 1.5; }
+        
+        /* Navbar */
+        nav { background: linear-gradient(90deg, #047857, #0d9488); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #fff; text-decoration: none; }
+        .logo span { color: #fde047; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.875rem; font-weight: 600; align-items: center; }
+        .nav-links a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 999px; }
+        .nav-links a:hover { color: #fde047; }
+        .nav-links a.active { background: #fff; color: #047857; padding: 4px 12px; }
+        .btn-req { background: #facc15; color: #111827; font-weight: bold; border: none; padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 0.875rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .btn-req:hover { background: #eab308; }
+
+        /* Hero */
+        header { background: #065f46; color: #fff; padding: 32px 16px; text-align: center; }
+        header h1 { font-size: 1.875rem; margin-bottom: 8px; }
+        header p { color: #d1fae5; max-width: 650px; margin: 0 auto; font-size: 0.95rem; }
+        .hero-badge { display: inline-block; margin-top: 16px; background: rgba(6, 78, 59, 0.8); border: 1px solid #059669; color: #fde047; padding: 8px 16px; border-radius: 8px; font-size: 0.75rem; }
+
+        /* Main */
+        main { max-width: 1200px; margin: 0 auto; padding: 32px 16px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 8px; }
+        .section-header h2 { font-size: 1.25rem; border-left: 4px solid #059669; padding-left: 12px; }
+        .count-badge { background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
+
+        /* Grid & Cards */
+        .help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+        .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+        .card.urgent { border: 2px solid #ef4444; background: #fef2f2; }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .ref-code { background: #1f2937; color: #fff; font-family: monospace; font-size: 0.75rem; font-weight: bold; padding: 4px 10px; border-radius: 6px; }
+        
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+        }
+        .urgent-tag { background: #dc2626; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 999px; animation: pulse-red 2s infinite; }
+        .loc-tag { font-size: 0.75rem; color: #4b5563; font-weight: 600; }
+        .cat-title { font-size: 1rem; font-weight: bold; color: #047857; margin-bottom: 6px; }
+        .card.urgent .cat-title { color: #b91c1c; }
+        .desc-text { font-size: 0.9rem; color: #374151; margin-bottom: 16px; white-space: pre-line; }
+
+        .hidden-info { display: flex; justify-content: space-between; background: #f3f4f6; padding: 10px; border-radius: 8px; font-size: 0.75rem; color: #6b7280; margin-bottom: 10px; }
+        .btn-help { width: 100%; background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.875rem; }
+        .btn-help:hover { background: #1d4ed8; }
+        .card.urgent .btn-help { background: #dc2626; }
+        .card.urgent .btn-help:hover { background: #b91c1c; }
+
+        .unlocked-box { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px; padding: 12px; text-align: center; }
+        .unlocked-box .verified { font-size: 0.75rem; color: #047857; font-weight: bold; display: block; }
+        .unlocked-box .u-name { font-size: 0.9rem; font-weight: bold; margin-top: 4px; }
+        .unlocked-box .u-phone { font-size: 1.125rem; font-weight: bold; color: #065f46; text-decoration: none; display: block; margin: 4px 0; }
+        .btn-wa { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; font-size: 0.75rem; padding: 4px 12px; border-radius: 999px; font-weight: bold; }
+
+        /* Modals */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+        .modal-box.wide { max-width: 850px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px; }
+        .modal-header h3 { font-size: 1.2rem; color: #047857; }
+        .close-btn { background: none; border: none; font-size: 1.5rem; color: #9ca3af; cursor: pointer; }
+
+        /* Forms */
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+        .form-control { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-size: 0.875rem; font-family: inherit; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .alert-box { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px; border-radius: 8px; font-size: 0.75rem; margin-bottom: 14px; }
+        .alert-box.blue { background: #eff6ff; border-left: 4px solid #2563eb; border-color: #bfdbfe; color: #1e3a8a; }
+        .urgent-check-box { background: #fef2f2; border: 1px solid #fecaca; padding: 10px; border-radius: 8px; margin-bottom: 14px; }
+        .urgent-check-box label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: bold; color: #b91c1c; cursor: pointer; }
+        .consent-box { background: #f3f4f6; border: 1px solid #e5e7eb; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 0.75rem; }
+        .btn-submit { width: 100%; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+        .btn-submit.blue { background: #2563eb; }
+
+        /* Admin Tabs & Logs */
+        .tab-bar { display: flex; gap: 8px; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px; }
+        .tab-btn { padding: 8px 16px; border: none; border-radius: 8px 8px 0 0; font-weight: bold; font-size: 0.85rem; cursor: pointer; background: #e5e7eb; color: #374151; }
+        .tab-btn.active-green { background: #059669; color: #fff; }
+        .tab-btn.active-blue { background: #2563eb; color: #fff; }
+        .admin-item { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #f9fafb; }
+        .admin-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .btn-sm { padding: 6px 12px; border: none; border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer; color: #fff; }
+        .btn-approve { background: #059669; }
+        .btn-delete { background: #dc2626; }
+        .log-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+        .nic-preview { max-height: 150px; border-radius: 8px; border: 1px solid #d1d5db; display: block; margin: 4px auto; }
+
+        /* Footer */
+        footer { background: #111827; color: #9ca3af; text-align: center; padding: 24px 16px; margin-top: 48px; font-size: 0.85rem; }
+        .admin-link { background: none; border: 1px solid #374151; color: #9ca3af; padding: 6px 14px; border-radius: 6px; margin-top: 10px; cursor: pointer; font-size: 0.75rem; }
+        .admin-link:hover { color: #fff; border-color: #6b7280; }
+
+        @media (max-width: 600px) {
+            .grid-2, .log-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">CheapSite<span>.lk</span></a>
+            <div class="nav-links">
+                <a href="index.html">මුල් පිටුව</a>
+                <a href="jobs.html">රැකියා</a>
+                <a href="services.html">සේවා</a>
+                <a href="marriage.html">මංගල</a>
+                <a href="books.html">පොත්</a>
+                <a href="music.html">සංගීත</a>
+                <a href="art.html">කලා</a>
+                <a href="software.html">මෘදුකාංග</a>
+                <a href="help.html" class="active">උදව් (Help)</a>
+            </div>
+            <button onclick="openModal('requestModal')" class="btn-req">+ උදව්වක් ඉල්ලන්න</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <h1>මානුෂීය උපකාර සහ පරිත්‍යාග සේවාව</h1>
+        <p>උදව් ඉල්ලන්නන්ගේ පෞද්ගලිකත්වය සුරකිමින් (නම සහ දුරකථන අංකය සඟවා) සැබෑ පරිත්‍යාගශීලීන් සම්බන්ධ කරන ආරක්ෂිත සේවාවයි.</p>
+        <div class="hero-badge">
+            🔒 නම හෝ අංකය ප්‍රසිද්ධ නොවේ (යොමු අංකය පමණි) | 🚨 හදිසි ලේ සහ ශල්‍යකර්ම ඉල්ලීම් සඳහා ප්‍රමුඛතාවය
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="section-header">
+            <h2>අනුමත කරන ලද උදව් ඉල්ලීම්</h2>
+            <span id="requestCount" class="count-badge">පූරණය වෙමින්...</span>
+        </div>
+
+        <div id="helpList" class="help-grid"></div>
+    </main>
+
+    <!-- 1. Modal: Submit a Help Request (Goes to Admin Approval) -->
+    <div id="requestModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>🤝 උදව්වක් ඉල්ලීම</h3>
+                <button onclick="closeModal('requestModal')" class="close-btn">&times;</button>
+            </div>
+            <form id="helpRequestForm">
+                <div class="alert-box">
+                    🔒 <strong>පෞද්ගලිකත්වය සුරැකේ:</strong> ඔබේ නම සහ දුරකථන අංකය පිටුවේ ප්‍රසිද්ධ නොවේ. පිටුවේ පෙන්වන්නේ ඔබට ලැබෙන <strong>යොමු අංකය (Ref ID)</strong> පමණි.
+                </div>
+
+                <div class="form-group">
+                    <label>ඔබේ නම * (පිටුවේ ප්‍රසිද්ධ නොවේ)</label>
+                    <input type="text" id="reqName" required class="form-control" placeholder="උදා: කමල් පෙරේරා">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>දුරකථන අංකය * (සඟවා තබයි)</label>
+                        <input type="tel" id="reqPhone" required class="form-control" placeholder="07XXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>ප්‍රදේශය / දිස්ත්‍රික්කය *</label>
+                        <input type="text" id="reqLocation" required class="form-control" placeholder="උදා: අනුරාධපුර">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>උදව්වේ වර්ගය *</label>
+                    <select id="reqCategory" onchange="autoCheckUrgent()" class="form-control">
+                        <option value="ලේ අවශ්‍යතාවයක් (Blood)">🩸 හදිසි ලේ අවශ්‍යතාවයක් (Blood Donation)</option>
+                        <option value="ශල්‍යකර්ම / වෛද්‍ය ආධාර">🏥 හදිසි ශල්‍යකර්ම / වෛද්‍ය ආධාර</option>
+                        <option value="අධ්‍යාපන ආධාර">📚 අධ්‍යාපන / පාසල් උපකරණ</option>
+                        <option value="ආහාර සහ වියළි සලාක">🍚 ආහාර සහ වියළි සලාක</option>
+                        <option value="නිවාස / වෙනත්">🏠 නිවාස හෝ වෙනත් උදව්</option>
+                    </select>
+                </div>
+
+                <div class="urgent-check-box">
+                    <label>
+                        <input type="checkbox" id="reqUrgent" checked>
+                        <span>🚨 මෙය ඉතා හදිසි (URGENT) අවශ්‍යතාවයකි (රතු ටැග් එකක් සමඟ උඩින්ම පෙන්වන්න)</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>අවශ්‍ය උදව්ව පැහැදිලිව විස්තර කරන්න *</label>
+                    <textarea id="reqDesc" rows="4" required class="form-control" placeholder="ලේ වර්ගය, රෝහල, හෝ අවශ්‍ය උදව්ව කුමක්ද යන්න සවිස්තරව ලියන්න (මෙහි ඔබේ නම හෝ දුරකථන අංකය ලිවීමෙන් වළකින්න)..."></textarea>
+                </div>
+
+                <button type="submit" id="submitReqBtn" class="btn-submit">ඉල්ලීම Admin අනුමැතියට යොමු කරන්න</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Modal: Donor Verification (Instant Unlock without Admin Delay) -->
+    <div id="donorModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 style="color:#1d4ed8;">🛡️ උදව් කරන්නාගේ අනන්‍යතාවය තහවුරු කිරීම</h3>
+                <button onclick="closeModal('donorModal')" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="alert-box blue">
+                <strong>ආරක්ෂක කොන්දේසිය:</strong> උදව් ඉල්ලන්නාගේ නම සහ දුරකථන අංකය ලබා ගැනීමට ඔබගේ සත්‍ය තොරතුරු ලබා දිය යුතුය. තොරතුරු ලබා දුන් සැණින් ඇඩ්මින් අනුමැතියකින් තොරවම <strong>නම සහ දුරකථන අංකය විවෘත (Unlock)</strong> වේ.
+            </div>
+
+            <form id="donorVerifyForm">
+                <input type="hidden" id="targetHelpId">
+                <input type="hidden" id="targetRefCode">
+
+                <div class="form-group">
+                    <label>ඔබේ සම්පූර්ණ නම *</label>
+                    <input type="text" id="donorName" required class="form-control" placeholder="හැඳුනුම්පතේ ඇති නම">
+                </div>
+
+                <div class="form-group">
+                    <label>ඔබේ දුරකථන අංකය *</label>
+                    <input type="tel" id="donorPhone" required class="form-control" placeholder="07XXXXXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label>ජාතික හැඳුනුම්පතේ (NIC) ඡායාරූපයක් *</label>
+                    <input type="file" id="donorNicFile" accept="image/*" required class="form-control">
+                    <small style="color:#6b7280; font-size:0.7rem;">මෙය ප්‍රසිද්ධ නොවන අතර ආරක්ෂක වාර්තා සඳහා පමණක් Admin සතුව පවතී.</small>
+                </div>
+
+                <div class="consent-box">
+                    <label style="display:flex; gap:8px; cursor:pointer; align-items:flex-start;">
+                        <input type="checkbox" id="consentCheck" required style="margin-top:3px;">
+                        <span>මගේ <strong>GPS ස්ථානය (Location)</strong> සහ <strong>IP ලිපිනය</strong> ආරක්ෂක වාර්තා සඳහා ලබා ගැනීමට මම එකඟ වෙමි.</span>
+                    </label>
+                    <div id="locationStatus" style="color:#047857; font-weight:bold; margin-top:6px; display:none;"></div>
+                </div>
+
+                <button type="submit" id="unlockBtn" class="btn-submit blue">🔓 තොරතුරු තහවුරු කර සම්බන්ධ වන්න</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Modal: Admin Panel -->
+    <div id="adminModal" class="modal-overlay">
+        <div class="modal-box wide">
+            <div class="modal-header">
+                <h3>⚙️ Admin පාලන පුවරුව (Help & Donor Logs)</h3>
+                <button onclick="closeModal('adminModal')" class="close-btn">&times;</button>
+            </div>
+
+            <div class="tab-bar">
+                <button id="tabPending" onclick="switchAdminTab('pending')" class="tab-btn active-green">අනුමැතිය සඳහා ඇති ඉල්ලීම්</button>
+                <button id="tabLogs" onclick="switchAdminTab('logs')" class="tab-btn">උදව් කරන්නන්ගේ වාර්තා (Donor Logs)</button>
+            </div>
+
+            <div id="adminPendingSection">පූරණය වෙමින්...</div>
+            <div id="adminLogsSection" style="display:none;">පූරණය වෙමින්...</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි.</p>
+        <button onclick="openAdminPanel()" class="admin-link">🔒 Admin Control Panel</button>
+    </footer>
+
+    <!-- Firebase REST API Integration -->
+    <script>
+        // ==========================================
+        // 1. FIREBASE PROJECT SETTINGS
+        // ==========================================
+        const PROJECT_ID = "wijesingheapp";
+        const FIRESTORE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+        const ADMIN_PASS = "Anuradhapura2027";
+
+        let unlockedIds = JSON.parse(localStorage.getItem('unlocked_helps') || "[]");
+
+        // Auto-check Urgent box for Blood/Surgery
+        function autoCheckUrgent() {
+            const cat = document.getElementById("reqCategory").value;
+            const urgentBox = document.getElementById("reqUrgent");
+            urgentBox.checked = (cat.includes("ලේ") || cat.includes("ශල්‍යකර්ම"));
+        }
+
+        // Helper to parse Firestore REST document fields
+        function parseFirestoreDoc(doc) {
+            const fields = doc.fields || {};
+            const id = doc.name.split('/').pop();
+            return {
+                id: id,
+                refCode: fields.refCode?.stringValue || ("HLP-" + id.substring(0, 5).toUpperCase()),
+                name: fields.name?.stringValue || "",
+                phone: fields.phone?.stringValue || "",
+                location: fields.location?.stringValue || "",
+                category: fields.category?.stringValue || "",
+                isUrgent: fields.isUrgent?.booleanValue || false,
+                description: fields.description?.stringValue || "",
+                status: fields.status?.stringValue || "pending",
+                createdAt: fields.createdAt?.integerValue || 0
+            };
+        }
+
+        // ==========================================
+        // 2. LOAD APPROVED HELP REQUESTS
+        // ==========================================
+        async function loadApprovedHelps() {
+            const list = document.getElementById("helpList");
+            const count = document.getElementById("requestCount");
+            try {
+                const res = await fetch(`${FIRESTORE_URL}/help_requests`);
+                const data = await res.json();
+                const docs = data.documents || [];
+                
+                let items = docs.map(parseFirestoreDoc).filter(item => item.status === "approved");
+                
+                // Sort: Urgent items first, then newest
+                items.sort((a, b) => {
+                    if (a.isUrgent === b.isUrgent) {
+                        return Number(b.createdAt) - Number(a.createdAt);
+                    }
+                    return a.isUrgent ? -1 : 1;
+                });
+
+                list.innerHTML = "";
+                count.innerText = `ඉල්ලීම් ${items.length} ක් ඇත`;
+
+                if (items.length === 0) {
+                    list.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:#6b7280;">දැනට අනුමත කළ උදව් ඉල්ලීම් නොමැත.</div>`;
+                    return;
+                }
+
+                items.forEach(item => {
+                    const isUnlocked = unlockedIds.includes(item.id);
+                    const waPhone = item.phone.replace(/^0/, '94');
+                    
+                    const cardHTML = `
+                        <div class="card ${item.isUrgent ? 'urgent' : ''}">
+                            <div>
+                                <div class="card-top">
+                                    <span class="ref-code">#${item.refCode}</span>
+                                    ${item.isUrgent 
+                                        ? `<span class="urgent-tag">🚨 ඉතා හදිසි (URGENT)</span>` 
+                                        : `<span class="loc-tag">📍 ${item.location}</span>`}
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <div class="cat-title">${item.category}</div>
+                                    ${item.isUrgent ? `<span class="loc-tag">📍 ${item.location}</span>` : ''}
+                                </div>
+                                <div class="desc-text">${item.description}</div>
+                            </div>
+                            <div>
+                                ${isUnlocked ? `
+                                    <div class="unlocked-box">
+                                        <span class="verified">✅ අනන්‍යතාවය තහවුරුයි - විස්තර විවෘතයි</span>
+                                        <div class="u-name">නම: ${item.name}</div>
+                                        <a href="tel:${item.phone}" class="u-phone">📞 ${item.phone}</a>
+                                        <a href="https://wa.me/${waPhone}" target="_blank" class="btn-wa">💬 WhatsApp පණිවිඩයක්</a>
+                                    </div>
+                                ` : `
+                                    <div class="hidden-info">
+                                        <span>👤 නම: සඟවා ඇත</span>
+                                        <span>📵 අංකය: සඟවා ඇත</span>
+                                    </div>
+                                    <button onclick="openDonorModal('${item.id}', '${item.refCode}')" class="btn-help">
+                                        🤝 උදව් කරන්න (විස්තර ලබාගන්න)
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                    list.innerHTML += cardHTML;
+                });
+            } catch (err) {
+                count.innerText = "දෝෂයකි";
+                list.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:#dc2626;">දත්ත ලබාගැනීමේ දෝෂයකි. අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.</div>`;
+            }
+        }
+
+        // ==========================================
+        // 3. SUBMIT NEW HELP REQUEST (PENDING APPROVAL)
+        // ==========================================
+        document.getElementById("helpRequestForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("submitReqBtn");
+            btn.disabled = true;
+            btn.innerText = "යොමු කරමින් පවතී...";
+
+            const refCode = "HLP-" + Math.floor(1000 + Math.random() * 9000);
+            const payload = {
+                fields: {
+                    refCode: { stringValue: refCode },
+                    name: { stringValue: document.getElementById("reqName").value },
+                    phone: { stringValue: document.getElementById("reqPhone").value },
+                    location: { stringValue: document.getElementById("reqLocation").value },
+                    category: { stringValue: document.getElementById("reqCategory").value },
+                    isUrgent: { booleanValue: document.getElementById("reqUrgent").checked },
+                    description: { stringValue: document.getElementById("reqDesc").value },
+                    status: { stringValue: "pending" },
+                    createdAt: { integerValue: Date.now().toString() }
+                }
+            };
+
+            try {
+                const res = await fetch(`${FIRESTORE_URL}/help_requests`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error("Save failed");
+
+                alert(`ඔබේ උදව් ඉල්ලීම (${refCode}) සාර්ථකව යොමු විය! Admin පරීක්ෂා කිරීමෙන් පසු එය පිටුවේ දිස්වනු ඇත.`);
+                document.getElementById("helpRequestForm").reset();
+                closeModal("requestModal");
+            } catch (err) {
+                alert("දෝෂයක් ඇති විය: " + err.message);
+            }
+            btn.disabled = false;
+            btn.innerText = "ඉල්ලීම Admin අනුමැතියට යොමු කරන්න";
+        });
+
+        // ==========================================
+        // 4. DONOR VERIFICATION & INSTANT UNLOCK
+        // ==========================================
+        function openDonorModal(helpId, refCode) {
+            document.getElementById("targetHelpId").value = helpId;
+            document.getElementById("targetRefCode").value = refCode;
+            openModal("donorModal");
+        }
+
+        function compressImage(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const MAX_WIDTH = 500;
+                        const scaleSize = MAX_WIDTH / img.width;
+                        canvas.width = MAX_WIDTH;
+                        canvas.height = img.height * scaleSize;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.65));
+                    };
+                };
+            });
+        }
+
+        document.getElementById("donorVerifyForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("unlockBtn");
+            const statusDiv = document.getElementById("locationStatus");
+            btn.disabled = true;
+            btn.innerText = "GPS සහ IP තොරතුරු ලබාගනිමින්...";
+            statusDiv.style.display = "block";
+            statusDiv.innerText = "කරුණාකර Location අවසරය (Allow) ලබා දෙන්න...";
+
+            let ipAddress = "Unknown";
+            try {
+                const ipRes = await fetch("https://api.ipify.org?format=json");
+                const ipData = await ipRes.json();
+                ipAddress = ipData.ip;
+            } catch (err) {}
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(async (pos) => {
+                    const gpsCoords = `${pos.coords.latitude}, ${pos.coords.longitude}`;
+                    const mapLink = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+                    await finalizeDonorSave(ipAddress, gpsCoords, mapLink);
+                }, async () => {
+                    await finalizeDonorSave(ipAddress, "GPS Denied by User", "");
+                }, { timeout: 8000 });
+            } else {
+                await finalizeDonorSave(ipAddress, "GPS Not Supported", "");
+            }
+        });
+
+        async function finalizeDonorSave(ip, gps, mapLink) {
+            const btn = document.getElementById("unlockBtn");
+            btn.innerText = "හැඳුනුම්පත තහවුරු කරමින්...";
+            const helpId = document.getElementById("targetHelpId").value;
+            const refCode = document.getElementById("targetRefCode").value;
+            const nicFile = document.getElementById("donorNicFile").files[0];
+            const nicBase64 = await compressImage(nicFile);
+
+            const payload = {
+                fields: {
+                    helpRequestId: { stringValue: helpId },
+                    helpRefCode: { stringValue: refCode },
+                    donorName: { stringValue: document.getElementById("donorName").value },
+                    donorPhone: { stringValue: document.getElementById("donorPhone").value },
+                    nicImage: { stringValue: nicBase64 },
+                    ipAddress: { stringValue: ip },
+                    gpsLocation: { stringValue: gps },
+                    mapLink: { stringValue: mapLink },
+                    timestamp: { integerValue: Date.now().toString() }
+                }
+            };
+
+            try {
+                const res = await fetch(`${FIRESTORE_URL}/donor_logs`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error("Verification log failed");
+
+                unlockedIds.push(helpId);
+                localStorage.setItem('unlocked_helps', JSON.stringify(unlockedIds));
+
+                alert("තහවුරු කිරීම සාර්ථකයි! දැන් ඔබට උදව් ඉල්ලන්නාගේ නම සහ දුරකථන අංකය දැකගත හැක.");
+                document.getElementById("donorVerifyForm").reset();
+                document.getElementById("locationStatus").style.display = "none";
+                closeModal("donorModal");
+                loadApprovedHelps();
+            } catch (err) {
+                alert("දෝෂයක් ඇති විය: " + err.message);
+            }
+            btn.disabled = false;
+            btn.innerText = "🔓 තොරතුරු තහවුරු කර සම්බන්ධ වන්න";
+        }
+
+        // ==========================================
+        // 5. ADMIN PANEL FUNCTIONS
+        // ==========================================
+        function openAdminPanel() {
+            const pass = prompt("Admin මුරපදය (Password) ඇතුළත් කරන්න:");
+            if (pass === ADMIN_PASS) {
+                openModal("adminModal");
+                loadAdminPending();
+                loadAdminDonorLogs();
+            } else if (pass !== null) {
+                alert("මුරපදය වැරදියි!");
+            }
+        }
+
+        function switchAdminTab(tab) {
+            const pSec = document.getElementById("adminPendingSection");
+            const lSec = document.getElementById("adminLogsSection");
+            const tPen = document.getElementById("tabPending");
+            const tLog = document.getElementById("tabLogs");
+
+            if (tab === 'pending') {
+                pSec.style.display = "block";
+                lSec.style.display = "none";
+                tPen.className = "tab-btn active-green";
+                tLog.className = "tab-btn";
+            } else {
+                pSec.style.display = "none";
+                lSec.style.display = "block";
+                tLog.className = "tab-btn active-blue";
+                tPen.className = "tab-btn";
+            }
+        }
+
+        async function loadAdminPending() {
+            const container = document.getElementById("adminPendingSection");
+            try {
+                const res = await fetch(`${FIRESTORE_URL}/help_requests`);
+                const data = await res.json();
+                const docs = (data.documents || []).map(parseFirestoreDoc).filter(i => i.status === "pending");
+
+                if (docs.length === 0) {
+                    container.innerHTML = `<p style="color:#6b7280; font-size:0.875rem;">අනුමැතිය සඳහා නව ඉල්ලීම් නොමැත.</p>`;
+                    return;
+                }
+
+                container.innerHTML = docs.map(d => `
+                    <div class="admin-item">
+                        <div style="font-size:0.75rem; font-weight:bold; color:#047857;">
+                            #${d.refCode} | ${d.isUrgent ? '<span style="color:#dc2626;">🚨 URGENT</span> | ' : ''}${d.category}
+                        </div>
+                        <div style="font-weight:bold; margin:4px 0;">${d.name} - ${d.phone} (${d.location})</div>
+                        <div style="font-size:0.85rem; color:#374151;">${d.description}</div>
+                        <div class="admin-actions">
+                            <button onclick="approveHelp('${d.id}')" class="btn-sm btn-approve">✅ Approve (පළ කරන්න)</button>
+                            <button onclick="deleteHelp('${d.id}')" class="btn-sm btn-delete">🗑️ Delete</button>
+                        </div>
+                    </div>
+                `).join("");
+            } catch (err) {
+                container.innerHTML = `<p style="color:#dc2626;">දෝෂයකි.</p>`;
+            }
+        }
+
+        async function approveHelp(id) {
+            await fetch(`${FIRESTORE_URL}/help_requests/${id}?updateMask.fieldPaths=status`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ fields: { status: { stringValue: "approved" } } })
+            });
+            alert("ඉල්ලීම අනුමත කරන ලදී!");
+            loadAdminPending();
+            loadApprovedHelps();
+        }
+
+        async function deleteHelp(id) {
+            if (confirm("මෙම ඉල්ලීම මකා දැමීමට විශ්වාසද?")) {
+                await fetch(`${FIRESTORE_URL}/help_requests/${id}`, { method: "DELETE" });
+                loadAdminPending();
+                loadApprovedHelps();
+            }
+        }
+
+        async function loadAdminDonorLogs() {
+            const container = document.getElementById("adminLogsSection");
+            try {
+                const res = await fetch(`${FIRESTORE_URL}/donor_logs`);
+                const data = await res.json();
+                const docs = (data.documents || []).map(doc => {
+                    const f = doc.fields || {};
+                    return {
+                        ref: f.helpRefCode?.stringValue || f.helpRequestId?.stringValue || "",
+                        name: f.donorName?.stringValue || "",
+                        phone: f.donorPhone?.stringValue || "",
+                        nic: f.nicImage?.stringValue || "",
+                        ip: f.ipAddress?.stringValue || "",
+                        gps: f.gpsLocation?.stringValue || "",
+                        map: f.mapLink?.stringValue || "",
+                        ts: Number(f.timestamp?.integerValue || 0)
+                    };
+                }).sort((a, b) => b.ts - a.ts);
+
+                if (docs.length === 0) {
+                    container.innerHTML = `<p style="color:#6b7280; font-size:0.875rem;">තවමත් උදව් කරන්නන්ගේ වාර්තා නොමැත.</p>`;
+                    return;
+                }
+
+                container.innerHTML = docs.map(d => `
+                    <div class="admin-item" style="background:#eff6ff;">
+                        <div class="log-grid">
+                            <div>
+                                <span style="background:#2563eb; color:#fff; font-size:0.7rem; padding:2px 8px; border-radius:4px; font-weight:bold;">ඉල්ලීමේ අංකය: #${d.ref}</span>
+                                <div style="font-weight:bold; margin-top:6px;">නම: ${d.name}</div>
+                                <div style="font-size:0.85rem;">දුරකථන: ${d.phone}</div>
+                                <div style="font-size:0.75rem; color:#4b5563; margin-top:4px;"><strong>IP:</strong> ${d.ip}</div>
+                                <div style="font-size:0.75rem; color:#4b5563;"><strong>GPS:</strong> ${d.gps}</div>
+                                ${d.map ? `<a href="${d.map}" target="_blank" style="display:inline-block; margin-top:4px; font-size:0.75rem; color:#1d4ed8; font-weight:bold;">🗺️ Google Map බලන්න</a>` : ''}
+                            </div>
+                            <div style="text-align:center;">
+                                <span style="font-size:0.7rem; font-weight:bold; color:#4b5563;">හැඳුනුම්පතේ ඡායාරූපය (NIC):</span>
+                                <img src="${d.nic}" alt="NIC" class="nic-preview">
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            } catch (err) {
+                container.innerHTML = `<p style="color:#dc2626;">වාර්තා ලබාගැනීමේ දෝෂයකි.</p>`;
+            }
+        }
+
+        // Modal Controls
+        function openModal(id) { document.getElementById(id).classList.add("active"); }
+        function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+        // Initialize
+        loadApprovedHelps();
+    </script>
+</body>
+</html>
