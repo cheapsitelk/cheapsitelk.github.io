@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://ranjikekirawa-cheapsite.github.io/cheapsitelk/sitemap.xml
+
+Sitemap: https://cheapsitelk.github.io/sitemap.xml
