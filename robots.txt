@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://cheapsitelk.netlify.app/sitemap.xml
+Sitemap: https://ranjikekirawa-cheapsite.github.io/cheapsitelk/sitemap.xml
