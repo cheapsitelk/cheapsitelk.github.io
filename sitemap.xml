@@ -1,43 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org">
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/art.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/books.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/creations.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/help.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/jobs.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/marriage.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://cheapsitelk.github.io/matrimony.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheapsitelk.github.io/music.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheapsitelk.github.io/services.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheapsitelk.github.io/software.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
+ 
