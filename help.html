@@ -21,29 +21,8 @@
 </head>
 <body class="text-gray-800">
 
-    <!-- Navbar -->
-    <nav class="bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
-                <i class="fas fa-hands-helping"></i> CheapSite<span class="text-yellow-300">.lk</span>
-            </a>
-            <div class="hidden md:flex space-x-4 text-sm font-semibold">
-                <a href="index.html" class="hover:text-yellow-300">මුල් පිටුව</a>
-                <a href="jobs.html" class="hover:text-yellow-300">රැකියා</a>
-                <a href="services.html" class="hover:text-yellow-300">සේවා</a>
-                <a href="marriage.html" class="hover:text-yellow-300">මංගල</a>
-                <a href="books.html" class="hover:text-yellow-300">පොත්</a>
-                <a href="software.html" class="hover:text-yellow-300">මෘදුකාංග</a>
-                <a href="help.html" class="bg-white text-emerald-700 px-3 py-1 rounded-full">උදව් (Help)</a>
-            </div>
-            <button onclick="openRequestModal()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-4 py-2 rounded-full text-sm shadow transition">
-                <i class="fas fa-plus-circle mr-1"></i> උදව්වක් ඉල්ලන්න
-            </button>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header class="bg-emerald-800 text-white py-8 px-4 text-center">
+    <!-- Page Intro & Action Section (Unique to Help Page) -->
+    <section class="bg-emerald-800 text-white py-8 px-4 text-center">
         <h1 class="text-3xl md:text-4xl font-bold mb-2">මානුෂීය උපකාර සහ පරිත්‍යාග සේවාව</h1>
         <p class="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base">
             උදව් ඉල්ලන්නන්ගේ පෞද්ගලිකත්වය සුරකිමින් (නම සහ දුරකථන අංකය සඟවා) සැබෑ පරිත්‍යාගශීලීන් සම්බන්ධ කරන ආරක්ෂිත සේවාවයි.
@@ -52,7 +31,15 @@
             <i class="fas fa-user-secret"></i>
             <span>නම හෝ අංකය ප්‍රසිද්ධ නොවේ (යොමු අංකය පමණි) | හදිසි ලේ සහ ශල්‍යකර්ම ඉල්ලීම් සඳහා ප්‍රමුඛතාවය</span>
         </div>
-    </header>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <button onclick="openRequestModal()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-6 py-2.5 rounded-full text-sm shadow-lg transition flex items-center gap-2">
+                <i class="fas fa-plus-circle"></i> නව උදව් ඉල්ලීමක් ඉදිරිපත් කරන්න
+            </button>
+            <button onclick="openAdminPanel()" class="bg-gray-900/80 hover:bg-gray-900 text-white font-bold px-5 py-2.5 rounded-full text-sm border border-emerald-500 shadow transition flex items-center gap-2">
+                <i class="fas fa-lock text-yellow-400"></i> Help Admin
+            </button>
+        </div>
+    </section>
 
     <!-- Main Content: Approved Help Requests -->
     <main class="max-w-7xl mx-auto px-4 py-8">
@@ -193,17 +180,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 py-8 mt-16 text-center text-sm">
-        <p>&copy; 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි.</p>
-        <button onclick="openAdminPanel()" class="mt-3 text-xs text-gray-600 hover:text-gray-400 underline">
-            <i class="fas fa-lock mr-1"></i> Admin Control Panel
-        </button>
-    </footer>
-
-    <!-- Global AI Assistant + IP Auto Language + Live Counter -->
-    <script src="cheapsite-global.js"></script>
 
     <script>
         // 1. FIREBASE CONFIGURATION
@@ -559,6 +535,6 @@
         // Start App
         loadApprovedHelps();
     </script>
+    <script src="cheapsite-global.js"></script>
 </body>
-<script src="cheapsite-global.js"></script>
 </html>
