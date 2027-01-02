@@ -7,19 +7,6 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
         body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
-        
-        .top-header {
-            background-color: #0b4db8;
-            color: white;
-            padding: 12px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .logo-area { font-size: 1.6rem; font-weight: 800; color: white; text-decoration: none; }
-        .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
         .btn {
             padding: 9px 15px;
@@ -39,26 +26,6 @@
         .btn-blue { background: #0b4db8; color: white; }
         .btn-whatsapp { background: #22c55e; color: white; }
         .btn-red { background: #dc2626; color: white; padding: 5px 10px; font-size: 0.8rem; }
-
-        .nav-bar {
-            background: white;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 10px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-        }
-        .nav-item {
-            padding: 6px 12px;
-            border-radius: 6px;
-            text-decoration: none;
-            color: #334155;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid #e2e8f0;
-        }
-        .nav-item.active { background: #f59e0b; color: #1e293b; border-color: #d97706; }
 
         .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
 
@@ -251,37 +218,17 @@
             margin-top: auto;
         }
         .price-tag { font-size: 1.15rem; font-weight: 800; color: #15803d; }
-
-        footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 15px; font-size: 0.85rem; margin-top: 30px; }
-        footer a { color: #93c5fd; text-decoration: none; margin: 0 8px; }
     </style>
 </head>
 <body id="top">
 
-<header class="top-header">
-    <a href="index.html" class="logo-area">CheapSite.lk</a>
-    <div class="top-actions">
-        <a href="#customArtBox" class="btn btn-green">🎨 නිර්මාණ පැකේජ් (රු. 300 සිට)</a>
-        <a href="#sellArtBox" class="btn btn-yellow">➕ නිර්මාණයක් විකිණීමට දමන්න (10% කොමිස්)</a>
-        <a href="#adminBox" class="btn btn-dark">🔒 Admin</a>
-    </div>
-</header>
-
-<nav class="nav-bar">
-    <a href="index.html" class="nav-item">🏠 ප්‍රධාන පිටුව</a>
-    <a href="software.html" class="nav-item">💻 මෘදුකාංග (Software)</a>
-    <a href="music.html" class="nav-item">🎵 ගීත හා සංගීතය</a>
-    <a href="books.html" class="nav-item">📚 පොත්පත් (Books)</a>
-    <a href="art.html" class="nav-item active">🎨 නිර්මාණ (Art/Media)</a>
-    <a href="marriage.html" class="nav-item">💍 මංගල යෝජනා</a>
-    <a href="jobs.html" class="nav-item">💼 රැකියා (Jobs)</a>
-    <a href="help.html" class="nav-item">🛠️ උදව් උපකාර (Free)</a>
-</nav>
-
 <div class="container">
 
     <div class="hero-card">
-        <h1>🎨 CheapSite නිර්මාණ සහ මාධ්‍ය අලෙවිය (Art & Media)</h1>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <h1>🎨 CheapSite නිර්මාණ සහ මාධ්‍ය අලෙවිය (Art & Media)</h1>
+            <span id="fbArtStatus" style="font-size:0.78rem; background:rgba(255,255,255,0.18); padding:3px 10px; border-radius:12px;">🔄 සම්බන්ධ වෙමින්...</span>
+        </div>
         <p>පොඩි Photo Edit එකක සිට වෘත්තීය Logo සහ Video නිර්මාණ දක්වා ඔබට ගැළපෙන <strong>පැකේජය (රු. 300 සිට)</strong> තෝරාගන්න. ඔබේ නිර්මාණ මෙහි <strong>10% කොමිස්</strong> පදනම මත අලෙවි කර 90% ක ආදායමක් ඔබේ අතටම ලබා ගන්න.</p>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a href="#customArtBox" class="btn btn-green">📦 නිර්මාණ පැකේජ් බලන්න (රු. 300 සිට)</a>
@@ -289,42 +236,7 @@
         </div>
     </div>
 
-    <!-- BOX 1: ADMIN SETTINGS -->
-    <div class="panel-box" id="adminBox">
-        <h3>
-            <span>🛠️ Admin ගෙවීම් සහ WhatsApp සැකසුම්</span>
-            <a href="#top" class="btn btn-red">✖ වසන්න</a>
-        </h3>
-        <div class="form-grid">
-            <div class="form-group">
-                <label>Admin WhatsApp අංකය</label>
-                <input type="text" id="cfgWhatsapp" value="94700000000" oninput="updateLiveLinks()">
-            </div>
-            <div class="form-group">
-                <label>බැංකුව (Bank Name)</label>
-                <input type="text" id="cfgBank" value="Bank of Ceylon (BOC)">
-            </div>
-            <div class="form-group">
-                <label>ගිණුම් හිමියා (Account Name)</label>
-                <input type="text" id="cfgAccName" value="R. B. Wijesinghe">
-            </div>
-            <div class="form-group">
-                <label>ගිණුම් අංකය (Account Number)</label>
-                <input type="text" id="cfgAccNo" value="0085432190">
-            </div>
-            <div class="form-group">
-                <label>ශාඛාව (Branch)</label>
-                <input type="text" id="cfgBranch" value="Anuradhapura">
-            </div>
-            <div class="form-group">
-                <label>PayHere / Card Payment Link</label>
-                <input type="url" id="cfgCardUrl" placeholder="https://payhere.lk/..." oninput="updateLiveLinks()">
-            </div>
-        </div>
-        <a href="#top" class="btn btn-blue" onclick="saveAdminSettings()">💾 සැකසුම් සුරකින්න</a>
-    </div>
-
-    <!-- BOX 2: PACKAGE-BASED CUSTOM ART ORDER SERVICE -->
+    <!-- BOX 1: PACKAGE-BASED CUSTOM ART ORDER SERVICE -->
     <div class="panel-box" id="customArtBox">
         <h3>
             <span>📦 නිර්මාණ පැකේජ් තෝරාගැනීම (Custom Design Packages)</span>
@@ -381,12 +293,12 @@
             <label>නිර්මාණය විය යුතු ආකාරය පිළිබඳ විස්තරය *</label>
             <textarea id="custDesc" rows="3" placeholder="ඔබට අවශ්‍ය වර්ණ, වචන හෝ විශේෂ අදහස් මෙතැන ලියන්න..." oninput="updateLiveLinks()"></textarea>
         </div>
-        <a id="waCustomArtLink" href="https://wa.me/94700000000" target="_blank" class="btn btn-whatsapp">
+        <a id="waCustomArtLink" href="https://wa.me/94776216546" target="_blank" class="btn btn-whatsapp">
             💬 තෝරාගත් පැකේජය WhatsApp හරහා ඇණවුම් කරන්න
         </a>
     </div>
 
-    <!-- BOX 3: SELL ART / MEDIA (WITH 10% LIVE COMMISSION CALCULATOR) -->
+    <!-- BOX 2: SELL ART / MEDIA (WITH 10% LIVE COMMISSION CALCULATOR) -->
     <div class="panel-box" id="sellArtBox">
         <h3>
             <span>🚀 ඔබේ නිර්මාණයක් විකිණීමට දමන්න (10% කොමිස්)</span>
@@ -450,13 +362,13 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a href="#top" class="btn btn-yellow" onclick="publishNewArt()">🚀 පිටුවට පළ කරන්න</a>
-            <a id="waSellArtLink" href="https://wa.me/94700000000" target="_blank" class="btn btn-whatsapp">
+            <a id="waSellArtLink" href="https://wa.me/94776216546" target="_blank" class="btn btn-whatsapp">
                 💬 නිර්මාණ ගොනුව (File/Photo) WhatsApp හරහා Admin ට එවන්න
             </a>
         </div>
     </div>
 
-    <!-- BOX 4: CHECKOUT / BUY ART -->
+    <!-- BOX 3: CHECKOUT / BUY ART -->
     <div class="panel-box" id="checkoutBox">
         <h3>
             <span>💳 නිර්මාණය මිලදී ගැනීම (Checkout)</span>
@@ -492,7 +404,7 @@
                     <input type="text" id="bankRef" placeholder="උදා: TXN-854210" oninput="updateLiveLinks()">
                 </div>
             </div>
-            <a id="waBankLink" href="https://wa.me/94700000000" target="_blank" class="btn btn-whatsapp">
+            <a id="waBankLink" href="https://wa.me/94776216546" target="_blank" class="btn btn-whatsapp">
                 ✅ ගෙවීම් රිසිට්පත WhatsApp කර නිර්මාණය ලබා ගන්න
             </a>
         </div>
@@ -520,7 +432,7 @@
                     <input type="password" id="cCvv" maxlength="4" placeholder="123">
                 </div>
             </div>
-            <a id="waCardLink" href="https://wa.me/94700000000" target="_blank" class="btn btn-green">
+            <a id="waCardLink" href="https://wa.me/94776216546" target="_blank" class="btn btn-green">
                 🔒 කාඩ්පතින් ගෙවා සම්පූර්ණ ගොනුව ලබා ගන්න
             </a>
         </div>
@@ -546,18 +458,37 @@
 
 </div>
 
-<footer>
-    <a href="#">Terms & Conditions</a> |
-    <a href="#">Privacy Policy</a> |
-    <a href="#">Refund Policy</a>
-    <p style="margin-top:8px; font-size:0.78rem; color:#94a3b8;">© 2026 CheapSite.lk - All Rights Reserved.</p>
-</footer>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, doc, getDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+        authDomain: "wijesingheapp.firebaseapp.com",
+        projectId: "wijesingheapp",
+        storageBucket: "wijesingheapp.appspot.com",
+        messagingSenderId: "1053960437218",
+        appId: "1:1053960437218:web:3d8f9a7c2b1e4a5f6c7d8e"
+    };
+
+    let db = null;
+    let useFirebase = false;
+    const statusEl = document.getElementById("fbArtStatus");
+
+    try {
+        const artApp = initializeApp(firebaseConfig, "artAppInstance");
+        db = getFirestore(artApp);
+        useFirebase = true;
+        if (statusEl) statusEl.innerText = "🟢 Live";
+    } catch (e) {
+        console.error("Art Firebase Error:", e);
+        if (statusEl) statusEl.innerText = "🟡 Local";
+    }
+
     var selectedArt = { code: "A-1001", title: "සිංහල අවුරුදු සහ ව්‍යාපාරික පෝස්ටර් පැකේජය", price: 1500 };
 
     var config = {
-        whatsapp: "94700000000",
+        whatsapp: "94776216546",
         bank: "Bank of Ceylon (BOC)",
         accName: "R. B. Wijesinghe",
         accNo: "0085432190",
@@ -565,7 +496,7 @@
         cardUrl: ""
     };
 
-    var artList = [
+    const defaultArts = [
         {
             code: "A-1001",
             title: "සිංහල අවුරුදු සහ ව්‍යාපාරික පෝස්ටර් පැකේජය",
@@ -598,30 +529,51 @@
         }
     ];
 
+    var artList = [...defaultArts];
+
     try {
         var savedCfg = localStorage.getItem("cs_music_cfg");
-        if (savedCfg) config = JSON.parse(savedCfg);
+        if (savedCfg) config = { ...config, ...JSON.parse(savedCfg) };
         var savedArt = localStorage.getItem("cs_art_list");
         if (savedArt) artList = JSON.parse(savedArt);
     } catch (e) {}
 
-    function saveAllData() {
+    async function loadGlobalSettings() {
+        if (!useFirebase) return;
         try {
-            localStorage.setItem("cs_music_cfg", JSON.stringify(config));
-            localStorage.setItem("cs_art_list", JSON.stringify(artList));
+            const snap = await getDoc(doc(db, "settings", "global_config"));
+            if (snap.exists()) {
+                const data = snap.data();
+                if (data.whatsapp) config.whatsapp = data.whatsapp;
+                if (data.bankName) config.bank = data.bankName;
+                if (data.accountName) config.accName = data.accountName;
+                if (data.accountNumber) config.accNo = data.accountNumber;
+                if (data.branch) config.branch = data.branch;
+                if (data.payhereMerchantId) config.cardUrl = data.payhereMerchantId;
+                window.updateLiveLinks();
+            }
         } catch (e) {}
     }
 
-    function loadAdminInputs() {
-        document.getElementById("cfgWhatsapp").value = config.whatsapp || "94700000000";
-        document.getElementById("cfgBank").value = config.bank || "Bank of Ceylon (BOC)";
-        document.getElementById("cfgAccName").value = config.accName || "R. B. Wijesinghe";
-        document.getElementById("cfgAccNo").value = config.accNo || "0085432190";
-        document.getElementById("cfgBranch").value = config.branch || "Anuradhapura";
-        document.getElementById("cfgCardUrl").value = config.cardUrl || "";
+    function listenToArts() {
+        if (!useFirebase) {
+            window.renderArts();
+            return;
+        }
+        const q = query(collection(db, "arts"), orderBy("createdAt", "desc"));
+        onSnapshot(q, (snapshot) => {
+            const live = [];
+            snapshot.forEach((d) => {
+                live.push({ id: d.id, ...d.data() });
+            });
+            artList = live.length > 0 ? live : defaultArts;
+            window.renderArts();
+        }, () => {
+            window.renderArts();
+        });
     }
 
-    function selectPackage(pkgName, price, cardId) {
+    window.selectPackage = function(pkgName, price, cardId) {
         var cards = document.querySelectorAll(".pkg-card");
         for (var i = 0; i < cards.length; i++) {
             cards[i].classList.remove("selected");
@@ -636,10 +588,10 @@
             }
         }
         document.getElementById("custBudget").value = price;
-        updateLiveLinks();
-    }
+        window.updateLiveLinks();
+    };
 
-    function onPackageDropdownChange() {
+    window.onPackageDropdownChange = function() {
         var sel = document.getElementById("custType");
         var opt = sel.options[sel.selectedIndex];
         var price = opt.getAttribute("data-price") || 300;
@@ -652,8 +604,8 @@
         var targetCard = document.getElementById("pkgCard" + (sel.selectedIndex + 1));
         if (targetCard) targetCard.classList.add("selected");
 
-        updateLiveLinks();
-    }
+        window.updateLiveLinks();
+    };
 
     function updateCommissionPreview() {
         var price = parseFloat(document.getElementById("newArtPrice").value) || 0;
@@ -667,19 +619,32 @@
         return { price: price, comm: comm, net: net };
     }
 
-    function updateLiveLinks() {
-        var wa = (document.getElementById("cfgWhatsapp").value.trim() || config.whatsapp);
+    window.updateLiveLinks = function() {
+        var wa = config.whatsapp || "94776216546";
         var calc = updateCommissionPreview();
 
         // 1. Bank WhatsApp Link
         var buyer = document.getElementById("buyerName").value.trim() || "පාරිභෝගිකයා";
         var ref = document.getElementById("bankRef").value.trim() || "රිසිට්පත අමුණා ඇත";
-        var bankMsg = "✅ *CheapSite.lk - නිර්මාණයක් මිලදී ගැනීම (බැංකු ගෙවීම)*\n\n🎨 නිර්මාණය: " + selectedArt.code + " - " + selectedArt.title + "\n💰 මුදල: රු. " + selectedArt.price + "\n👤 ගැනුම්කරු: " + buyer + "\n🧾 Ref No: " + ref + "\n\nකරුණාකර සම්පූර්ණ නිර්මාණ ගොනුව (File/Link) එවන්න.";
+        var bankMsg = "✅ *CheapSite.lk - නිර්මාණයක් මිලදී ගැනීම (බැංකු ගෙවීම)*
+
+🎨 නිර්මාණය: " + selectedArt.code + " - " + selectedArt.title + "
+💰 මුදල: රු. " + selectedArt.price + "
+👤 ගැනුම්කරු: " + buyer + "
+🧾 Ref No: " + ref + "
+
+කරුණාකර සම්පූර්ණ නිර්මාණ ගොනුව (File/Link) එවන්න.";
         document.getElementById("waBankLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(bankMsg);
 
         // 2. Card WhatsApp Link
         var holder = document.getElementById("cName").value.trim() || "පාරිභෝගිකයා";
-        var cardMsg = "💳 *CheapSite.lk - නිර්මාණයක් මිලදී ගැනීම (කාඩ්පත් ගෙවීම)*\n\n🎨 නිර්මාණය: " + selectedArt.code + " - " + selectedArt.title + "\n💰 මුදල: රු. " + selectedArt.price + "\n👤 නම: " + holder + "\n\nකරුණාකර සම්පූර්ණ නිර්මාණ ගොනුව (File/Link) එවන්න.";
+        var cardMsg = "💳 *CheapSite.lk - නිර්මාණයක් මිලදී ගැනීම (කාඩ්පත් ගෙවීම)*
+
+🎨 නිර්මාණය: " + selectedArt.code + " - " + selectedArt.title + "
+💰 මුදල: රු. " + selectedArt.price + "
+👤 නම: " + holder + "
+
+කරුණාකර සම්පූර්ණ නිර්මාණ ගොනුව (File/Link) එවන්න.";
         document.getElementById("waCardLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(cardMsg);
 
         // 3. Custom Art Package Order Link
@@ -687,31 +652,33 @@
         var cType = document.getElementById("custType").value;
         var cBud = document.getElementById("custBudget").value || "300";
         var cDesc = document.getElementById("custDesc").value.trim() || "";
-        var custMsg = "📦 *CheapSite.lk - නිර්මාණ පැකේජ් ඇණවුම*\n\n👤 නම: " + cName + "\n🎨 පැකේජය: " + cType + "\n💰 ඇස්තමේන්තු මුදල: රු. " + cBud + "\n📝 විස්තරය:\n" + cDesc;
+        var custMsg = "📦 *CheapSite.lk - නිර්මාණ පැකේජ් ඇණවුම*
+
+👤 නම: " + cName + "
+🎨 පැකේජය: " + cType + "
+💰 ඇස්තමේන්තු මුදල: රු. " + cBud + "
+📝 විස්තරය:
+" + cDesc;
         document.getElementById("waCustomArtLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(custMsg);
 
-        // 4. Sell Art WhatsApp Link (with 10% commission breakdown)
+        // 4. Sell Art WhatsApp Link
         var nTitle = document.getElementById("newArtTitle").value.trim() || "නව නිර්මාණය";
         var nCreator = document.getElementById("newArtCreator").value.trim() || "නිර්මාණකරු";
         var nFormat = document.getElementById("newArtFormat").value.trim() || "Digital File";
         var nDesc = document.getElementById("newArtDesc").value.trim() || "";
-        var sellMsg = "🚀 *CheapSite.lk - නිර්මාණයක් විකිණීමට යොමු කිරීම (10% කොමිස් එකඟතාව)*\n\n🎨 නිර්මාණය: " + nTitle + "\n✍️ නිර්මාණකරු: " + nCreator + "\n📁 ගොනු වර්ගය: " + nFormat + "\n💰 විකුණුම් මිල: රු. " + calc.price + "\n📉 CheapSite කොමිස් (10%): රු. " + calc.comm + "\n💵 නිර්මාණකරුට ලැබෙන මුදල (90%): රු. " + calc.net + "\n📝 විස්තරය: " + nDesc;
+        var sellMsg = "🚀 *CheapSite.lk - නිර්මාණයක් විකිණීමට යොමු කිරීම (10% කොමිස් එකඟතාව)*
+
+🎨 නිර්මාණය: " + nTitle + "
+✍️ නිර්මාණකරු: " + nCreator + "
+📁 ගොනු වර්ගය: " + nFormat + "
+💰 විකුණුම් මිල: රු. " + calc.price + "
+📉 CheapSite කොමිස් (10%): රු. " + calc.comm + "
+💵 නිර්මාණකරුට ලැබෙන මුදල (90%): රු. " + calc.net + "
+📝 විස්තරය: " + nDesc;
         document.getElementById("waSellArtLink").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(sellMsg);
-    }
+    };
 
-    function saveAdminSettings() {
-        config.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "94700000000";
-        config.bank = document.getElementById("cfgBank").value.trim() || "Bank of Ceylon (BOC)";
-        config.accName = document.getElementById("cfgAccName").value.trim() || "R. B. Wijesinghe";
-        config.accNo = document.getElementById("cfgAccNo").value.trim() || "0085432190";
-        config.branch = document.getElementById("cfgBranch").value.trim() || "Anuradhapura";
-        config.cardUrl = document.getElementById("cfgCardUrl").value.trim();
-        saveAllData();
-        updateLiveLinks();
-        alert("Admin සැකසුම් සාර්ථකව සුරකින ලදී!");
-    }
-
-    function publishNewArt() {
+    window.publishNewArt = async function() {
         var title = document.getElementById("newArtTitle").value.trim();
         var creator = document.getElementById("newArtCreator").value.trim();
         var cat = document.getElementById("newArtCat").value;
@@ -727,16 +694,22 @@
 
         var comm = Math.round(price * 0.10);
         var net = price - comm;
-        var confirmMsg = "📢 කොමිස් දැනුම්දීම:\n\n" +
-            "• විකුණුම් මිල: රු. " + price + "\n" +
-            "• CheapSite කොමිස් (10%): රු. " + comm + "\n" +
-            "• ඔබට ලැබෙන ශුද්ධ මුදල (90%): රු. " + net + "\n\n" +
+        var confirmMsg = "📢 කොමිස් දැනුම්දීම:
+
+" +
+            "• විකුණුම් මිල: රු. " + price + "
+" +
+            "• CheapSite කොමිස් (10%): රු. " + comm + "
+" +
+            "• ඔබට ලැබෙන ශුද්ධ මුදල (90%): රු. " + net + "
+
+" +
             "මෙම 10% කොමිස් කොන්දේසියට එකඟව පළ කරන්නද?";
 
         if (!confirm(confirmMsg)) return;
 
         var code = "A-" + (1001 + artList.length);
-        artList.unshift({
+        var artData = {
             code: code,
             title: title,
             creator: creator,
@@ -744,10 +717,21 @@
             format: format,
             price: price,
             img: img,
-            desc: desc
-        });
-        saveAllData();
-        renderArts();
+            desc: desc,
+            createdAt: Date.now()
+        };
+
+        if (useFirebase) {
+            try {
+                await addDoc(collection(db, "arts"), artData);
+            } catch (e) {
+                console.error("Error adding art:", e);
+            }
+        } else {
+            artList.unshift(artData);
+            localStorage.setItem("cs_art_list", JSON.stringify(artList));
+            window.renderArts();
+        }
 
         document.getElementById("newArtTitle").value = "";
         document.getElementById("newArtCreator").value = "";
@@ -755,9 +739,9 @@
         document.getElementById("newArtImg").value = "";
         document.getElementById("newArtDesc").value = "";
         alert("✅ ඔබේ නිර්මාණය පිටුවට සාර්ථකව පළ කරන ලදී! (අලෙවි වූ පසු 90% ඔබට හිමිවේ)");
-    }
+    };
 
-    function startCheckout(code) {
+    window.startCheckout = function(code) {
         for (var i = 0; i < artList.length; i++) {
             if (artList[i].code === code) {
                 selectedArt = artList[i];
@@ -777,14 +761,14 @@
             "<strong>🔢 ගිණුම් අංකය:</strong> <strong>" + config.accNo + "</strong><br>" +
             "<strong>📍 ශාඛාව:</strong> " + config.branch;
 
-        if (config.cardUrl) {
+        if (config.cardUrl && config.cardUrl.startsWith("http")) {
             document.getElementById("gatewayLinkDiv").style.display = "block";
             document.getElementById("gatewayAnchor").href = config.cardUrl;
         } else {
             document.getElementById("gatewayLinkDiv").style.display = "none";
         }
-        updateLiveLinks();
-    }
+        window.updateLiveLinks();
+    };
 
     function getCatBadge(cat) {
         if (cat === "digital") return { label: "🖼️ ඩිජිටල් ආට්", bg: "#ede9fe", color: "#5b21b6" };
@@ -793,7 +777,7 @@
         return { label: "🏺 අත්කම් නිර්මාණ", bg: "#fef3c7", color: "#92400e" };
     }
 
-    function renderArts() {
+    window.renderArts = function() {
         var q = document.getElementById("searchInput").value.toLowerCase().trim();
         var catF = document.getElementById("catFilter").value;
         var maxP = parseFloat(document.getElementById("maxPriceFilter").value);
@@ -822,7 +806,7 @@
             var a = filtered[i];
             var badge = getCatBadge(a.cat);
             var visualHtml = a.img
-                ? "<img src='" + a.img + "' alt='" + a.title + "' class='art-thumb' onerror=\"this.style.display='none'\">"
+                ? "<img src='" + a.img + "' alt='" + a.title + "' class='art-thumb' onerror="this.style.display='none'">"
                 : "<div class='art-placeholder'><div>" + badge.label + "</div><div style='font-size:0.78rem; font-weight:500; margin-top:4px;'>📁 " + a.format + "</div></div>";
 
             html += "<div class='art-card'>" +
@@ -841,18 +825,18 @@
                 "</div>" +
                 "<div class='card-footer'>" +
                     "<div class='price-tag'>රු. " + a.price + "</div>" +
-                    "<a href='#checkoutBox' class='btn btn-green' onclick=\"startCheckout('" + a.code + "')\">💳 මිලදී ගන්න</a>" +
+                    "<a href='#checkoutBox' class='btn btn-green' onclick="startCheckout('" + a.code + "')">💳 මිලදී ගන්න</a>" +
                 "</div>" +
             "</div>";
         }
         grid.innerHTML = html;
-    }
+    };
 
     // Initialize Page
-    loadAdminInputs();
-    updateLiveLinks();
-    renderArts();
+    loadGlobalSettings();
+    window.updateLiveLinks();
+    listenToArts();
 </script>
+<script type="module" src="cheapsite-global.js"></script>
 </body>
-<script src="cheapsite-global.js"></script>
 </html>
