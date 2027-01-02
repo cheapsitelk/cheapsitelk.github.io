@@ -8,21 +8,9 @@
 :root { --primary:#2563eb; --primary-dark:#1e40af; --accent:#f59e0b; --success:#10b981; --danger:#ef4444; --bg:#f8fafc; --card:#ffffff; --text:#1f2937; --muted:#6b7280; }
 * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Tahoma,sans-serif; }
 body { background:var(--bg); color:var(--text); line-height:1.5; }
-header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; padding:12px 4%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); gap:10px; }
-.logo { font-size:1.7rem; font-weight:800; cursor:pointer; }
-.logo span { color:var(--accent); }
-.nav-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-#google_translate_element { background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:6px; }
-.goog-te-gadget { color:white !important; font-size:0.8rem !important; }
-.goog-te-gadget select { background:white; color:var(--text); border:none; padding:3px 6px; border-radius:4px; font-weight:600; cursor:pointer; }
 .btn { border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; transition:0.2s; font-size:0.9rem; display:inline-flex; align-items:center; gap:5px; text-decoration:none; }
 .btn-post { background:var(--accent); color:#111827; }
 .btn-post:hover { background:#d97706; }
-.btn-admin { background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); }
-.main-nav { background:#1e293b; padding:8px 4%; display:flex; gap:8px; overflow-x:auto; white-space:nowrap; border-bottom:2px solid var(--accent); scrollbar-width:none; }
-.main-nav::-webkit-scrollbar { display:none; }
-.nav-item { color:#e2e8f0; text-decoration:none; padding:6px 14px; border-radius:20px; font-size:0.85rem; font-weight:700; background:rgba(255,255,255,0.08); transition:0.2s; display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
-.nav-item:hover, .nav-item.active { background:var(--accent); color:#111827; }
 .admin-bar { display:none; background:#111827; color:white; padding:10px 4%; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid var(--accent); }
 .admin-tabs { display:flex; gap:8px; flex-wrap:wrap; }
 .tab-btn { background:#374151; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem; }
@@ -64,39 +52,17 @@ header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); 
 .form-group label { display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px; color:#374151; }
 .form-group input, .form-group select, .form-group textarea { width:100%; padding:9px 11px; border:1px solid #d1d5db; border-radius:7px; font-size:0.9rem; }
 .pay-box { background:#eff6ff; border:1px solid #bfdbfe; padding:12px; border-radius:8px; margin-bottom:12px; font-size:0.85rem; color:#1e3a8a; }
-footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px; font-size:0.88rem; margin-top:40px; }
 @media (max-width:600px) { .form-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
-
-<header>
-    <div class="logo" onclick="window.location.href='index.html'">Cheap<span>Site</span>.lk</div>
-    <div class="nav-right">
-        <div id="google_translate_element"></div>
-        <button class="btn btn-post" onclick="openPostModal()">💼 රැකියා ඇබෑර්තුවක් දමන්න</button>
-        <button class="btn btn-admin" id="adminLoginBtn" onclick="openLoginModal()">🔒 Admin</button>
-    </div>
-</header>
-
-<nav class="main-nav">
-    <a href="index.html" class="nav-item">🏠 ප්‍රධාන පිටුව</a>
-    <a href="software.html" class="nav-item">💻 මෘදුකාංග</a>
-    <a href="music.html" class="nav-item">🎵 ගීත හා සංගීතය</a>
-    <a href="books.html" class="nav-item">📚 පොත්පත්</a>
-    <a href="art.html" class="nav-item">🎨 නිර්මාණ</a>
-    <a href="marriage.html" class="nav-item">💍 මංගල යෝජනා</a>
-    <a href="services.html" class="nav-item">🛠️ සේවා (Services)</a>
-    <a href="jobs.html" class="nav-item active">💼 රැකියා (Jobs)</a>
-    <a href="help.html" class="nav-item">🤝 උදව් උපකාර (Free)</a>
-</nav>
 
 <div class="admin-bar" id="adminBar">
     <div class="admin-tabs">
         <button class="tab-btn active" id="tabApproved" onclick="switchAdminTab('approved')">✅ අනුමත රැකියා</button>
         <button class="tab-btn" id="tabPending" onclick="switchAdminTab('pending')">⏳ අනුමැතියට ඇති රැකියා (<span id="pendingCount">0</span>)</button>
     </div>
-    <button class="btn" style="background:#ef4444; color:white; padding:6px 12px;" onclick="adminLogout()">Logout</button>
+    <span style="font-size:0.82rem; color:#fbbf24; font-weight:700;">🛡️ Admin Mode Active</span>
 </div>
 
 <div class="hero-banner">
@@ -217,31 +183,9 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
     </div>
 </div>
 
-<!-- Admin Login Modal -->
-<div class="modal" id="loginModal">
-    <div class="modal-box" style="max-width:380px;">
-        <div class="modal-header"><h3>🔒 Admin Login</h3><span class="close-modal" onclick="closeModal('loginModal')">&times;</span></div>
-        <form onsubmit="adminLogin(event)">
-            <div class="form-group"><label>Admin Email:</label><input type="email" id="adminEmail" required></div>
-            <div class="form-group"><label>Password:</label><input type="password" id="adminPassword" required></div>
-            <button type="submit" class="btn btn-post" style="width:100%; justify-content:center;">Login වන්න</button>
-        </form>
-    </div>
-</div>
-
-<footer>© 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි. | රැකියා ඇබෑර්තු අංශය</footer>
-
-<script>
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({ pageLanguage:'si', includedLanguages:'si,en,ta,hi,ar,zh-CN,ja,ko', layout:google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay:false }, 'google_translate_element');
-}
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
 <script type="module">
-import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
@@ -255,37 +199,24 @@ const firebaseConfig = {
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const auth = getAuth(app);
 
 let allJobs = [];
 let isAdmin = false;
 let currentAdminTab = 'approved';
 
 window.openPostModal = () => document.getElementById('postModal').style.display = 'flex';
-window.openLoginModal = () => document.getElementById('loginModal').style.display = 'flex';
 window.closeModal = (id) => document.getElementById(id).style.display = 'none';
 
-onAuthStateChanged(auth, (user) => {
-    isAdmin = !!user;
-    document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
-    document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
-    applyFilters();
-});
-
-window.adminLogin = async (e) => {
-    e.preventDefault();
-    try {
-        await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
-        closeModal('loginModal');
-    } catch (err) {
-        alert("Admin Login අසාර්ථකයි: " + err.message);
+function checkAdminStatus() {
+    const active = !!(window.csIsAdmin || localStorage.getItem('cs_admin_logged') === 'true');
+    if (active !== isAdmin) {
+        isAdmin = active;
+        document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
+        applyFilters();
     }
-};
-
-window.adminLogout = async () => {
-    await signOut(auth);
-    currentAdminTab = 'approved';
-};
+}
+window.addEventListener('csAdminChanged', checkAdminStatus);
+setInterval(checkAdminStatus, 1000);
 
 window.switchAdminTab = (tab) => {
     currentAdminTab = tab;
@@ -304,8 +235,8 @@ function compressImage(file) {
                 const canvas = document.createElement('canvas');
                 const maxW = 700;
                 const scale = maxW / img.width;
-                canvas.width = maxW;
-                canvas.height = img.height * scale;
+                canvas.width = img.width > maxW ? maxW : img.width;
+                canvas.height = img.width > maxW ? img.height * scale : img.height;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 resolve(canvas.toDataURL('image/jpeg', 0.7));
@@ -401,7 +332,7 @@ function renderGrid(list) {
     }
 
     grid.innerHTML = list.map(item => {
-        const cleanPhone = (item.phone || '').replace(/\D/g, '').replace(/^0/, '94');
+        const cleanPhone = (item.phone || '').replace(/\D/g, '').replace(/^0/, '94') || '94776216546';
         const waText = encodeURIComponent(`ආයුබෝවන්, CheapSite.lk හි පළ කර ඇති "${item.title}" (${item.refCode}) රැකියා ඇබෑර්තුව සඳහා අයදුම් කිරීමට කැමැත්තෙමි.`);
         const imgHtml = item.image ? `<div class="ad-img-wrap"><img class="ad-img" src="${item.image}" alt="Job"></div>` : '';
 
@@ -448,9 +379,9 @@ window.deleteItem = async (id) => {
     }
 };
 
+checkAdminStatus();
 loadJobs();
 </script>
-<script type="module" src="cheapsite-global.js"></script>
-</body>
 <script src="cheapsite-global.js"></script>
+</body>
 </html>
