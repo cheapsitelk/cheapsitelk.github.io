@@ -1,4 +1,4 @@
-// CheapSite.lk Global Script - Unified Navigation, Action Bar Restoration, Mobile Responsive, Live Counter, Language Switcher, Voice AI & Global Footer
+// CheapSite.lk Global Script - Unified Navigation, Action Bar, Live Counter, IP Language Switcher, Voice AI & Global Footer
 (function () {
   if (window.__CS_GLOBAL_LOADED__) return;
   window.__CS_GLOBAL_LOADED__ = true;
@@ -16,20 +16,17 @@
     measurementId: "G-Y5YP574NBY"
   };
 
-  // Remove any previously injected elements
-  document.querySelectorAll("#cs-unified-nav, #cs-action-bar, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window, #cs-unified-footer").forEach(el => el.remove());
+  document.querySelectorAll("#cs-unified-nav, #cs-page-actions, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window, #cs-unified-footer").forEach(el => el.remove());
 
-  // 1. Inject Google Font & Global Responsive CSS
   const style = document.createElement("style");
   style.textContent = `
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
 
     html, body {
-      max-width: 100%;
+      max-width: 100vw;
       overflow-x: hidden;
     }
 
-    /* Hide all old page navbars and top headers so ONLY the unified bar shows */
     body > nav:not(#cs-unified-nav),
     body > header:first-of-type:not(#cs-unified-nav),
     body > div > nav:not(#cs-unified-nav),
@@ -39,6 +36,16 @@
 
     #cs-unified-nav ~ #cs-unified-nav {
       display: none !important;
+    }
+
+    /* Fix input focus & modal z-index across all pages (including services.html) */
+    .modal, [id*="Modal"], [id*="modal"] {
+      z-index: 10050 !important;
+    }
+    input, textarea, select {
+      pointer-events: auto !important;
+      user-select: text !important;
+      -webkit-user-select: text !important;
     }
 
     #cs-unified-nav {
@@ -57,11 +64,10 @@
       max-width: 1360px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      overflow-x: auto;
+      gap: 8px;
     }
 
     #cs-brand {
@@ -82,7 +88,7 @@
 
     #cs-nav-links {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       gap: 5px;
     }
@@ -119,42 +125,35 @@
       color: #a7f3d0;
     }
 
-    /* Restored Action Bar (Admin & Post Buttons) */
-    #cs-action-bar {
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+    /* Sub-bar for Restored Page Action & Admin Buttons */
+    #cs-page-actions {
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
       padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
       font-family: 'Noto Sans Sinhala', sans-serif;
     }
 
-    #cs-action-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
     .cs-act-btn {
-      border: none;
-      border-radius: 8px;
-      padding: 7px 14px;
+      padding: 6px 14px;
+      border-radius: 9999px;
       font-size: 13px;
       font-weight: 700;
+      border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
-      font-family: 'Noto Sans Sinhala', sans-serif;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      transition: transform 0.15s;
     }
 
     .cs-act-btn:hover {
       transform: translateY(-1px);
-      filter: brightness(1.05);
     }
 
     .cs-act-primary {
@@ -162,10 +161,15 @@
       color: #ffffff;
     }
 
+    .cs-act-gold {
+      background: #facc15;
+      color: #0f172a;
+    }
+
     .cs-act-admin {
       background: #1e293b;
       color: #f8fafc;
-      border: 1px solid #334155;
+      border: 1px solid #475569;
     }
 
     /* Unified Global Footer */
@@ -203,12 +207,12 @@
     /* Bottom Left: Live Viewer & Language Bar */
     #cs-bottom-left {
       position: fixed;
-      bottom: 14px;
-      left: 14px;
+      bottom: 12px;
+      left: 12px;
       z-index: 9995;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       font-family: 'Noto Sans Sinhala', sans-serif;
     }
 
@@ -217,11 +221,11 @@
       color: #f8fafc;
       border: 1px solid #334155;
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 5px 10px;
+      font-size: 11.5px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
@@ -244,7 +248,7 @@
       color: #e2e8f0;
       border: 1px solid #475569;
       border-radius: 6px;
-      padding: 3px 8px;
+      padding: 2px 7px;
       font-size: 11px;
       cursor: pointer;
       font-weight: 600;
@@ -260,22 +264,22 @@
     /* Bottom Right: Floating Voice AI Chatbot */
     #cs-ai-trigger {
       position: fixed;
-      bottom: 14px;
-      right: 14px;
+      bottom: 12px;
+      right: 12px;
       z-index: 9996;
       background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
       color: #ffffff;
       border: none;
       border-radius: 9999px;
-      padding: 11px 18px;
-      font-size: 13px;
+      padding: 10px 16px;
+      font-size: 12.5px;
       font-weight: 700;
       font-family: 'Noto Sans Sinhala', sans-serif;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(15, 118, 110, 0.45);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: transform 0.2s;
     }
 
@@ -285,11 +289,11 @@
 
     #cs-ai-window {
       position: fixed;
-      bottom: 70px;
-      right: 14px;
+      bottom: 66px;
+      right: 12px;
       width: 340px;
-      max-width: calc(100vw - 28px);
-      height: 440px;
+      max-width: calc(100vw - 24px);
+      height: 430px;
       background: #ffffff;
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
@@ -372,47 +376,23 @@
       font-size: 14px;
     }
 
-    /* Hide Google Translate Top Banner */
-    .goog-te-banner-frame.skiptranslate,
-    #goog-gt-tt {
-      display: none !important;
-    }
-    body {
-      top: 0px !important;
-    }
-
-    /* Mobile Responsive Fixes */
+    /* Mobile Responsive Rules */
     @media (max-width: 768px) {
       #cs-unified-nav {
         padding: 8px 10px;
       }
       #cs-nav-inner {
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 6px;
-        overflow-x: visible;
-      }
-      #cs-brand {
-        font-size: 1.2rem;
-        width: 100%;
-        justify-content: center;
-        margin-bottom: 2px;
       }
       #cs-nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
+        width: 100%;
         gap: 4px;
       }
       .cs-nav-btn {
         font-size: 0.72rem;
         padding: 4px 8px;
-      }
-      #cs-action-inner {
-        justify-content: center;
-      }
-      .cs-act-btn {
-        font-size: 12px;
-        padding: 6px 10px;
       }
       #cs-bottom-left {
         bottom: 8px;
@@ -422,10 +402,9 @@
       .cs-pill-box {
         padding: 4px 8px;
         font-size: 10px;
-        gap: 5px;
       }
       .cs-lang-btn {
-        padding: 2px 6px;
+        padding: 2px 5px;
         font-size: 10px;
       }
       #cs-ai-trigger {
@@ -434,9 +413,19 @@
         padding: 8px 12px;
         font-size: 11px;
       }
-      #cs-unified-footer {
-        padding-bottom: 100px;
+      table {
+        display: block;
+        overflow-x: auto;
+        max-width: 100%;
       }
+    }
+
+    .goog-te-banner-frame.skiptranslate,
+    #goog-gt-tt {
+      display: none !important;
+    }
+    body {
+      top: 0px !important;
     }
   `;
   document.head.appendChild(style);
@@ -474,124 +463,98 @@
   `;
   document.body.insertBefore(nav, document.body.firstChild);
 
-  // 2.2 Restore Hidden Admin & Action Buttons Automatically across ALL pages
-  function restoreActionButtonsAndFixPages() {
+  // 2.2 Restore Hidden Header Buttons & Fix Broken admin.html Links & Local Mode Badges
+  function fixPageElements() {
     const allUnified = document.querySelectorAll("#cs-unified-nav");
     for (let i = 1; i < allUnified.length; i++) {
       allUnified[i].remove();
     }
 
+    // Redirect any broken admin.html links/buttons to index.html
+    document.querySelectorAll("a[href*='admin.html'], button[onclick*='admin.html']").forEach(el => {
+      if (el.tagName === "A") {
+        el.href = "index.html";
+      } else {
+        el.setAttribute("onclick", "window.location.href='index.html'");
+      }
+    });
+
+    // Hide "Local Mode (Firebase Config දමන්න)" badge if present
+    document.querySelectorAll("span, div, badge, p").forEach(el => {
+      if (el.children.length === 0 && el.textContent && el.textContent.includes("Local Mode")) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+
+    // Clarify books.html button wording if present
+    if (rawPath === "books.html") {
+      document.querySelectorAll("button, a").forEach(btn => {
+        const txt = btn.textContent || "";
+        if (txt.includes("1,500") || txt.includes("1500")) {
+          btn.innerHTML = "🎨 E-Book / Cover Design සාදා ගැනීමට (අමතර සේවාව - Rs. 1,500)";
+        } else if (txt.includes("10%") && txt.includes("පොතක්")) {
+          btn.innerHTML = "✍️ ඔබේ පොත නොමිලේ පළ කර විකුණන්න (10% කොමිස්)";
+        }
+      });
+    }
+
+    // Extract important buttons from hidden headers (Post Ad, Help Request, Admin)
     const extractedButtons = [];
     const seenLabels = new Set();
 
     document.querySelectorAll("nav, header").forEach(el => {
       if (el.id !== "cs-unified-nav" && !el.closest("#cs-unified-nav")) {
-        el.querySelectorAll("button, a").forEach(btn => {
-          const txt = (btn.innerText || "").trim();
-          const onclickAttr = btn.getAttribute("onclick") || "";
-          const isImportant =
-            txt.includes("Admin") ||
-            txt.includes("පරිපාලක") ||
-            txt.includes("දමන්න") ||
-            txt.includes("පළ කරන්න") ||
-            txt.includes("ඉල්ලීම") ||
-            txt.includes("විකුණන්න") ||
-            onclickAttr.toLowerCase().includes("admin") ||
-            onclickAttr.toLowerCase().includes("modal") ||
-            onclickAttr.toLowerCase().includes("post") ||
-            onclickAttr.toLowerCase().includes("request");
-
-          if (isImportant && txt.length > 1 && !seenLabels.has(txt)) {
-            seenLabels.add(txt);
-            extractedButtons.push({
-              text: txt,
-              isAdmin: txt.includes("Admin") || txt.includes("පරිපාලක") || onclickAttr.toLowerCase().includes("admin"),
-              originalBtn: btn
-            });
-          }
-        });
-
         if (el.offsetTop < 250 && el.offsetHeight < 180) {
+          el.querySelectorAll("button, a").forEach(btn => {
+            const label = (btn.textContent || "").trim();
+            const onclickAttr = btn.getAttribute("onclick") || "";
+            const isAction = label.includes("Admin") || label.includes("ඇඩ්මින්") ||
+                             label.includes("දැන්වීමක්") || label.includes("උදව්") ||
+                             label.includes("ඇබෑර්තු") || label.includes("Login") ||
+                             onclickAttr.includes("Modal") || onclickAttr.includes("Admin");
+            if (isAction && label && !seenLabels.has(label) && !label.includes("CheapSite")) {
+              seenLabels.add(label);
+              extractedButtons.push({ label, onclickAttr, href: btn.getAttribute("href"), origEl: btn });
+            }
+          });
           el.style.setProperty("display", "none", "important");
         }
       }
     });
 
-    // Direct bindings for help.html
+    // Special fallback for help.html if buttons weren't inside a top header
     if (rawPath === "help.html") {
-      if (!seenLabels.has("+ නව උදව් ඉල්ලීමක් ඉදිරිපත් කරන්න")) {
-        extractedButtons.unshift({
-          text: "+ නව උදව් ඉල්ලීමක් ඉදිරිපත් කරන්න",
-          isAdmin: false,
-          customClick: () => {
-            if (typeof window.openRequestModal === "function") {
-              window.openRequestModal();
-            } else {
-              const m = document.getElementById("requestModal");
-              if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
-            }
-          }
-        });
+      if (!Array.from(seenLabels).some(l => l.includes("උදව්"))) {
+        extractedButtons.unshift({ label: "➕ නව උදව් ඉල්ලීමක් ඉදිරිපත් කරන්න", fn: "openRequestModal" });
       }
       if (!Array.from(seenLabels).some(l => l.includes("Admin"))) {
-        extractedButtons.push({
-          text: "🔒 Help Admin",
-          isAdmin: true,
-          customClick: () => {
-            if (typeof window.openAdminPanel === "function") {
-              window.openAdminPanel();
-            }
-          }
-        });
+        extractedButtons.push({ label: "🔒 Help Admin", fn: "openAdminPanel" });
       }
     }
 
-    // Build Action Bar if any Admin or Post buttons were found
-    if (extractedButtons.length > 0 && !document.getElementById("cs-action-bar")) {
+    if (extractedButtons.length > 0 && !document.getElementById("cs-page-actions")) {
       const actionBar = document.createElement("div");
-      actionBar.id = "cs-action-bar";
-      const inner = document.createElement("div");
-      inner.id = "cs-action-inner";
-
+      actionBar.id = "cs-page-actions";
       extractedButtons.forEach(item => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = `cs-act-btn ${item.isAdmin ? "cs-act-admin" : "cs-act-primary"}`;
-        b.innerText = item.text;
+        const isAdminBtn = item.label.includes("Admin") || item.label.includes("ඇඩ්මින්");
+        b.className = `cs-act-btn ${isAdminBtn ? "cs-act-admin" : "cs-act-gold"}`;
+        b.textContent = item.label;
         b.onclick = () => {
-          if (item.customClick) {
-            item.customClick();
-          } else if (item.originalBtn) {
-            item.originalBtn.click();
+          if (item.fn && typeof window[item.fn] === "function") {
+            window[item.fn]();
+          } else if (item.origEl) {
+            item.origEl.click();
+          } else if (item.href && item.href !== "#") {
+            window.location.href = item.href;
           }
         };
-        inner.appendChild(b);
+        actionBar.appendChild(b);
       });
-
-      actionBar.appendChild(inner);
       nav.insertAdjacentElement("afterend", actionBar);
     }
 
-    // Hide "Local Mode (Firebase Config දමන්න)" badge on services.html & marriage.html
-    document.querySelectorAll("span, div, p, badge").forEach(el => {
-      if (el.children.length === 0 && el.innerText && el.innerText.includes("Local Mode")) {
-        el.style.setProperty("display", "none", "important");
-      }
-    });
-
-    // Clarify books.html button labels
-    if (rawPath === "books.html") {
-      document.querySelectorAll("button, a").forEach(el => {
-        const t = (el.innerText || "").trim();
-        if (t.includes("අත්පිටපත E-Book / PDF කරගන්න")) {
-          el.innerText = "🎨 E-Book / Cover Design සාදා ගැනීමට (අමතර සේවාව - Rs. 1,500)";
-        } else if (t.includes("පොතක් විකුණන්න")) {
-          el.innerText = "✍️ ඔබේ පොත නොමිලේ පළ කර විකුණන්න (10% කොමිස්)";
-        }
-      });
-    }
-
-    // Hide old static footers so only our unified footer displays
+    // Hide old static footers
     document.querySelectorAll("footer").forEach(el => {
       if (el.id !== "cs-unified-footer") {
         el.style.setProperty("display", "none", "important");
@@ -599,9 +562,8 @@
     });
   }
 
-  restoreActionButtonsAndFixPages();
-  window.addEventListener("DOMContentLoaded", restoreActionButtonsAndFixPages);
-  setTimeout(restoreActionButtonsAndFixPages, 600);
+  fixPageElements();
+  window.addEventListener("DOMContentLoaded", fixPageElements);
 
   // 2.5 Build Unified Global Footer
   const footer = document.createElement("footer");
@@ -619,7 +581,7 @@
   `;
   document.body.appendChild(footer);
 
-  // 3. Build Bottom-Left Live Counter & IP Country Language Switcher
+  // 3. Bottom-Left Live Counter & Language Switcher
   const bottomLeft = document.createElement("div");
   bottomLeft.id = "cs-bottom-left";
   bottomLeft.innerHTML = `
