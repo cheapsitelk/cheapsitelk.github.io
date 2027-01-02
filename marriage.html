@@ -262,7 +262,7 @@
 
 </div>
 
-<!-- LOGIN MODAL -->
+<!-- LOGIN MODAL (Keyboard Shortcut Safe & Clean Focus) -->
 <div class="modal" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')">
     <div class="modal-content" onclick="event.stopPropagation()">
         <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
@@ -284,7 +284,10 @@
 
             <div class="form-group" id="adminLoginBox" style="display: none;">
                 <label>Admin මුරපදය (Password):</label>
-                <input type="password" id="adminPassInput" placeholder="Admin මුරපදය ඇතුළත් කරන්න" autocomplete="new-password">
+                <div style="display:flex; gap:6px;">
+                    <input type="password" id="adminPassInput" placeholder="Admin මුරපදය ඇතුළත් කරන්න" autocomplete="new-password">
+                    <button type="button" class="btn btn-outline" style="padding:0 12px;" onclick="const p=document.getElementById('adminPassInput'); p.type=p.type==='password'?'text':'password';">👁️</button>
+                </div>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;">Login වන්න</button>
@@ -292,7 +295,7 @@
     </div>
 </div>
 
-<!-- Firebase Modular SDK (Isolated Named App to avoid conflict with cheapsite-global.js) -->
+<!-- Firebase Modular SDK (Isolated Named App) -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -325,6 +328,14 @@
         statusBadge.style.background = "#ffebee";
         statusBadge.style.color = "#c62828";
     }
+
+    // Protect all input/textarea fields from global keyboard shortcuts (like 'A' key interceptors in cheapsite-global.js)
+    document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+            e.stopPropagation();
+        }
+    }, true);
 
     const nakathList = [
         "අස්විද", "බෙරණ", "කැති", "රෙහෙන", "මුවසිරස", "අද", "පුනාවස", "පුෂ", "අස්ලිස",
@@ -651,7 +662,7 @@
                 alert("❌ වැරදි Secret Code එකකි හෝ ඔබේ ගිණුම තවම අනුමත කර නැත!");
             }
         } else {
-            const pass = document.getElementById('adminPassInput').value;
+            const pass = document.getElementById('adminPassInput').value.trim();
             if (pass === 'Anuradhapura2027') {
                 currentUserRole = 'admin';
                 sessionStorage.setItem('marriage_role', 'admin');
