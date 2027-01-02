@@ -17,16 +17,8 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
         
-        /* Header & Nav */
-        header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
-        .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .logo { font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
-        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; padding: 5px 10px; border-radius: 5px; transition: 0.3s; }
-        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.2); }
-        
         /* Controls Bar */
-        .controls-bar { background: #fff; padding: 10px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; max-width: 1200px; margin: 10px auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .controls-bar { background: #fff; padding: 10px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; max-width: 1200px; margin: 15px auto 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
         .btn { padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s; font-size: 0.9rem; }
         .btn-primary { background: var(--primary); color: white; }
         .btn-primary:hover { background: var(--primary-dark); }
@@ -92,37 +84,23 @@
 </head>
 <body>
 
-<header>
-    <div class="nav-container">
-        <a href="index.html" class="logo">💍 CheapSite.lk - මංගල යෝජනා</a>
-        <div class="nav-links">
-            <a href="index.html">මුල් පිටුව</a>
-            <a href="software.html">Software</a>
-            <a href="music.html">සිංදු</a>
-            <a href="books.html">පොත්</a>
-            <a href="creations.html">නිර්මාණ</a>
-            <a href="marriage.html" class="active">මංගල යෝජනා</a>
-        </div>
-    </div>
-</header>
-
 <div class="controls-bar">
     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
         <span id="userStatusText" style="font-weight: bold; color: var(--primary);">🔒 අමුත්තෙක් (Guest Mode) - ඡායාරූප බොඳ කර ඇත</span>
         <span id="firebaseStatus" class="db-badge">🔄 Firebase සම්බන්ධ වෙමින්...</span>
     </div>
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="btn btn-outline" onclick="toggleCurrency()" id="currencyBtn">💱 මුදල් ඒකකය: LKR (රු.)</button>
-        <button class="btn btn-primary" onclick="openModal('loginModal')" id="loginBtn">🔑 Member / Admin Login</button>
-        <button class="btn btn-danger" onclick="logout()" id="logoutBtn" style="display:none;">🚪 Logout</button>
+        <button type="button" class="btn btn-outline" onclick="toggleCurrency()" id="currencyBtn">💱 මුදල් ඒකකය: LKR (රු.)</button>
+        <button type="button" class="btn btn-primary" onclick="openModal('loginModal')" id="loginBtn">🔑 Member / Admin Login</button>
+        <button type="button" class="btn btn-danger" onclick="logout()" id="logoutBtn" style="display:none;">🚪 Logout</button>
     </div>
 </div>
 
 <div class="tabs">
-    <button class="tab-btn active" id="tab-proposals" onclick="switchTab('proposals', this)">👩‍❤️‍👨 මංගල යෝජනා බලන්න</button>
-    <button class="tab-btn" id="tab-register" onclick="switchTab('register', this)">📝 අලුතින් ලියාපදිංචි වන්න (<span class="price-tag">රු. 2,000</span>)</button>
-    <button class="tab-btn" id="tab-porondam" onclick="switchTab('porondam', this)">🔮 20 පොරොන්දම් පරීක්ෂකය (නොමිලේ)</button>
-    <button class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none; border-color:#2e7d32; color:#2e7d32;">⚙️ Admin Panel</button>
+    <button type="button" class="tab-btn active" id="tab-proposals" onclick="switchTab('proposals', this)">👩‍❤️‍👨 මංගල යෝජනා බලන්න</button>
+    <button type="button" class="tab-btn" id="tab-register" onclick="switchTab('register', this)">📝 අලුතින් ලියාපදිංචි වන්න (<span class="price-tag">රු. 2,000</span>)</button>
+    <button type="button" class="tab-btn" id="tab-porondam" onclick="switchTab('porondam', this)">🔮 20 පොරොන්දම් පරීක්ෂකය (නොමිලේ)</button>
+    <button type="button" class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none; border-color:#2e7d32; color:#2e7d32;">⚙️ Admin Panel</button>
 </div>
 
 <div class="container">
@@ -247,7 +225,7 @@
                 </div>
             </div>
 
-            <button class="btn btn-primary" onclick="checkPorondam()" style="width: 100%; padding: 12px; font-size: 1rem;">
+            <button type="button" class="btn btn-primary" onclick="checkPorondam()" style="width: 100%; padding: 12px; font-size: 1rem;">
                 ✨ පොරොන්දම් පරීක්ෂා කරන්න
             </button>
 
@@ -284,31 +262,33 @@
 
 </div>
 
-<!-- LOGIN MODAL -->
-<div class="modal" id="loginModal">
-    <div class="modal-content">
+<!-- LOGIN MODAL (Fixed Focus & No Key Repeat) -->
+<div class="modal" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
         <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
         <h3 style="color: var(--primary); margin-bottom: 15px;">🔑 පද්ධතියට පිවිසෙන්න</h3>
 
-        <div class="form-group">
-            <label>පිවිසෙන ආකාරය:</label>
-            <select id="loginRole" onchange="toggleLoginFields()">
-                <option value="member">සාමාජික (Member Secret Code)</option>
-                <option value="admin">පරිපාලක (Admin Login)</option>
-            </select>
-        </div>
+        <form onsubmit="event.preventDefault(); processLogin();">
+            <div class="form-group">
+                <label>පිවිසෙන ආකාරය:</label>
+                <select id="loginRole" onchange="toggleLoginFields()">
+                    <option value="member">සාමාජික (Member Secret Code)</option>
+                    <option value="admin">පරිපාලක (Admin Login)</option>
+                </select>
+            </div>
 
-        <div class="form-group" id="memberLoginBox">
-            <label>ඔබේ Secret Code එක ඇතුළත් කරන්න:</label>
-            <input type="text" id="secretCodeInput" placeholder="ඔබේ රහස් කේතය ඇතුළත් කරන්න">
-        </div>
+            <div class="form-group" id="memberLoginBox">
+                <label>ඔබේ Secret Code එක ඇතුළත් කරන්න:</label>
+                <input type="text" id="secretCodeInput" placeholder="ඔබේ රහස් කේතය ඇතුළත් කරන්න" autocomplete="off">
+            </div>
 
-        <div class="form-group" id="adminLoginBox" style="display: none;">
-            <label>Admin මුරපදය (Password):</label>
-            <input type="password" id="adminPassInput" placeholder="Admin මුරපදය ඇතුළත් කරන්න">
-        </div>
+            <div class="form-group" id="adminLoginBox" style="display: none;">
+                <label>Admin මුරපදය (Password):</label>
+                <input type="password" id="adminPassInput" placeholder="Admin මුරපදය ඇතුළත් කරන්න" autocomplete="new-password">
+            </div>
 
-        <button class="btn btn-primary" onclick="processLogin()" style="width: 100%; padding: 10px;">Login වන්න</button>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;">Login වන්න</button>
+        </form>
     </div>
 </div>
 
@@ -318,33 +298,35 @@
 
 <script>
 // =========================================================================
-// 1. FIREBASE CONFIGURATION (ඔබේ අනිත් පිටුවල ඇති firebaseConfig මෙතැනට දමන්න)
+// 1. FIREBASE CONFIGURATION (wijesingheapp)
 // =========================================================================
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+    authDomain: "wijesingheapp.firebaseapp.com",
+    projectId: "wijesingheapp",
+    storageBucket: "wijesingheapp.appspot.com",
+    messagingSenderId: "1053960437218",
+    appId: "1:1053960437218:web:3d8f9a7c2b1e4a5f6c7d8e"
 };
 
-// Admin WhatsApp Number (Replace with your real number without +)
-const ADMIN_WHATSAPP = "94700000000";
+// Admin WhatsApp Number (94776216546)
+const ADMIN_WHATSAPP = "94776216546";
 
 let db = null;
 let useFirebase = false;
 
 try {
     if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
-        firebase.initializeApp(firebaseConfig);
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
         db = firebase.firestore();
         useFirebase = true;
         document.getElementById('firebaseStatus').innerText = "🟢 Firebase Live සම්බන්ධයි";
         document.getElementById('firebaseStatus').style.background = "#e8f5e9";
         document.getElementById('firebaseStatus').style.color = "#2e7d32";
     } else {
-        document.getElementById('firebaseStatus').innerText = "🟡 Local Mode (Firebase Config දමන්න)";
+        document.getElementById('firebaseStatus').innerText = "🟡 Local Mode";
         document.getElementById('firebaseStatus').style.background = "#fff8e1";
         document.getElementById('firebaseStatus').style.color = "#ef6c00";
     }
@@ -403,7 +385,7 @@ let proposals = JSON.parse(localStorage.getItem('cheapsite_marriage')) || defaul
 let currentUserRole = sessionStorage.getItem('marriage_role') || 'guest';
 let currency = 'LKR';
 
-window.onload = () => {
+window.addEventListener('DOMContentLoaded', () => {
     populateNakathDropdowns();
     updateAuthUI();
     if (useFirebase) {
@@ -411,7 +393,7 @@ window.onload = () => {
     } else {
         renderProposals();
     }
-};
+});
 
 // Real-time Firestore Listener
 function listenToFirebaseProposals() {
@@ -463,6 +445,8 @@ function populateNakathDropdowns() {
     const selects = ['regNakatha', 'maleNakatha', 'femaleNakatha'];
     selects.forEach(id => {
         const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = '';
         nakathList.forEach((n, index) => {
             let opt = document.createElement('option');
             opt.value = index;
@@ -584,7 +568,7 @@ async function submitRegistration(e) {
         const newProposal = {
             id: newId, name, gender, age, height, religion, city, job, nakatha, desc, phone,
             code: generatedCode,
-            approved: useFirebase ? false : true, // In Firebase mode, Admin approves after checking birth cert & payment
+            approved: useFirebase ? false : true,
             photo1, photo2,
             createdAt: Date.now()
         };
@@ -600,7 +584,8 @@ async function submitRegistration(e) {
         const feeText = currency === 'LKR' ? 'රු. 2,000' : '$10 USD';
         const waMsg = `ආයුබෝවන් CheapSite.lk! මම මංගල යෝජනා සඳහා ලියාපදිංචි වුණා.%0A%0A*අංකය:* ${newId}%0A*නම:* ${name}%0A*නගරය:* ${city}%0A*ගාස්තුව:* ${feeText}%0A%0Aමගේ උප්පැන්න සහතිකය සහ ගෙවීම් රිසිට්පත මෙයට අමුණා එවමි. කරුණාකර මගේ ගිණුම අනුමත කර Secret Code (${generatedCode}) ලබා දෙන්න.`;
 
-        alert(`ඔබේ ලියාපදිංචිය සාර්ථකයි! (අංකය: ${newId})\nදැන් WhatsApp හරහා ගෙවීම් රිසිට්පත සහ උප්පැන්න සහතිකය යොමු කර ඔබේ Secret Code එක ලබා ගන්න.`);
+        alert(`ඔබේ ලියාපදිංචිය සාර්ථකයි! (අංකය: ${newId})
+දැන් WhatsApp හරහා ගෙවීම් රිසිට්පත සහ උප්පැන්න සහතිකය යොමු කර ඔබේ Secret Code එක ලබා ගන්න.`);
         window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waMsg}`, '_blank');
 
         document.getElementById('regForm').reset();
@@ -645,13 +630,32 @@ function checkPorondam() {
     document.getElementById('porondamResult').style.display = 'block';
 }
 
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+function openModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.style.display = 'flex';
+    if (id === 'loginModal') {
+        setTimeout(() => {
+            const role = document.getElementById('loginRole').value;
+            const target = role === 'admin' ? document.getElementById('adminPassInput') : document.getElementById('secretCodeInput');
+            if (target) target.focus();
+        }, 60);
+    }
+}
+
+function closeModal(id) {
+    const m = document.getElementById(id);
+    if (m) m.style.display = 'none';
+}
 
 function toggleLoginFields() {
     const role = document.getElementById('loginRole').value;
     document.getElementById('memberLoginBox').style.display = role === 'member' ? 'block' : 'none';
     document.getElementById('adminLoginBox').style.display = role === 'admin' ? 'block' : 'none';
+    setTimeout(() => {
+        const target = role === 'admin' ? document.getElementById('adminPassInput') : document.getElementById('secretCodeInput');
+        if (target) target.focus();
+    }, 50);
 }
 
 function processLogin() {
@@ -727,7 +731,7 @@ function renderAdminTable() {
             ? `<span class="status-pill status-approved">✔ අනුමතයි</span>`
             : `<span class="status-pill status-pending">⏳ අනුමත කරන්න</span>`;
 
-        const approveBtn = p.approved ? '' : `<button class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem; margin-right:4px;" onclick="approveProposal('${p.docId}', ${index})">✔ Approve</button>`;
+        const approveBtn = p.approved ? '' : `<button type="button" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem; margin-right:4px;" onclick="approveProposal('${p.docId}', ${index})">✔ Approve</button>`;
 
         tbody.innerHTML += `
             <tr>
@@ -738,8 +742,8 @@ function renderAdminTable() {
                 <td>${statusHTML}</td>
                 <td>
                     ${approveBtn}
-                    <button class="btn btn-success" style="padding:4px 8px; font-size:0.8rem;" onclick="sendCodeWA('${p.phone}', '${p.code}', '${p.id}')">📲 Code</button>
-                    <button class="btn btn-danger" style="padding:4px 8px; font-size:0.8rem;" onclick="deleteProposal('${p.docId}', ${index})">🗑️</button>
+                    <button type="button" class="btn btn-success" style="padding:4px 8px; font-size:0.8rem;" onclick="sendCodeWA('${p.phone}', '${p.code}', '${p.id}')">📲 Code</button>
+                    <button type="button" class="btn btn-danger" style="padding:4px 8px; font-size:0.8rem;" onclick="deleteProposal('${p.docId}', ${index})">🗑️</button>
                 </td>
             </tr>
         `;
@@ -776,6 +780,6 @@ async function deleteProposal(docId, index) {
     }
 }
 </script>
+<script type="module" src="cheapsite-global.js"></script>
 </body>
-<script src="cheapsite-global.js"></script>
 </html>
