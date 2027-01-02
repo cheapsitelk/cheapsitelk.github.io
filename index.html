@@ -8,26 +8,16 @@
 :root { --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#f59e0b; --success:#10b981; --danger:#ef4444; --bg:#f3f4f6; --card:#ffffff; --text:#1f2937; --muted:#6b7280; }
 * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Tahoma,sans-serif; }
 body { background:var(--bg); color:var(--text); line-height:1.5; }
-header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; padding:12px 4%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); gap:10px; }
-.logo { font-size:1.7rem; font-weight:800; cursor:pointer; }
-.logo span { color:var(--accent); }
-.nav-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-#google_translate_element { background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:6px; }
-.goog-te-gadget { color:white !important; font-size:0.8rem !important; }
-.goog-te-gadget select { background:white; color:var(--text); border:none; padding:3px 6px; border-radius:4px; font-weight:600; cursor:pointer; }
 .btn { border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; transition:0.2s; font-size:0.9rem; display:inline-flex; align-items:center; gap:5px; text-decoration:none; }
 .btn-post { background:var(--accent); color:#111827; }
 .btn-post:hover { background:#d97706; }
-.btn-admin { background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); }
-.main-nav { background:#1e293b; padding:8px 4%; display:flex; gap:8px; overflow-x:auto; white-space:nowrap; border-bottom:2px solid var(--accent); scrollbar-width:none; }
-.main-nav::-webkit-scrollbar { display:none; }
-.nav-item { color:#e2e8f0; text-decoration:none; padding:6px 14px; border-radius:20px; font-size:0.85rem; font-weight:700; background:rgba(255,255,255,0.08); transition:0.2s; display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
-.nav-item:hover, .nav-item.active { background:var(--accent); color:#111827; }
 .admin-bar { display:none; background:#111827; color:white; padding:10px 4%; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid var(--accent); }
 .admin-tabs { display:flex; gap:8px; flex-wrap:wrap; }
 .tab-btn { background:#374151; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
 .tab-btn.active { background:var(--accent); color:#111827; }
-.filter-container { max-width:1200px; margin:20px auto; padding:15px; background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.hero-banner { max-width:1200px; margin:15px auto 0; padding:0 15px; }
+.hero-box { background:linear-gradient(135deg,#1e3a8a,#1d4ed8); color:white; padding:18px 22px; border-radius:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:15px; }
+.filter-container { max-width:1200px; margin:15px auto 20px; padding:15px; background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
 .main-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
 .filter-container input, .filter-container select { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:0.95rem; outline:none; }
 .sub-filters { display:none; margin-top:12px; border-top:1px dashed #d1d5db; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:8px; }
@@ -81,43 +71,27 @@ header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); 
 .gallery-thumbs { display:flex; gap:8px; margin-top:10px; justify-content:center; flex-wrap:wrap; }
 .gallery-thumbs img { width:70px; height:55px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid transparent; }
 .gallery-thumbs img.active { border-color:var(--primary); }
-footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px; font-size:0.88rem; margin-top:40px; }
-.footer-links { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; margin-bottom:10px; }
-.footer-links a { color:#e5e7eb; text-decoration:none; font-weight:600; }
-.footer-links a:hover { color:var(--accent); }
 @media (max-width:600px) { .form-grid, .dynamic-fields, .photo-inputs { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 
-<header>
-    <div class="logo" onclick="resetFilters()">Cheap<span>Site</span>.lk</div>
-    <div class="nav-right">
-        <div id="google_translate_element"></div>
-        <button class="btn btn-post" onclick="openPostModal()">+ දැන්වීමක් දමන්න</button>
-        <button class="btn btn-admin" id="adminLoginBtn" onclick="openLoginModal()">🔒 Admin</button>
-    </div>
-</header>
-
-<nav class="main-nav">
-    <a href="./index.html" onclick="resetFilters(); return false;" class="nav-item active">🏠 ප්‍රධාන පිටුව</a>
-    <a href="./software.html" class="nav-item">💻 මෘදුකාංග (Software)</a>
-    <a href="./music.html" class="nav-item">🎵 ගීත හා සංගීතය</a>
-    <a href="./books.html" class="nav-item">📚 පොත්පත් (Books)</a>
-    <a href="./creations.html" class="nav-item">🎨 නිර්මාණ (Art/Media)</a>
-    <a href="./matrimony.html" class="nav-item">💍 මංගල යෝජනා</a>
-    <a href="./jobs.html" class="nav-item">💼 රැකියා (Jobs)</a>
-    <a href="./help.html" class="nav-item">🤝 උදව් උපකාර (Free)</a>
-</nav>
-
 <div class="admin-bar" id="adminBar">
     <div class="admin-tabs">
         <button class="tab-btn active" id="tabApproved" onclick="switchAdminTab('approved')">✅ අනුමත දැන්වීම්</button>
         <button class="tab-btn" id="tabPending" onclick="switchAdminTab('pending')">⏳ අනුමැතියට ඇති දැන්වීම් (<span id="pendingCount">0</span>)</button>
-        <button class="tab-btn" style="background:#2563eb;" onclick="openBankSettingsModal()">🏦 බැංකු, PayHere සහ ගාස්තු සැකසුම්</button>
-        <a href="./admin.html" class="tab-btn" style="background:#10b981;">⚙️ සම්පූර්ණ Admin පුවරුව</a>
     </div>
-    <button class="btn" style="background:#ef4444; color:white; padding:6px 12px;" onclick="adminLogout()">Logout</button>
+    <span style="font-size:0.82rem; color:#fbbf24; font-weight:700;">🛡️ Admin Mode Active</span>
+</div>
+
+<div class="hero-banner">
+    <div class="hero-box">
+        <div>
+            <h2 style="font-size:1.35rem; margin-bottom:4px;">🏠 CheapSite.lk - ඔබේ ඕනෑම දෙයක් පහසුවෙන් විකුණන්න හෝ මිලදී ගන්න</h2>
+            <p style="font-size:0.88rem; color:#dbeafe;">වාහන, ඉඩම්, නිවාස, විදුලි උපකරණ ඇතුළු සියලුම දැන්වීම් ඉක්මනින් සහ විශ්වාසවන්තව පළ කරන්න.</p>
+        </div>
+        <button class="btn btn-post" onclick="openPostModal()">+ නව දැන්වීමක් දමන්න</button>
+    </div>
 </div>
 
 <div class="container">
@@ -171,6 +145,7 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
     </div>
 </div>
 
+<!-- Post Ad Modal -->
 <div class="modal" id="postModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -259,36 +234,7 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
     </div>
 </div>
 
-<div class="modal" id="loginModal">
-    <div class="modal-box" style="max-width:400px;">
-        <div class="modal-header"><h3>🔒 Admin Login</h3><span class="close-modal" onclick="closeModal('loginModal')">&times;</span></div>
-        <form onsubmit="adminLogin(event)">
-            <div class="form-group"><label>Admin Email:</label><input type="email" id="adminEmail" required></div>
-            <div class="form-group"><label>Password:</label><input type="password" id="adminPassword" required></div>
-            <button type="submit" class="btn btn-post" style="width:100%; justify-content:center; padding:10px;">Login වන්න</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="bankSettingsModal">
-    <div class="modal-box" style="max-width:460px;">
-        <div class="modal-header"><h3>🏦 බැංකු, PayHere සහ ගාස්තු සැකසුම්</h3><span class="close-modal" onclick="closeModal('bankSettingsModal')">&times;</span></div>
-        <form onsubmit="saveBankSettings(event)">
-            <div class="form-grid">
-                <div class="form-group"><label>සාමාන්‍ය ගාස්තුව (Rs.):</label><input type="number" id="setAdFeeAmount" required placeholder="500"></div>
-                <div class="form-group"><label>Featured ගාස්තුව (Rs.):</label><input type="number" id="setFeaturedFeeAmount" required placeholder="1500"></div>
-            </div>
-            <div class="form-group"><label>PayHere Merchant ID (අනුමත වූ පසු දමන්න):</label><input type="text" id="setPayhereId" placeholder="උදා: 122XXXX"></div>
-            <div class="form-group"><label>බැංකුවේ නම:</label><input type="text" id="setBankName" required></div>
-            <div class="form-group"><label>ශාඛාව:</label><input type="text" id="setBranch" required></div>
-            <div class="form-group"><label>ගිණුම් හිමියාගේ නම:</label><input type="text" id="setAccName" required></div>
-            <div class="form-group"><label>ගිණුම් අංකය:</label><input type="text" id="setAccNo" required></div>
-            <div class="form-group"><label>Admin WhatsApp අංකය (94 සමඟ):</label><input type="text" id="setWhatsapp" required></div>
-            <button type="submit" class="btn btn-post" style="width:100%; justify-content:center; padding:10px;">සැකසුම් සුරකින්න</button>
-        </form>
-    </div>
-</div>
-
+<!-- Gallery Modal -->
 <div class="modal" id="galleryModal">
     <div class="modal-box" style="max-width:700px; text-align:center;">
         <div class="modal-header"><h3 id="galleryTitle">ඡායාරූප</h3><span class="close-modal" onclick="closeModal('galleryModal')">&times;</span></div>
@@ -297,27 +243,11 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
     </div>
 </div>
 
-<footer>
-    <div class="footer-links">
-        <a href="./policies.html#terms">Terms & Conditions</a> |
-        <a href="./policies.html#privacy">Privacy Policy</a> |
-        <a href="./policies.html#refund">Refund Policy</a>
-    </div>
-    &copy; 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි.
-</footer>
-
 <script type="text/javascript" src="https://www.payhere.lk/lib/payhere.js"></script>
-<script type="text/javascript">
-    function googleTranslateElementInit() {
-        new google.translate.TranslateElement({ pageLanguage:'si', includedLanguages:'si,en,ta,hi,ar,zh-CN,ja,ko', layout:google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay:false }, 'google_translate_element');
-    }
-</script>
-<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, getDoc, setDoc, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, getDoc, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
@@ -329,9 +259,8 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
         appId: "1:791191649732:web:ffb77cbad39f61bd717891"
     };
 
-    const app = initializeApp(firebaseConfig);
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const auth = getAuth(app);
 
     const districts = [
         "Ampara (අම්පාර)", "Anuradhapura (අනුරාධපුර)", "Badulla (බදුල්ල)", "Batticaloa (මඩකලපුව)",
@@ -350,11 +279,11 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
         adFeeAmount: 500,
         featuredFeeAmount: 1500,
         payhereMerchantId: "",
-        bankName: "Bank of Ceylon (BOC)",
-        branch: "Anuradhapura",
-        accName: "R.B. Wijesinghe",
-        accNo: "0000000000",
-        adminWhatsapp: "94770000000"
+        bankName: "ලංකා බැංකුව (Bank of Ceylon)",
+        branch: "අනුරාධපුර නගර ශාඛාව",
+        accName: "ඩබ්.එම්.ආර්.බී. විජේසිංහ",
+        accNo: "76747462",
+        adminWhatsapp: "94776216546"
     };
 
     const fDistrict = document.getElementById('fDistrict');
@@ -364,17 +293,21 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
         adDistrict.innerHTML += `<option value="${d}">${d}</option>`;
     });
 
-    onAuthStateChanged(auth, (user) => {
-        isAdmin = !!user;
-        document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
-        document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
-        if (!isAdmin) currentAdminTab = 'approved';
-        applyFilters();
-    });
+    function checkAdminStatus() {
+        const active = !!(window.csIsAdmin || localStorage.getItem('cs_admin_logged') === 'true');
+        if (active !== isAdmin) {
+            isAdmin = active;
+            document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
+            if (!isAdmin) currentAdminTab = 'approved';
+            applyFilters();
+        }
+    }
+    window.addEventListener('csAdminChanged', checkAdminStatus);
+    setInterval(checkAdminStatus, 1000);
 
     async function loadBankSettings() {
         try {
-            const snap = await getDoc(doc(db, "settings", "bankInfo"));
+            const snap = await getDoc(doc(db, "settings", "payment"));
             if (snap.exists()) bankSettings = { ...bankSettings, ...snap.data() };
         } catch (e) { console.error(e); }
     }
@@ -520,6 +453,7 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
 
             let cleanPhone = (ad.phone || '').replace(/[^0-9]/g, '');
             if (cleanPhone.startsWith('0')) cleanPhone = '94' + cleanPhone.substring(1);
+            if (!cleanPhone) cleanPhone = '94776216546';
             const waText = encodeURIComponent(`ආයුබෝවන්! CheapSite.lk හි [${codeDisplay}] "${ad.title}" (රු. ${Number(ad.price).toLocaleString()}) දැන්වීම ගැන විමසීමට කැමතියි.`);
 
             const card = document.createElement('div');
@@ -547,7 +481,7 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
                         <div class="contact-btns">
                             <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" class="btn btn-wa">WhatsApp</a>
                             <a href="tel:${ad.phone}" class="btn btn-call">📞 Call</a>
-                            <button class="btn btn-share" onclick="shareAd('${codeDisplay}', '${ad.title.replace(/'/g, "\'")}', '${ad.price}')" title="Share">🔗</button>
+                            <button class="btn btn-share" onclick="shareAd('${codeDisplay}', '${ad.title.replace(/'/g, "&#39;")}', '${ad.price}')" title="Share">🔗</button>
                         </div>
                         ${isAdmin ? `
                         <div class="admin-controls">
@@ -606,7 +540,7 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
 
             const adData = {
                 adCode, category, title, price, district, city, phone, desc, images,
-                status: 'pending', featured: false, createdAt: serverTimestamp()
+                status: isAdmin ? 'approved' : 'pending', featured: false, createdAt: serverTimestamp()
             };
 
             if (category === 'Vehicles') {
@@ -623,6 +557,13 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
 
             const docRef = await addDoc(collection(db, "ads"), adData);
             lastSubmittedAd = { docId: docRef.id, ...adData };
+
+            if (isAdmin) {
+                alert(`✅ ඔබගේ දැන්වීම (${adCode}) සාර්ථකව පළ විය!`);
+                closeModal('postModal');
+                await loadAds();
+                return;
+            }
 
             document.getElementById('adForm').style.display = 'none';
             document.getElementById('paymentStep').style.display = 'block';
@@ -687,16 +628,6 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
         payhere.startPayment(payment);
     };
 
-    window.adminLogin = async (e) => {
-        e.preventDefault();
-        try {
-            await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
-            closeModal('loginModal');
-        } catch (err) { alert("Login අසාර්ථකයි! Email හෝ Password වැරදියි."); }
-    };
-
-    window.adminLogout = async () => { await signOut(auth); };
-
     window.switchAdminTab = (tab) => {
         currentAdminTab = tab;
         document.getElementById('tabApproved').classList.toggle('active', tab === 'approved');
@@ -728,38 +659,6 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
         }
     };
 
-    window.openBankSettingsModal = () => {
-        document.getElementById('setAdFeeAmount').value = bankSettings.adFeeAmount;
-        document.getElementById('setFeaturedFeeAmount').value = bankSettings.featuredFeeAmount;
-        document.getElementById('setPayhereId').value = bankSettings.payhereMerchantId || "";
-        document.getElementById('setBankName').value = bankSettings.bankName;
-        document.getElementById('setBranch').value = bankSettings.branch;
-        document.getElementById('setAccName').value = bankSettings.accName;
-        document.getElementById('setAccNo').value = bankSettings.accNo;
-        document.getElementById('setWhatsapp').value = bankSettings.adminWhatsapp;
-        document.getElementById('bankSettingsModal').style.display = 'flex';
-    };
-
-    window.saveBankSettings = async (e) => {
-        e.preventDefault();
-        const newSettings = {
-            adFeeAmount: Number(document.getElementById('setAdFeeAmount').value),
-            featuredFeeAmount: Number(document.getElementById('setFeaturedFeeAmount').value),
-            payhereMerchantId: document.getElementById('setPayhereId').value.trim(),
-            bankName: document.getElementById('setBankName').value,
-            branch: document.getElementById('setBranch').value,
-            accName: document.getElementById('setAccName').value,
-            accNo: document.getElementById('setAccNo').value,
-            adminWhatsapp: document.getElementById('setWhatsapp').value.replace(/[^0-9]/g, '')
-        };
-        try {
-            await setDoc(doc(db, "settings", "bankInfo"), newSettings);
-            bankSettings = newSettings;
-            alert("✅ සැකසුම් සාර්ථකව සුරැකිණි!");
-            closeModal('bankSettingsModal');
-        } catch (err) { alert("සුරැකීමේ දෝෂයකි: " + err.message); }
-    };
-
     window.openPostModal = () => {
         document.getElementById('adForm').reset();
         document.getElementById('adForm').style.display = 'block';
@@ -768,7 +667,6 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
         document.getElementById('postModal').style.display = 'flex';
     };
 
-    window.openLoginModal = () => { document.getElementById('loginModal').style.display = 'flex'; };
     window.closeModal = (id) => { document.getElementById(id).style.display = 'none'; };
 
     window.openGallery = (imgs, title) => {
@@ -797,8 +695,9 @@ footer { background:#1f2937; color:#9ca3af; text-align:center; padding:22px 15px
         else { navigator.clipboard.writeText(text); alert("දැන්වීමේ සබැඳිය (Link) Copy විය!"); }
     };
 
+    checkAdminStatus();
     loadBankSettings().then(() => loadAds());
 </script>
-</body>
 <script src="cheapsite-global.js"></script>
+</body>
 </html>
