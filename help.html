@@ -35,6 +35,9 @@
             <button onclick="openRequestModal()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-6 py-2.5 rounded-full text-sm shadow-lg transition flex items-center gap-2">
                 <i class="fas fa-plus-circle"></i> නව උදව් ඉල්ලීමක් ඉදිරිපත් කරන්න
             </button>
+            <a href="#helpListSection" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-full text-sm shadow-lg transition flex items-center gap-2">
+                <i class="fas fa-hand-holding-heart"></i> උදව් කරන්න (ඉල්ලීම් බලන්න)
+            </a>
             <button onclick="openAdminPanel()" class="bg-gray-900/80 hover:bg-gray-900 text-white font-bold px-5 py-2.5 rounded-full text-sm border border-emerald-500 shadow transition flex items-center gap-2">
                 <i class="fas fa-lock text-yellow-400"></i> Help Admin
             </button>
@@ -42,7 +45,7 @@
     </section>
 
     <!-- Main Content: Approved Help Requests -->
-    <main class="max-w-7xl mx-auto px-4 py-8">
+    <main id="helpListSection" class="max-w-7xl mx-auto px-4 py-8">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-6">
             <h2 class="text-xl font-bold text-gray-800 border-l-4 border-emerald-600 pl-3">අනුමත කරන ලද උදව් ඉල්ලීම්</h2>
             <span id="requestCount" class="text-sm bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-semibold">පූරණය වෙමින්...</span>
