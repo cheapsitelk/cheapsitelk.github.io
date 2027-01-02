@@ -24,8 +24,8 @@
     const btn = document.getElementById("cs-global-admin-btn");
     if (btn) {
       btn.innerHTML = window.csIsAdmin ? "⚙️ Admin Panel" : "🔒 Admin";
-      btn.style.background = window.csIsAdmin ? "#10b981" : "rgba(255,255,255,0.14)";
-      btn.style.color = window.csIsAdmin ? "#0f172a" : "#ffffff";
+      btn.style.background = window.csIsAdmin ? "#10b981" : "#facc15";
+      btn.style.color = "#0f172a";
     }
     window.dispatchEvent(new CustomEvent("csAdminChanged", { detail: { isAdmin: window.csIsAdmin } }));
   }
@@ -65,11 +65,11 @@
       z-index: 9990;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
       border-bottom: 2px solid rgba(250, 204, 21, 0.35);
-      padding: 9px 16px;
+      padding: 9px 14px;
     }
 
     #cs-nav-inner {
-      max-width: 1380px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       flex-wrap: nowrap;
@@ -81,19 +81,41 @@
     }
     #cs-nav-inner::-webkit-scrollbar { display: none; }
 
+    #cs-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     #cs-brand {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: #ffffff;
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 4px;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     #cs-brand span { color: #facc15; }
+
+    #cs-global-admin-btn {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      transition: 0.2s;
+    }
+    #cs-global-admin-btn:hover {
+      transform: scale(1.04);
+    }
 
     #cs-nav-links {
       display: flex;
@@ -105,9 +127,9 @@
     .cs-nav-btn {
       color: #f1f5f9;
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 9999px;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -133,12 +155,6 @@
     .cs-nav-help {
       border: 1px solid #34d399;
       color: #a7f3d0;
-    }
-
-    #cs-global-admin-btn {
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      font-weight: 700;
-      margin-left: 4px;
     }
 
     #cs-admin-modal {
@@ -391,14 +407,14 @@
 
   const navItems = [
     { name: "🏠 මුල් පිටුව", href: "index.html" },
-    { name: "💼 රැකියා (Jobs)", href: "jobs.html" },
-    { name: "🛠️ සේවා (Services)", href: "services.html" },
-    { name: "💍 මංගල (Marriage)", href: "marriage.html", alt: "matrimony.html" },
-    { name: "📚 පොත් (Books)", href: "books.html" },
-    { name: "🎵 ගීත (Music)", href: "music.html" },
-    { name: "🎨 නිර්මාණ (Art)", href: "art.html", alt: "creations.html" },
-    { name: "💻 මෘදුකාංග (Software)", href: "software.html" },
-    { name: "🤝 උදව් (Help)", href: "help.html", isHelp: true }
+    { name: "💼 රැකියා", href: "jobs.html" },
+    { name: "🛠️ සේවා", href: "services.html" },
+    { name: "💍 මංගල", href: "marriage.html", alt: "matrimony.html" },
+    { name: "📚 පොත්", href: "books.html" },
+    { name: "🎵 ගීත", href: "music.html" },
+    { name: "🎨 නිර්මාණ", href: "art.html", alt: "creations.html" },
+    { name: "💻 Software", href: "software.html" },
+    { name: "🤝 උදව්", href: "help.html", isHelp: true }
   ];
 
   let rawPath = window.location.pathname.split("/").pop() || "index.html";
@@ -415,10 +431,12 @@
 
   nav.innerHTML = `
     <div id="cs-nav-inner">
-      <a href="index.html" id="cs-brand">CheapSite<span>.lk</span></a>
+      <div id="cs-brand-wrap">
+        <a href="index.html" id="cs-brand">CheapSite<span>.lk</span></a>
+        <button type="button" id="cs-global-admin-btn">${window.csIsAdmin ? "⚙️ Admin Panel" : "🔒 Admin"}</button>
+      </div>
       <div id="cs-nav-links">
         ${linksHtml}
-        <button type="button" id="cs-global-admin-btn" class="cs-nav-btn">${window.csIsAdmin ? "⚙️ Admin Panel" : "🔒 Admin"}</button>
       </div>
     </div>
   `;
