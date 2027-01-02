@@ -262,7 +262,7 @@
 
 </div>
 
-<!-- LOGIN MODAL (Fixed Focus & No Key Repeat) -->
+<!-- LOGIN MODAL -->
 <div class="modal" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')">
     <div class="modal-content" onclick="event.stopPropagation()">
         <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
@@ -292,493 +292,478 @@
     </div>
 </div>
 
-<!-- Firebase SDK (Compat for GitHub Pages) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!-- Firebase Modular SDK (Isolated Named App to avoid conflict with cheapsite-global.js) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-<script>
-// =========================================================================
-// 1. FIREBASE CONFIGURATION (wijesingheapp)
-// =========================================================================
-const firebaseConfig = {
-    apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
-    authDomain: "wijesingheapp.firebaseapp.com",
-    projectId: "wijesingheapp",
-    storageBucket: "wijesingheapp.appspot.com",
-    messagingSenderId: "1053960437218",
-    appId: "1:1053960437218:web:3d8f9a7c2b1e4a5f6c7d8e"
-};
+    const firebaseConfig = {
+        apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
+        authDomain: "wijesingheapp.firebaseapp.com",
+        projectId: "wijesingheapp",
+        storageBucket: "wijesingheapp.appspot.com",
+        messagingSenderId: "1053960437218",
+        appId: "1:1053960437218:web:3d8f9a7c2b1e4a5f6c7d8e"
+    };
 
-// Admin WhatsApp Number (94776216546)
-const ADMIN_WHATSAPP = "94776216546";
+    const ADMIN_WHATSAPP = "94776216546";
+    let db = null;
+    let useFirebase = false;
 
-let db = null;
-let useFirebase = false;
+    const statusBadge = document.getElementById('firebaseStatus');
 
-try {
-    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
-        db = firebase.firestore();
+    try {
+        const marriageApp = initializeApp(firebaseConfig, "marriageAppInstance");
+        db = getFirestore(marriageApp);
         useFirebase = true;
-        document.getElementById('firebaseStatus').innerText = "🟢 Firebase Live සම්බන්ධයි";
-        document.getElementById('firebaseStatus').style.background = "#e8f5e9";
-        document.getElementById('firebaseStatus').style.color = "#2e7d32";
-    } else {
-        document.getElementById('firebaseStatus').innerText = "🟡 Local Mode";
-        document.getElementById('firebaseStatus').style.background = "#fff8e1";
-        document.getElementById('firebaseStatus').style.color = "#ef6c00";
+        statusBadge.innerText = "🟢 Firebase Live සම්බන්ධයි";
+        statusBadge.style.background = "#e8f5e9";
+        statusBadge.style.color = "#2e7d32";
+    } catch (err) {
+        console.error("Firebase Init Error:", err);
+        statusBadge.innerText = "🔴 Firebase දෝෂයක්";
+        statusBadge.style.background = "#ffebee";
+        statusBadge.style.color = "#c62828";
     }
-} catch (err) {
-    console.error("Firebase Init Error:", err);
-}
 
-// 27 Nakath List
-const nakathList = [
-    "අස්විද", "බෙරණ", "කැති", "රෙහෙන", "මුවසිරස", "අද", "පුනාවස", "පුෂ", "අස්ලිස",
-    "මා", "පුවපල්", "උත්‍රපල්", "හත", "සිත", "සා", "විසා", "අනුර", "දෙට",
-    "මුල", "පුවසල", "උත්‍රසල", "සුවන", "දෙනට", "සියාවස", "පුවපුටුප", "උත්‍රපුටුප", "රේවතී"
-];
+    const nakathList = [
+        "අස්විද", "බෙරණ", "කැති", "රෙහෙන", "මුවසිරස", "අද", "පුනාවස", "පුෂ", "අස්ලිස",
+        "මා", "පුවපල්", "උත්‍රපල්", "හත", "සිත", "සා", "විසා", "අනුර", "දෙට",
+        "මුල", "පුවසල", "උත්‍රසල", "සුවන", "දෙනට", "සියාවස", "පුවපුටුප", "උත්‍රපුටුප", "රේවතී"
+    ];
 
-// 20 Porondam Names
-const twentyPorondam = [
-    "නැකැත් පොරොන්දම", "ගණ පොරොන්දම", "මහේන්ද්‍ර පොරොන්දම", "ස්ත්‍රී දීර්ඝ පොරොන්දම",
-    "යෝනි පොරොන්දම", "රාශි පොරොන්දම", "රාශ්‍යාධිපති පොරොන්දම", "වශ්‍ය පොරොන්දම",
-    "රජ්ජු පොරොන්දම", "වේධ පොරොන්දම", "වෘක්ෂ පොරොන්දම", "ආයුෂ පොරොන්දම",
-    "පක්ෂි පොරොන්දම", "භූත පොරොන්දම", "ගෝත්‍ර පොරොන්දම", "වර්ණ පොරොන්දම",
-    "ලිංග පොරොන්දම", "නාඩි පොරොන්දම", "දින පොරොන්දම", "ග්‍රහ පොරොන්දම"
-];
+    const twentyPorondam = [
+        "නැකැත් පොරොන්දම", "ගණ පොරොන්දම", "මහේන්ද්‍ර පොරොන්දම", "ස්ත්‍රී දීර්ඝ පොරොන්දම",
+        "යෝනි පොරොන්දම", "රාශි පොරොන්දම", "රාශ්‍යාධිපති පොරොන්දම", "වශ්‍ය පොරොන්දම",
+        "රජ්ජු පොරොන්දම", "වේධ පොරොන්දම", "වෘක්ෂ පොරොන්දම", "ආයුෂ පොරොන්දම",
+        "පක්ෂි පොරොන්දම", "භූත පොරොන්දම", "ගෝත්‍ර පොරොන්දම", "වර්ණ පොරොන්දම",
+        "ලිංග පොරොන්දම", "නාඩි පොරොන්දම", "දින පොරොන්දම", "ග්‍රහ පොරොන්දම"
+    ];
 
-function createAvatarSVG(label, bg1, bg2) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
-        <rect width="220" height="220" fill="url(#g)"/>
-        <circle cx="110" cy="82" r="36" fill="rgba(255,255,255,0.85)"/>
-        <path d="M50 195 C50 145, 170 145, 170 195 Z" fill="rgba(255,255,255,0.85)"/>
-        <text x="110" y="210" font-family="sans-serif" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">${label}</text>
-    </svg>`;
-    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
-
-// Initial Sample Proposals
-const defaultProposals = [
-    {
-        docId: "sample1", id: "F-101", name: "නිර්මලා", gender: "F", age: 26, height: "5' 4''", religion: "බෞද්ධ / ගොවි",
-        city: "කුරුණෑගල", job: "රජයේ ගුරුවරියකි", nakatha: "රෙහෙන",
-        desc: "චාම් ගතිගුණ ඇති, උගත් ගුණවත් සහකරුවෙක් දෙමව්පියන් විසින් සොයයි.",
-        phone: "071-2345678", code: "VIP2026", approved: true,
-        photo1: createAvatarSVG("F-101 Photo 1", "#f48fb1", "#ad1457"),
-        photo2: createAvatarSVG("F-101 Photo 2", "#ce93d8", "#6a1b9a")
-    },
-    {
-        docId: "sample2", id: "M-201", name: "කසුන්", gender: "M", age: 29, height: "5' 9''", religion: "බෞද්ධ",
-        city: "මහනුවර", job: "පරිගණක ඉංජිනේරු", nakatha: "හත",
-        desc: "තමාගේම නිවසක් සහ වාහනයක් හිමි, දුසිරිතෙන් තොර අයෙකි. කරුණාවන්ත මනාලියක් සොයයි.",
-        phone: "077-9876543", code: "VIP2026", approved: true,
-        photo1: createAvatarSVG("M-201 Photo 1", "#64b5f6", "#1565c0"),
-        photo2: createAvatarSVG("M-201 Photo 2", "#4db6ac", "#00695c")
+    function createAvatarSVG(label, bg1, bg2) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+            <rect width="220" height="220" fill="url(#g)"/>
+            <circle cx="110" cy="82" r="36" fill="rgba(255,255,255,0.85)"/>
+            <path d="M50 195 C50 145, 170 145, 170 195 Z" fill="rgba(255,255,255,0.85)"/>
+            <text x="110" y="210" font-family="sans-serif" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">${label}</text>
+        </svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
-];
 
-let proposals = JSON.parse(localStorage.getItem('cheapsite_marriage')) || defaultProposals;
-let currentUserRole = sessionStorage.getItem('marriage_role') || 'guest';
-let currency = 'LKR';
+    const defaultProposals = [
+        {
+            docId: "sample1", id: "F-101", name: "නිර්මලා", gender: "F", age: 26, height: "5' 4''", religion: "බෞද්ධ / ගොවි",
+            city: "කුරුණෑගල", job: "රජයේ ගුරුවරියකි", nakatha: "රෙහෙන",
+            desc: "චාම් ගතිගුණ ඇති, උගත් ගුණවත් සහකරුවෙක් දෙමව්පියන් විසින් සොයයි.",
+            phone: "071-2345678", code: "VIP2026", approved: true,
+            photo1: createAvatarSVG("F-101 Photo 1", "#f48fb1", "#ad1457"),
+            photo2: createAvatarSVG("F-101 Photo 2", "#ce93d8", "#6a1b9a")
+        },
+        {
+            docId: "sample2", id: "M-201", name: "කසුන්", gender: "M", age: 29, height: "5' 9''", religion: "බෞද්ධ",
+            city: "මහනුවර", job: "පරිගණක ඉංජිනේරු", nakatha: "හත",
+            desc: "තමාගේම නිවසක් සහ වාහනයක් හිමි, දුසිරිතෙන් තොර අයෙකි. කරුණාවන්ත මනාලියක් සොයයි.",
+            phone: "077-9876543", code: "VIP2026", approved: true,
+            photo1: createAvatarSVG("M-201 Photo 1", "#64b5f6", "#1565c0"),
+            photo2: createAvatarSVG("M-201 Photo 2", "#4db6ac", "#00695c")
+        }
+    ];
 
-window.addEventListener('DOMContentLoaded', () => {
+    let proposals = JSON.parse(localStorage.getItem('cheapsite_marriage')) || defaultProposals;
+    let currentUserRole = sessionStorage.getItem('marriage_role') || 'guest';
+    let currency = 'LKR';
+
+    function populateNakathDropdowns() {
+        const selects = ['regNakatha', 'maleNakatha', 'femaleNakatha'];
+        selects.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = '';
+            nakathList.forEach((n, index) => {
+                let opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = `${index + 1}. ${n}`;
+                el.appendChild(opt);
+            });
+        });
+    }
+
+    function listenToFirebaseProposals() {
+        const q = query(collection(db, "marriage_proposals"), orderBy("createdAt", "desc"));
+        onSnapshot(q, (snapshot) => {
+            const liveData = [];
+            snapshot.forEach((docSnap) => {
+                liveData.push({ docId: docSnap.id, ...docSnap.data() });
+            });
+            proposals = liveData.length > 0 ? liveData : defaultProposals;
+            window.renderProposals();
+            if (currentUserRole === 'admin') renderAdminTable();
+        }, (error) => {
+            console.error("Firestore read error:", error);
+            window.renderProposals();
+        });
+    }
+
+    function compressImage(file, maxWidth = 450, quality = 0.65) {
+        return new Promise((resolve) => {
+            if (!file || !file.type.startsWith('image/')) {
+                resolve(null);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    window.toggleCurrency = () => {
+        currency = currency === 'LKR' ? 'USD' : 'LKR';
+        document.getElementById('currencyBtn').innerText = currency === 'LKR' ? '💱 මුදල් ඒකකය: LKR (රු.)' : '💱 Currency: USD ($)';
+        document.querySelectorAll('.price-tag').forEach(tag => {
+            tag.innerText = currency === 'LKR' ? 'රු. 2,000' : '$10 USD';
+        });
+    };
+
+    window.switchTab = (tabId, btnEl) => {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (btnEl) {
+            btnEl.classList.add('active');
+        } else {
+            const fallbackBtn = document.getElementById('tab-' + tabId);
+            if (fallbackBtn) fallbackBtn.classList.add('active');
+        }
+        if (tabId === 'admin') renderAdminTable();
+    };
+
+    window.renderProposals = () => {
+        const grid = document.getElementById('proposalsGrid');
+        const filter = document.getElementById('genderFilter').value;
+        grid.innerHTML = '';
+
+        const isUnlocked = (currentUserRole === 'member' || currentUserRole === 'admin');
+
+        proposals.forEach(p => {
+            if (!p.approved && currentUserRole !== 'admin') return;
+            if (filter !== 'ALL' && p.gender !== filter) return;
+
+            const blurClass = isUnlocked ? '' : 'blurred';
+            const lockOverlay = isUnlocked ? '' : `<div class="lock-badge">🔒 ඡායාරූප අගුළු දමා ඇත<br><small>Secret Code යොදා Login වන්න</small></div>`;
+            const cleanDigits = (p.phone || "").replace(/[^0-9]/g, '').slice(-9);
+            const contactHTML = isUnlocked
+                ? `<div class="contact-box">📞 <strong>දුරකථන / WhatsApp:</strong> ${p.phone}<br><a href="https://wa.me/94${cleanDigits}" target="_blank" style="color:#2e7d32; font-weight:bold; font-size:0.85rem;">💬 WhatsApp පණිවිඩයක් යවන්න</a></div>`
+                : `<div class="contact-box" style="background:#fff3e0; border-color:#ffe0b2;">🔒 දුරකථන අංකය බැලීමට <a href="#" onclick="openModal('loginModal'); return false;" style="color:var(--primary); font-weight:bold;">Secret Code</a> යොදා Login වන්න.</div>`;
+
+            const statusBadge = p.approved
+                ? `<span class="badge-verified">✔ උප්පැන්න තහවුරුයි</span>`
+                : `<span style="background:#ef6c00; color:white; padding:2px 7px; border-radius:4px; font-size:0.75rem;">⏳ අනුමැතියට යොමු කර ඇත</span>`;
+
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="card-header">
+                        <span>${p.id} (${p.gender === 'F' ? 'මනාලිය' : 'මනාලයා'})</span>
+                        ${statusBadge}
+                    </div>
+                    <div class="photo-box">
+                        <div class="photo-avatar ${blurClass}"><img src="${p.photo1}" alt="Photo 1"></div>
+                        <div class="photo-avatar ${blurClass}"><img src="${p.photo2}" alt="Photo 2"></div>
+                        ${lockOverlay}
+                    </div>
+                    <div class="card-body">
+                        <p><strong>වයස / උස:</strong> අවු. ${p.age} | ${p.height}</p>
+                        <p><strong>ආගම / කුලය:</strong> ${p.religion}</p>
+                        <p><strong>පදිංචිය:</strong> ${p.city}</p>
+                        <p><strong>රැකියාව:</strong> ${p.job}</p>
+                        <p><strong>නැකත:</strong> ${p.nakatha}</p>
+                        <p style="margin-top:8px; font-style:italic; color:#555;">"${p.desc}"</p>
+                        ${contactHTML}
+                    </div>
+                </div>
+            `;
+        });
+
+        if (grid.innerHTML === '') {
+            grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding:30px; background:white; border-radius:8px;">දැනට පෙන්වීමට යෝජනා නොමැත.</p>`;
+        }
+    };
+
+    window.submitRegistration = async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitRegBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = "⏳ ඡායාරූප සකසමින් පවතී...";
+
+        try {
+            const name = document.getElementById('regName').value.trim();
+            const gender = document.getElementById('regGender').value;
+            const newId = `${gender}-${Math.floor(300 + Math.random() * 600)}`;
+            const age = parseInt(document.getElementById('regAge').value);
+            const height = document.getElementById('regHeight').value.trim();
+            const religion = document.getElementById('regReligion').value.trim();
+            const city = document.getElementById('regCity').value.trim();
+            const job = document.getElementById('regJob').value.trim();
+            const nakathaIdx = document.getElementById('regNakatha').value;
+            const nakatha = nakathList[nakathaIdx];
+            const phone = document.getElementById('regPhone').value.trim();
+            const desc = document.getElementById('regDesc').value.trim();
+            const generatedCode = "CS" + Math.floor(1000 + Math.random() * 9000);
+
+            const photoFiles = document.getElementById('regPhotos').files;
+            let photo1 = createAvatarSVG(newId + " Photo 1", "#f06292", "#880e4f");
+            let photo2 = createAvatarSVG(newId + " Photo 2", "#ba68c8", "#4a148c");
+
+            if (photoFiles.length >= 1) {
+                const compressed1 = await compressImage(photoFiles[0]);
+                if (compressed1) photo1 = compressed1;
+            }
+            if (photoFiles.length >= 2) {
+                const compressed2 = await compressImage(photoFiles[1]);
+                if (compressed2) photo2 = compressed2;
+            } else if (photoFiles.length === 1) {
+                photo2 = photo1;
+            }
+
+            const newProposal = {
+                id: newId, name, gender, age, height, religion, city, job, nakatha, desc, phone,
+                code: generatedCode,
+                approved: useFirebase ? false : true,
+                photo1, photo2,
+                createdAt: Date.now()
+            };
+
+            if (useFirebase) {
+                await addDoc(collection(db, "marriage_proposals"), newProposal);
+            } else {
+                proposals.unshift(newProposal);
+                localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
+                window.renderProposals();
+            }
+
+            const feeText = currency === 'LKR' ? 'රු. 2,000' : '$10 USD';
+            const waMsg = `ආයුබෝවන් CheapSite.lk! මම මංගල යෝජනා සඳහා ලියාපදිංචි වුණා.%0A%0A*අංකය:* ${newId}%0A*නම:* ${name}%0A*නගරය:* ${city}%0A*ගාස්තුව:* ${feeText}%0A%0Aමගේ උප්පැන්න සහතිකය සහ ගෙවීම් රිසිට්පත මෙයට අමුණා එවමි. කරුණාකර මගේ ගිණුම අනුමත කර Secret Code (${generatedCode}) ලබා දෙන්න.`;
+
+            alert(`ඔබේ ලියාපදිංචිය සාර්ථකයි! (අංකය: ${newId})
+දැන් WhatsApp හරහා ගෙවීම් රිසිට්පත සහ උප්පැන්න සහතිකය යොමු කර ඔබේ Secret Code එක ලබා ගන්න.`);
+            window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waMsg}`, '_blank');
+
+            document.getElementById('regForm').reset();
+            window.switchTab('proposals');
+        } catch (err) {
+            alert("දෝෂයක් සිදු විය: " + err.message);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "📲 ලියාපදිංචි වී WhatsApp හරහා ගෙවීම් තහවුරු කරන්න";
+        }
+    };
+
+    window.checkPorondam = () => {
+        const mIdx = parseInt(document.getElementById('maleNakatha').value);
+        const fIdx = parseInt(document.getElementById('femaleNakatha').value);
+
+        let diff = (mIdx - fIdx + 27) % 27 + 1;
+        let matchedCount = 0;
+        const listEl = document.getElementById('porondamList');
+        listEl.innerHTML = '';
+
+        twentyPorondam.forEach((pName, i) => {
+            const isMatch = ((diff + i * 3) % 5 !== 0) && ((diff + i) % 7 !== 0);
+            if (isMatch) matchedCount++;
+
+            listEl.innerHTML += `
+                <div class="p-item ${isMatch ? '' : 'bad'}">
+                    <span>${i + 1}. ${pName}</span>
+                    <strong>${isMatch ? '✔ ගැළපේ' : '✖ නොගැළපේ'}</strong>
+                </div>
+            `;
+        });
+
+        const percentage = Math.round((matchedCount / 20) * 100);
+        document.getElementById('porondamScore').innerText = `පොරොන්දම් 20 න් ${matchedCount} ක් ගැළපේ (${percentage}%)`;
+
+        let verdict = percentage >= 70 ? "🌟 ඉතා සුබයි! විවාහයට ඉතාමත් යෝග්‍යයි." :
+                      percentage >= 50 ? "👍 සුබයි! සාමාන්‍යයෙන් ගැළපීමක් ඇත (හඳහන් පරීක්ෂා කිරීම සුදුසුයි)." :
+                                         "⚠️ ගැළපීම අඩුයි. ජ්‍යෝතිෂ්‍යවේදියෙකු ලවා පරීක්ෂා කරගන්න.";
+
+        document.getElementById('porondamSummary').innerText = verdict;
+        document.getElementById('porondamResult').style.display = 'block';
+    };
+
+    window.openModal = (id) => {
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.style.display = 'flex';
+        if (id === 'loginModal') {
+            setTimeout(() => {
+                const role = document.getElementById('loginRole').value;
+                const target = role === 'admin' ? document.getElementById('adminPassInput') : document.getElementById('secretCodeInput');
+                if (target) target.focus();
+            }, 60);
+        }
+    };
+
+    window.closeModal = (id) => {
+        const m = document.getElementById(id);
+        if (m) m.style.display = 'none';
+    };
+
+    window.toggleLoginFields = () => {
+        const role = document.getElementById('loginRole').value;
+        document.getElementById('memberLoginBox').style.display = role === 'member' ? 'block' : 'none';
+        document.getElementById('adminLoginBox').style.display = role === 'admin' ? 'block' : 'none';
+        setTimeout(() => {
+            const target = role === 'admin' ? document.getElementById('adminPassInput') : document.getElementById('secretCodeInput');
+            if (target) target.focus();
+        }, 50);
+    };
+
+    window.processLogin = () => {
+        const role = document.getElementById('loginRole').value;
+        if (role === 'member') {
+            const code = document.getElementById('secretCodeInput').value.trim().toUpperCase();
+            const valid = proposals.some(p => p.approved && p.code === code) || code === 'VIP2026';
+            if (valid) {
+                currentUserRole = 'member';
+                sessionStorage.setItem('marriage_role', 'member');
+                window.closeModal('loginModal');
+                updateAuthUI();
+                window.renderProposals();
+                alert("✅ සාර්ථකව Login විය! දැන් ඔබට සියලුම ඡායාරූප පැහැදිලිව සහ දුරකථන අංක බැලිය හැක.");
+            } else {
+                alert("❌ වැරදි Secret Code එකකි හෝ ඔබේ ගිණුම තවම අනුමත කර නැත!");
+            }
+        } else {
+            const pass = document.getElementById('adminPassInput').value;
+            if (pass === 'Anuradhapura2027') {
+                currentUserRole = 'admin';
+                sessionStorage.setItem('marriage_role', 'admin');
+                window.closeModal('loginModal');
+                updateAuthUI();
+                window.renderProposals();
+                alert("✅ Admin ලෙස සාර්ථකව Login විය!");
+            } else {
+                alert("❌ Admin මුරපදය වැරදියි!");
+            }
+        }
+    };
+
+    window.logout = () => {
+        currentUserRole = 'guest';
+        sessionStorage.removeItem('marriage_role');
+        updateAuthUI();
+        window.renderProposals();
+        window.switchTab('proposals');
+    };
+
+    function updateAuthUI() {
+        const statusText = document.getElementById('userStatusText');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const adminTab = document.getElementById('adminTabBtn');
+
+        if (currentUserRole === 'member') {
+            statusText.innerText = "🔓 සාමාජික (Member Logged In) - ඡායාරූප සහ අංක විවෘතයි";
+            statusText.style.color = "#2e7d32";
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+            adminTab.style.display = 'none';
+        } else if (currentUserRole === 'admin') {
+            statusText.innerText = "👑 පරිපාලක (Admin Logged In)";
+            statusText.style.color = "#1565c0";
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+            adminTab.style.display = 'inline-block';
+        } else {
+            statusText.innerText = "🔒 අමුත්තෙක් (Guest Mode) - ඡායාරූප බොඳ කර ඇත";
+            statusText.style.color = "var(--primary)";
+            loginBtn.style.display = 'inline-block';
+            logoutBtn.style.display = 'none';
+            adminTab.style.display = 'none';
+        }
+    }
+
+    function renderAdminTable() {
+        const tbody = document.getElementById('adminTableBody');
+        tbody.innerHTML = '';
+        proposals.forEach((p, index) => {
+            const statusHTML = p.approved
+                ? `<span class="status-pill status-approved">✔ අනුමතයි</span>`
+                : `<span class="status-pill status-pending">⏳ අනුමත කරන්න</span>`;
+
+            const approveBtn = p.approved ? '' : `<button type="button" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem; margin-right:4px;" onclick="approveProposal('${p.docId}', ${index})">✔ Approve</button>`;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${p.id}</strong></td>
+                    <td><strong>${p.name || ''}</strong> - වයස ${p.age}, ${p.city} (${p.job})</td>
+                    <td>${p.phone}</td>
+                    <td><span style="background:#eee; padding:3px 6px; border-radius:4px; font-weight:bold;">${p.code}</span></td>
+                    <td>${statusHTML}</td>
+                    <td>
+                        ${approveBtn}
+                        <button type="button" class="btn btn-success" style="padding:4px 8px; font-size:0.8rem;" onclick="sendCodeWA('${p.phone}', '${p.code}', '${p.id}')">📲 Code</button>
+                        <button type="button" class="btn btn-danger" style="padding:4px 8px; font-size:0.8rem;" onclick="deleteProposal('${p.docId}', ${index})">🗑️</button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    window.approveProposal = async (docId, index) => {
+        if (useFirebase && docId && !docId.startsWith('sample')) {
+            await updateDoc(doc(db, "marriage_proposals", docId), { approved: true });
+        } else {
+            proposals[index].approved = true;
+            localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
+            renderAdminTable();
+            window.renderProposals();
+        }
+    };
+
+    window.sendCodeWA = (phone, code, id) => {
+        const cleanPhone = "94" + phone.replace(/[^0-9]/g, '').slice(-9);
+        const msg = `ආයුබෝවන්! CheapSite.lk මංගල යෝජනා සඳහා ඔබේ ගිණුම (${id}) අනුමත කර සක්‍රීය කර ඇත.%0A%0Aඔබේ රහස් කේතය (Secret Code): *${code}*%0A%0Aමෙම කේතය භාවිතා කර Login වී අනෙකුත් යෝජනා වල ඡායාරූප සහ දුරකථන අංක බලාගත හැක.`;
+        window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
+    };
+
+    window.deleteProposal = async (docId, index) => {
+        if (confirm("මෙම මංගල යෝජනාව මැකීමට අවශ්‍යද?")) {
+            if (useFirebase && docId && !docId.startsWith('sample')) {
+                await deleteDoc(doc(db, "marriage_proposals", docId));
+            } else {
+                proposals.splice(index, 1);
+                localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
+                renderAdminTable();
+                window.renderProposals();
+            }
+        }
+    };
+
     populateNakathDropdowns();
     updateAuthUI();
     if (useFirebase) {
         listenToFirebaseProposals();
     } else {
-        renderProposals();
+        window.renderProposals();
     }
-});
-
-// Real-time Firestore Listener
-function listenToFirebaseProposals() {
-    db.collection("marriage_proposals").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
-        const liveData = [];
-        snapshot.forEach((doc) => {
-            liveData.push({ docId: doc.id, ...doc.data() });
-        });
-        proposals = liveData.length > 0 ? liveData : defaultProposals;
-        renderProposals();
-        if (currentUserRole === 'admin') renderAdminTable();
-    }, (error) => {
-        console.error("Firestore read error:", error);
-        renderProposals();
-    });
-}
-
-// Compress uploaded images to Base64 so they save smoothly inside Firestore (< 1MB doc limit)
-function compressImage(file, maxWidth = 450, quality = 0.65) {
-    return new Promise((resolve) => {
-        if (!file || !file.type.startsWith('image/')) {
-            resolve(null);
-            return;
-        }
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            const img = new Image();
-            img.onload = () => {
-                const canvas = document.createElement('canvas');
-                let width = img.width;
-                let height = img.height;
-                if (width > maxWidth) {
-                    height = Math.round((height * maxWidth) / width);
-                    width = maxWidth;
-                }
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-                resolve(canvas.toDataURL('image/jpeg', quality));
-            };
-            img.src = event.target.result;
-        };
-        reader.readAsDataURL(file);
-    });
-}
-
-function populateNakathDropdowns() {
-    const selects = ['regNakatha', 'maleNakatha', 'femaleNakatha'];
-    selects.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.innerHTML = '';
-        nakathList.forEach((n, index) => {
-            let opt = document.createElement('option');
-            opt.value = index;
-            opt.textContent = `${index + 1}. ${n}`;
-            el.appendChild(opt);
-        });
-    });
-}
-
-function toggleCurrency() {
-    currency = currency === 'LKR' ? 'USD' : 'LKR';
-    document.getElementById('currencyBtn').innerText = currency === 'LKR' ? '💱 මුදල් ඒකකය: LKR (රු.)' : '💱 Currency: USD ($)';
-    document.querySelectorAll('.price-tag').forEach(tag => {
-        tag.innerText = currency === 'LKR' ? 'රු. 2,000' : '$10 USD';
-    });
-}
-
-function switchTab(tabId, btnEl) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    if (btnEl) {
-        btnEl.classList.add('active');
-    } else {
-        const fallbackBtn = document.getElementById('tab-' + tabId);
-        if (fallbackBtn) fallbackBtn.classList.add('active');
-    }
-    if (tabId === 'admin') renderAdminTable();
-}
-
-function renderProposals() {
-    const grid = document.getElementById('proposalsGrid');
-    const filter = document.getElementById('genderFilter').value;
-    grid.innerHTML = '';
-
-    const isUnlocked = (currentUserRole === 'member' || currentUserRole === 'admin');
-
-    proposals.forEach(p => {
-        // Hide unapproved proposals from normal guests/members (Admin sees all)
-        if (!p.approved && currentUserRole !== 'admin') return;
-        if (filter !== 'ALL' && p.gender !== filter) return;
-
-        const blurClass = isUnlocked ? '' : 'blurred';
-        const lockOverlay = isUnlocked ? '' : `<div class="lock-badge">🔒 ඡායාරූප අගුළු දමා ඇත<br><small>Secret Code යොදා Login වන්න</small></div>`;
-        const cleanDigits = (p.phone || "").replace(/[^0-9]/g, '').slice(-9);
-        const contactHTML = isUnlocked
-            ? `<div class="contact-box">📞 <strong>දුරකථන / WhatsApp:</strong> ${p.phone}<br><a href="https://wa.me/94${cleanDigits}" target="_blank" style="color:#2e7d32; font-weight:bold; font-size:0.85rem;">💬 WhatsApp පණිවිඩයක් යවන්න</a></div>`
-            : `<div class="contact-box" style="background:#fff3e0; border-color:#ffe0b2;">🔒 දුරකථන අංකය බැලීමට <a href="#" onclick="openModal('loginModal'); return false;" style="color:var(--primary); font-weight:bold;">Secret Code</a> යොදා Login වන්න.</div>`;
-
-        const statusBadge = p.approved
-            ? `<span class="badge-verified">✔ උප්පැන්න තහවුරුයි</span>`
-            : `<span style="background:#ef6c00; color:white; padding:2px 7px; border-radius:4px; font-size:0.75rem;">⏳ අනුමැතියට යොමු කර ඇත</span>`;
-
-        grid.innerHTML += `
-            <div class="card">
-                <div class="card-header">
-                    <span>${p.id} (${p.gender === 'F' ? 'මනාලිය' : 'මනාලයා'})</span>
-                    ${statusBadge}
-                </div>
-                <div class="photo-box">
-                    <div class="photo-avatar ${blurClass}"><img src="${p.photo1}" alt="Photo 1"></div>
-                    <div class="photo-avatar ${blurClass}"><img src="${p.photo2}" alt="Photo 2"></div>
-                    ${lockOverlay}
-                </div>
-                <div class="card-body">
-                    <p><strong>වයස / උස:</strong> අවු. ${p.age} | ${p.height}</p>
-                    <p><strong>ආගම / කුලය:</strong> ${p.religion}</p>
-                    <p><strong>පදිංචිය:</strong> ${p.city}</p>
-                    <p><strong>රැකියාව:</strong> ${p.job}</p>
-                    <p><strong>නැකත:</strong> ${p.nakatha}</p>
-                    <p style="margin-top:8px; font-style:italic; color:#555;">"${p.desc}"</p>
-                    ${contactHTML}
-                </div>
-            </div>
-        `;
-    });
-
-    if (grid.innerHTML === '') {
-        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding:30px; background:white; border-radius:8px;">දැනට පෙන්වීමට යෝජනා නොමැත.</p>`;
-    }
-}
-
-async function submitRegistration(e) {
-    e.preventDefault();
-    const submitBtn = document.getElementById('submitRegBtn');
-    submitBtn.disabled = true;
-    submitBtn.innerText = "⏳ ඡායාරූප සකසමින් පවතී...";
-
-    try {
-        const name = document.getElementById('regName').value.trim();
-        const gender = document.getElementById('regGender').value;
-        const newId = `${gender}-${Math.floor(300 + Math.random() * 600)}`;
-        const age = parseInt(document.getElementById('regAge').value);
-        const height = document.getElementById('regHeight').value.trim();
-        const religion = document.getElementById('regReligion').value.trim();
-        const city = document.getElementById('regCity').value.trim();
-        const job = document.getElementById('regJob').value.trim();
-        const nakathaIdx = document.getElementById('regNakatha').value;
-        const nakatha = nakathList[nakathaIdx];
-        const phone = document.getElementById('regPhone').value.trim();
-        const desc = document.getElementById('regDesc').value.trim();
-        const generatedCode = "CS" + Math.floor(1000 + Math.random() * 9000);
-
-        const photoFiles = document.getElementById('regPhotos').files;
-        let photo1 = createAvatarSVG(newId + " Photo 1", "#f06292", "#880e4f");
-        let photo2 = createAvatarSVG(newId + " Photo 2", "#ba68c8", "#4a148c");
-
-        if (photoFiles.length >= 1) {
-            const compressed1 = await compressImage(photoFiles[0]);
-            if (compressed1) photo1 = compressed1;
-        }
-        if (photoFiles.length >= 2) {
-            const compressed2 = await compressImage(photoFiles[1]);
-            if (compressed2) photo2 = compressed2;
-        } else if (photoFiles.length === 1) {
-            photo2 = photo1;
-        }
-
-        const newProposal = {
-            id: newId, name, gender, age, height, religion, city, job, nakatha, desc, phone,
-            code: generatedCode,
-            approved: useFirebase ? false : true,
-            photo1, photo2,
-            createdAt: Date.now()
-        };
-
-        if (useFirebase) {
-            await db.collection("marriage_proposals").add(newProposal);
-        } else {
-            proposals.unshift(newProposal);
-            localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
-            renderProposals();
-        }
-
-        const feeText = currency === 'LKR' ? 'රු. 2,000' : '$10 USD';
-        const waMsg = `ආයුබෝවන් CheapSite.lk! මම මංගල යෝජනා සඳහා ලියාපදිංචි වුණා.%0A%0A*අංකය:* ${newId}%0A*නම:* ${name}%0A*නගරය:* ${city}%0A*ගාස්තුව:* ${feeText}%0A%0Aමගේ උප්පැන්න සහතිකය සහ ගෙවීම් රිසිට්පත මෙයට අමුණා එවමි. කරුණාකර මගේ ගිණුම අනුමත කර Secret Code (${generatedCode}) ලබා දෙන්න.`;
-
-        alert(`ඔබේ ලියාපදිංචිය සාර්ථකයි! (අංකය: ${newId})
-දැන් WhatsApp හරහා ගෙවීම් රිසිට්පත සහ උප්පැන්න සහතිකය යොමු කර ඔබේ Secret Code එක ලබා ගන්න.`);
-        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waMsg}`, '_blank');
-
-        document.getElementById('regForm').reset();
-        switchTab('proposals');
-    } catch (err) {
-        alert("දෝෂයක් සිදු විය: " + err.message);
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "📲 ලියාපදිංචි වී WhatsApp හරහා ගෙවීම් තහවුරු කරන්න";
-    }
-}
-
-function checkPorondam() {
-    const mIdx = parseInt(document.getElementById('maleNakatha').value);
-    const fIdx = parseInt(document.getElementById('femaleNakatha').value);
-
-    let diff = (mIdx - fIdx + 27) % 27 + 1;
-    let matchedCount = 0;
-    const listEl = document.getElementById('porondamList');
-    listEl.innerHTML = '';
-
-    twentyPorondam.forEach((pName, i) => {
-        const isMatch = ((diff + i * 3) % 5 !== 0) && ((diff + i) % 7 !== 0);
-        if (isMatch) matchedCount++;
-
-        listEl.innerHTML += `
-            <div class="p-item ${isMatch ? '' : 'bad'}">
-                <span>${i + 1}. ${pName}</span>
-                <strong>${isMatch ? '✔ ගැළපේ' : '✖ නොගැළපේ'}</strong>
-            </div>
-        `;
-    });
-
-    const percentage = Math.round((matchedCount / 20) * 100);
-    document.getElementById('porondamScore').innerText = `පොරොන්දම් 20 න් ${matchedCount} ක් ගැළපේ (${percentage}%)`;
-
-    let verdict = percentage >= 70 ? "🌟 ඉතා සුබයි! විවාහයට ඉතාමත් යෝග්‍යයි." :
-                  percentage >= 50 ? "👍 සුබයි! සාමාන්‍යයෙන් ගැළපීමක් ඇත (හඳහන් පරීක්ෂා කිරීම සුදුසුයි)." :
-                                     "⚠️ ගැළපීම අඩුයි. ජ්‍යෝතිෂ්‍යවේදියෙකු ලවා පරීක්ෂා කරගන්න.";
-
-    document.getElementById('porondamSummary').innerText = verdict;
-    document.getElementById('porondamResult').style.display = 'block';
-}
-
-function openModal(id) {
-    const m = document.getElementById(id);
-    if (!m) return;
-    m.style.display = 'flex';
-    if (id === 'loginModal') {
-        setTimeout(() => {
-            const role = document.getElementById('loginRole').value;
-            const target = role === 'admin' ? document.getElementById('adminPassInput') : document.getElementById('secretCodeInput');
-            if (target) target.focus();
-        }, 60);
-    }
-}
-
-function closeModal(id) {
-    const m = document.getElementById(id);
-    if (m) m.style.display = 'none';
-}
-
-function toggleLoginFields() {
-    const role = document.getElementById('loginRole').value;
-    document.getElementById('memberLoginBox').style.display = role === 'member' ? 'block' : 'none';
-    document.getElementById('adminLoginBox').style.display = role === 'admin' ? 'block' : 'none';
-    setTimeout(() => {
-        const target = role === 'admin' ? document.getElementById('adminPassInput') : document.getElementById('secretCodeInput');
-        if (target) target.focus();
-    }, 50);
-}
-
-function processLogin() {
-    const role = document.getElementById('loginRole').value;
-    if (role === 'member') {
-        const code = document.getElementById('secretCodeInput').value.trim().toUpperCase();
-        const valid = proposals.some(p => p.approved && p.code === code) || code === 'VIP2026';
-        if (valid) {
-            currentUserRole = 'member';
-            sessionStorage.setItem('marriage_role', 'member');
-            closeModal('loginModal');
-            updateAuthUI();
-            renderProposals();
-            alert("✅ සාර්ථකව Login විය! දැන් ඔබට සියලුම ඡායාරූප පැහැදිලිව සහ දුරකථන අංක බැලිය හැක.");
-        } else {
-            alert("❌ වැරදි Secret Code එකකි හෝ ඔබේ ගිණුම තවම අනුමත කර නැත!");
-        }
-    } else {
-        const pass = document.getElementById('adminPassInput').value;
-        if (pass === 'Anuradhapura2027') {
-            currentUserRole = 'admin';
-            sessionStorage.setItem('marriage_role', 'admin');
-            closeModal('loginModal');
-            updateAuthUI();
-            renderProposals();
-            alert("✅ Admin ලෙස සාර්ථකව Login විය!");
-        } else {
-            alert("❌ Admin මුරපදය වැරදියි!");
-        }
-    }
-}
-
-function logout() {
-    currentUserRole = 'guest';
-    sessionStorage.removeItem('marriage_role');
-    updateAuthUI();
-    renderProposals();
-    switchTab('proposals');
-}
-
-function updateAuthUI() {
-    const statusText = document.getElementById('userStatusText');
-    const loginBtn = document.getElementById('loginBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
-    const adminTab = document.getElementById('adminTabBtn');
-
-    if (currentUserRole === 'member') {
-        statusText.innerText = "🔓 සාමාජික (Member Logged In) - ඡායාරූප සහ අංක විවෘතයි";
-        statusText.style.color = "#2e7d32";
-        loginBtn.style.display = 'none';
-        logoutBtn.style.display = 'inline-block';
-        adminTab.style.display = 'none';
-    } else if (currentUserRole === 'admin') {
-        statusText.innerText = "👑 පරිපාලක (Admin Logged In)";
-        statusText.style.color = "#1565c0";
-        loginBtn.style.display = 'none';
-        logoutBtn.style.display = 'inline-block';
-        adminTab.style.display = 'inline-block';
-    } else {
-        statusText.innerText = "🔒 අමුත්තෙක් (Guest Mode) - ඡායාරූප බොඳ කර ඇත";
-        statusText.style.color = "var(--primary)";
-        loginBtn.style.display = 'inline-block';
-        logoutBtn.style.display = 'none';
-        adminTab.style.display = 'none';
-    }
-}
-
-function renderAdminTable() {
-    const tbody = document.getElementById('adminTableBody');
-    tbody.innerHTML = '';
-    proposals.forEach((p, index) => {
-        const statusHTML = p.approved
-            ? `<span class="status-pill status-approved">✔ අනුමතයි</span>`
-            : `<span class="status-pill status-pending">⏳ අනුමත කරන්න</span>`;
-
-        const approveBtn = p.approved ? '' : `<button type="button" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem; margin-right:4px;" onclick="approveProposal('${p.docId}', ${index})">✔ Approve</button>`;
-
-        tbody.innerHTML += `
-            <tr>
-                <td><strong>${p.id}</strong></td>
-                <td><strong>${p.name || ''}</strong> - වයස ${p.age}, ${p.city} (${p.job})</td>
-                <td>${p.phone}</td>
-                <td><span style="background:#eee; padding:3px 6px; border-radius:4px; font-weight:bold;">${p.code}</span></td>
-                <td>${statusHTML}</td>
-                <td>
-                    ${approveBtn}
-                    <button type="button" class="btn btn-success" style="padding:4px 8px; font-size:0.8rem;" onclick="sendCodeWA('${p.phone}', '${p.code}', '${p.id}')">📲 Code</button>
-                    <button type="button" class="btn btn-danger" style="padding:4px 8px; font-size:0.8rem;" onclick="deleteProposal('${p.docId}', ${index})">🗑️</button>
-                </td>
-            </tr>
-        `;
-    });
-}
-
-async function approveProposal(docId, index) {
-    if (useFirebase && docId && !docId.startsWith('sample')) {
-        await db.collection("marriage_proposals").doc(docId).update({ approved: true });
-    } else {
-        proposals[index].approved = true;
-        localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
-        renderAdminTable();
-        renderProposals();
-    }
-}
-
-function sendCodeWA(phone, code, id) {
-    const cleanPhone = "94" + phone.replace(/[^0-9]/g, '').slice(-9);
-    const msg = `ආයුබෝවන්! CheapSite.lk මංගල යෝජනා සඳහා ඔබේ ගිණුම (${id}) අනුමත කර සක්‍රීය කර ඇත.%0A%0Aඔබේ රහස් කේතය (Secret Code): *${code}*%0A%0Aමෙම කේතය භාවිතා කර Login වී අනෙකුත් යෝජනා වල ඡායාරූප සහ දුරකථන අංක බලාගත හැක.`;
-    window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
-}
-
-async function deleteProposal(docId, index) {
-    if (confirm("මෙම මංගල යෝජනාව මැකීමට අවශ්‍යද?")) {
-        if (useFirebase && docId && !docId.startsWith('sample')) {
-            await db.collection("marriage_proposals").doc(docId).delete();
-        } else {
-            proposals.splice(index, 1);
-            localStorage.setItem('cheapsite_marriage', JSON.stringify(proposals));
-            renderAdminTable();
-            renderProposals();
-        }
-    }
-}
 </script>
 <script type="module" src="cheapsite-global.js"></script>
 </body>
