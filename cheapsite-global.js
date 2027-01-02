@@ -1,4 +1,4 @@
-// CheapSite.lk Global Script - Unified Navigation, Live Counter, IP Language Switcher & Voice AI Assistant
+// CheapSite.lk Global Script - Unified Navigation, Live Counter, IP Language Switcher, Voice AI Assistant & Global Footer
 (function () {
   // Prevent duplicate execution if script is included multiple times
   if (window.__CS_GLOBAL_LOADED__) return;
@@ -18,9 +18,9 @@
   };
 
   // Remove any previously injected elements
-  document.querySelectorAll("#cs-unified-nav, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window").forEach(el => el.remove());
+  document.querySelectorAll("#cs-unified-nav, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window, #cs-unified-footer").forEach(el => el.remove());
 
-  // 1. Inject Google Font & Global CSS for Unified Navigation & Floating Widgets
+  // 1. Inject Google Font & Global CSS for Unified Navigation, Footer & Floating Widgets
   const style = document.createElement("style");
   style.textContent = `
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
@@ -115,6 +115,38 @@
     .cs-nav-help {
       border: 1px solid #34d399;
       color: #a7f3d0;
+    }
+
+    /* Unified Global Footer */
+    #cs-unified-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 16px 85px 16px;
+      margin-top: 40px;
+      border-top: 2px solid #0f766e;
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      font-size: 13px;
+    }
+
+    #cs-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-bottom: 12px;
+    }
+
+    #cs-footer-links a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    #cs-footer-links a:hover {
+      color: #facc15;
+      text-decoration: underline;
     }
 
     /* Bottom Left: Live Viewer & Language Bar */
@@ -333,7 +365,7 @@
   `;
   document.body.insertBefore(nav, document.body.firstChild);
 
-  function cleanOldHeaders() {
+  function cleanOldHeadersAndFooters() {
     // Keep only the first unified nav if duplicates ever exist
     const allUnified = document.querySelectorAll("#cs-unified-nav");
     for (let i = 1; i < allUnified.length; i++) {
@@ -346,9 +378,31 @@
         }
       }
     });
+    // Hide old static footers so only our unified footer displays
+    document.querySelectorAll("footer").forEach(el => {
+      if (el.id !== "cs-unified-footer") {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
   }
-  cleanOldHeaders();
-  window.addEventListener("DOMContentLoaded", cleanOldHeaders);
+  cleanOldHeadersAndFooters();
+  window.addEventListener("DOMContentLoaded", cleanOldHeadersAndFooters);
+
+  // 2.5 Build Unified Global Footer (With PayHere Required Pages)
+  const footer = document.createElement("footer");
+  footer.id = "cs-unified-footer";
+  footer.innerHTML = `
+    <div id="cs-footer-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Refund Policy</a>
+    </div>
+    <div style="color: #94a3b8; font-size: 12px;">
+      © 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි. | No. 15, Pubudupura, Anuradhapura
+    </div>
+  `;
+  document.body.appendChild(footer);
 
   // 3. Build Bottom-Left Live Counter & IP Country Language Switcher
   const bottomLeft = document.createElement("div");
@@ -525,7 +579,7 @@
     window.speechSynthesis.cancel();
     const cleanText = text.replace(/[*#_`]/g, "");
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    const hasSinhala = /[\u0D80-\u0DFF]/.test(cleanText);
+    const hasSinhala = /[඀-෿]/.test(cleanText);
     utterance.lang = hasSinhala ? "si-LK" : "en-US";
     utterance.rate = 1.0;
     window.speechSynthesis.speak(utterance);
