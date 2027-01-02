@@ -7,24 +7,6 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
-        
-        .top-header {
-            background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
-            color: white;
-            padding: 12px 4%;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-        }
-        .logo-area { font-size: 1.7rem; font-weight: 800; color: white; text-decoration: none; }
-        .logo-area span { color: #f59e0b; }
-        .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
         .btn {
             padding: 8px 14px;
@@ -47,31 +29,6 @@
         .btn-blue { background: #1d4ed8; color: white; }
         .btn-whatsapp { background: #25D366; color: white; }
         .btn-red { background: #ef4444; color: white; padding: 6px 12px; font-size: 0.82rem; }
-
-        .nav-bar {
-            background: #1e293b;
-            border-bottom: 2px solid #f59e0b;
-            padding: 8px 4%;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            white-space: nowrap;
-            scrollbar-width: none;
-        }
-        .nav-bar::-webkit-scrollbar { display: none; }
-        .nav-item {
-            padding: 6px 14px;
-            border-radius: 20px;
-            text-decoration: none;
-            color: #e2e8f0;
-            font-size: 0.85rem;
-            font-weight: 700;
-            background: rgba(255,255,255,0.08);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .nav-item:hover, .nav-item.active { background: #f59e0b; color: #111827; }
 
         .admin-bar {
             display: none;
@@ -256,46 +213,15 @@
             font-weight: 700;
             color: white;
         }
-
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
-        .modal-box { background: white; width: 100%; max-width: 420px; border-radius: 12px; padding: 22px; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }
-        .close-modal { font-size: 1.5rem; cursor: pointer; color: #6b7280; font-weight: bold; }
-
-        footer { background: #1f2937; color: #9ca3af; text-align: center; padding: 20px 15px; font-size: 0.85rem; margin-top: 40px; }
-        footer a { color: #e5e7eb; text-decoration: none; margin: 0 8px; font-weight: 600; }
     </style>
 </head>
 <body id="top">
-
-<header class="top-header">
-    <a href="index.html" class="logo-area">Cheap<span>Site</span>.lk</a>
-    <div class="top-actions">
-        <a href="#serviceBox" class="btn btn-green">🎹 ගීතයකට Music දමාගන්න (රු. 1,500)</a>
-        <a href="#sellBox" class="btn btn-yellow">➕ ගීතයක් විකිණීමට දමන්න</a>
-        <button class="btn btn-dark" id="adminLoginBtn" onclick="openLoginModal()">🔒 Admin</button>
-    </div>
-</header>
-
-<nav class="nav-bar">
-    <a href="index.html" class="nav-item">🏠 ප්‍රධාන පිටුව</a>
-    <a href="software.html" class="nav-item">💻 මෘදුකාංග (Software)</a>
-    <a href="music.html" class="nav-item active">🎵 ගීත හා සංගීතය</a>
-    <a href="books.html" class="nav-item">📚 පොත්පත් (Books)</a>
-    <a href="creations.html" class="nav-item">🎨 නිර්මාණ (Art/Media)</a>
-    <a href="matrimony.html" class="nav-item">💍 මංගල යෝජනා</a>
-    <a href="jobs.html" class="nav-item">💼 රැකියා (Jobs)</a>
-    <a href="help.html" class="nav-item">🤝 උදව් උපකාර (Free)</a>
-</nav>
 
 <div class="admin-bar" id="adminBar">
     <div class="admin-tabs">
         <button class="tab-btn active" id="tabApproved" onclick="switchAdminTab('approved')">✅ අනුමත ගීත</button>
         <button class="tab-btn" id="tabPending" onclick="switchAdminTab('pending')">⏳ අනුමැතියට ඇති ගීත (<span id="pendingCount">0</span>)</button>
-        <a href="#adminBox" class="tab-btn" style="background:#2563eb;">⚙️ බැංකු / WhatsApp සැකසුම්</a>
-        <a href="admin.html" class="tab-btn" style="background:#10b981;">📊 Admin පුවරුව</a>
     </div>
-    <button class="btn btn-red" onclick="adminLogout()">Logout</button>
 </div>
 
 <div class="container">
@@ -309,42 +235,7 @@
         </div>
     </div>
 
-    <!-- BOX 1: ADMIN SETTINGS -->
-    <div class="panel-box" id="adminBox">
-        <h3>
-            <span>🛠️ Admin ගෙවීම් සහ WhatsApp සැකසුම් (Firebase)</span>
-            <a href="#top" class="btn btn-red">✖ වසන්න</a>
-        </h3>
-        <div class="form-grid">
-            <div class="form-group">
-                <label>Admin WhatsApp අංකය</label>
-                <input type="text" id="cfgWhatsapp" value="94770000000" oninput="updateLiveLinks()">
-            </div>
-            <div class="form-group">
-                <label>බැංකුව (Bank Name)</label>
-                <input type="text" id="cfgBank" value="ලංකා බැංකුව (Bank of Ceylon)">
-            </div>
-            <div class="form-group">
-                <label>ගිණුම් හිමියා (Account Name)</label>
-                <input type="text" id="cfgAccName" value="ඩබ්.එම්.ආර්.බී. විජේසිංහ">
-            </div>
-            <div class="form-group">
-                <label>ගිණුම් අංකය (Account Number)</label>
-                <input type="text" id="cfgAccNo" value="76747462">
-            </div>
-            <div class="form-group">
-                <label>ශාඛාව (Branch)</label>
-                <input type="text" id="cfgBranch" value="අනුරාධපුර නගර ශාඛාව">
-            </div>
-            <div class="form-group">
-                <label>PayHere / Card Payment Link</label>
-                <input type="url" id="cfgCardUrl" placeholder="https://payhere.lk/..." oninput="updateLiveLinks()">
-            </div>
-        </div>
-        <button type="button" class="btn btn-blue" onclick="saveAdminSettings()">💾 සැකසුම් සුරකින්න</button>
-    </div>
-
-    <!-- BOX 2: PUT MUSIC TO LYRICS SERVICE (RS. 1500) -->
+    <!-- BOX 1: PUT MUSIC TO LYRICS SERVICE (RS. 1500) -->
     <div class="panel-box" id="serviceBox">
         <h3>
             <span>🎹 ඔබේ පද රචනයට Music දමාගන්න (රු. 1,500)</span>
@@ -369,12 +260,12 @@
             <label>ඔබේ පද රචනය (Lyrics) *</label>
             <textarea id="srvLyrics" rows="4" placeholder="ඔබ ලියූ ගීතයේ පද ටික මෙතැන Paste කරන්න..." oninput="updateLiveLinks()"></textarea>
         </div>
-        <a id="waServiceLink" href="https://wa.me/94770000000" target="_blank" class="btn btn-whatsapp">
+        <a id="waServiceLink" href="https://wa.me/94776216546" target="_blank" class="btn btn-whatsapp">
             💬 WhatsApp හරහා ඇණවුම යොමු කරන්න
         </a>
     </div>
 
-    <!-- BOX 3: SELL SONG / LYRICS -->
+    <!-- BOX 2: SELL SONG / LYRICS -->
     <div class="panel-box" id="sellBox">
         <h3>
             <span>🎤 ගීතයක් හෝ පද රචනයක් විකිණීමට දමන්න</span>
@@ -434,14 +325,14 @@
 
             <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
                 <button type="submit" id="submitSongBtn" class="btn btn-yellow">🚀 අනුමැතිය සඳහා යොමු කරන්න</button>
-                <a id="waSellLink" href="https://wa.me/94770000000" target="_blank" class="btn btn-whatsapp">
+                <a id="waSellLink" href="https://wa.me/94776216546" target="_blank" class="btn btn-whatsapp">
                     💬 WhatsApp හරහා Admin දැනුවත් කරන්න
                 </a>
             </div>
         </form>
     </div>
 
-    <!-- BOX 4: CHECKOUT / BUY SONG -->
+    <!-- BOX 3: CHECKOUT / BUY SONG -->
     <div class="panel-box" id="checkoutBox">
         <h3>
             <span>💳 ගීතය මිලදී ගැනීම (Checkout)</span>
@@ -509,38 +400,10 @@
 
 </div>
 
-<!-- Admin Login Modal -->
-<div class="modal" id="loginModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <h3>🔒 Admin Login</h3>
-            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
-        </div>
-        <form onsubmit="adminLogin(event)">
-            <div class="form-group">
-                <label>Admin Email:</label>
-                <input type="email" id="adminEmail" required>
-            </div>
-            <div class="form-group">
-                <label>Password:</label>
-                <input type="password" id="adminPassword" required>
-            </div>
-            <button type="submit" class="btn btn-yellow" style="width:100%; justify-content:center; padding:10px;">Login වන්න</button>
-        </form>
-    </div>
-</div>
-
-<footer>
-    <a href="policies.html#terms">Terms & Conditions</a> |
-    <a href="policies.html#privacy">Privacy Policy</a> |
-    <a href="policies.html#refund">Refund Policy</a>
-    <p style="margin-top:8px; font-size:0.78rem; color:#94a3b8;">© 2026 CheapSite.lk - All Rights Reserved.</p>
-</footer>
-
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, getDoc, setDoc, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, getDoc, setDoc, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
@@ -552,7 +415,7 @@
         appId: "1:791191649732:web:ffb77cbad39f61bd717891"
     };
 
-    const app = initializeApp(firebaseConfig);
+    const app = initializeApp(firebaseConfig, "musicAppInstance");
     const db = getFirestore(app);
     const auth = getAuth(app);
 
@@ -562,7 +425,7 @@
     let selectedSong = { code: "M-1001", title: "ගීතය", creator: "", price: 1500 };
 
     let config = {
-        whatsapp: "94770000000",
+        whatsapp: "94776216546",
         bank: "ලංකා බැංකුව (Bank of Ceylon)",
         accName: "ඩබ්.එම්.ආර්.බී. විජේසිංහ",
         accNo: "76747462",
@@ -570,53 +433,55 @@
         cardUrl: ""
     };
 
-    // Auth State Listener
-    onAuthStateChanged(auth, (user) => {
-        isAdmin = !!user;
-        document.getElementById('adminBar').style.display = isAdmin ? 'flex' : 'none';
-        document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
-        document.getElementById('musicTermsWrap').style.display = isAdmin ? 'none' : 'block';
-        calcMusicCommission();
-        renderSongs();
-    });
-
-    // Load Admin Settings from Firestore
-    async function loadSettings() {
-        try {
-            const snap = await getDoc(doc(db, "settings", "musicPayment"));
-            if (snap.exists()) {
-                config = { ...config, ...snap.data() };
-            }
-            document.getElementById("cfgWhatsapp").value = config.whatsapp;
-            document.getElementById("cfgBank").value = config.bank;
-            document.getElementById("cfgAccName").value = config.accName;
-            document.getElementById("cfgAccNo").value = config.accNo;
-            document.getElementById("cfgBranch").value = config.branch;
-            document.getElementById("cfgCardUrl").value = config.cardUrl || "";
-            updateLiveLinks();
-        } catch (err) {
-            console.log("Using default settings:", err.message);
+    // Check global admin session or Firebase Auth
+    function checkAdminStatus() {
+        const sessionAdmin = sessionStorage.getItem('cheapsite_admin') === 'true' || localStorage.getItem('cheapsite_admin') === 'true';
+        if (sessionAdmin && !isAdmin) {
+            isAdmin = true;
+            document.getElementById('adminBar').style.display = 'flex';
+            document.getElementById('musicTermsWrap').style.display = 'none';
+            calcMusicCommission();
+            renderSongs();
         }
     }
 
-    window.saveAdminSettings = async () => {
-        if (!isAdmin) return alert("Admin පමණක් අවසර ඇත!");
-        config.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "94770000000";
-        config.bank = document.getElementById("cfgBank").value.trim();
-        config.accName = document.getElementById("cfgAccName").value.trim();
-        config.accNo = document.getElementById("cfgAccNo").value.trim();
-        config.branch = document.getElementById("cfgBranch").value.trim();
-        config.cardUrl = document.getElementById("cfgCardUrl").value.trim();
-
-        try {
-            await setDoc(doc(db, "settings", "musicPayment"), config, { merge: true });
-            updateLiveLinks();
-            alert("✅ Admin සැකසුම් Firebase වෙත සාර්ථකව සුරකින ලදී!");
-            window.location.hash = "#top";
-        } catch (err) {
-            alert("දෝෂයකි: " + err.message);
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            isAdmin = true;
+            document.getElementById('adminBar').style.display = 'flex';
+            document.getElementById('musicTermsWrap').style.display = 'none';
+            calcMusicCommission();
+            renderSongs();
+        } else {
+            checkAdminStatus();
         }
-    };
+    });
+
+    // Load Global & Music Settings from Firestore
+    async function loadSettings() {
+        try {
+            const globalSnap = await getDoc(doc(db, "settings", "global_config"));
+            if (globalSnap.exists()) {
+                const gData = globalSnap.data();
+                if (gData.whatsapp) config.whatsapp = gData.whatsapp;
+                if (gData.bankName) config.bank = gData.bankName;
+                if (gData.accountName) config.accName = gData.accountName;
+                if (gData.accountNumber) config.accNo = gData.accountNumber;
+                if (gData.branch) config.branch = gData.branch;
+                if (gData.payhereMerchantId) config.cardUrl = gData.payhereMerchantId;
+            }
+            const musicSnap = await getDoc(doc(db, "settings", "musicPayment"));
+            if (musicSnap.exists()) {
+                const mData = musicSnap.data();
+                config = { ...config, ...mData };
+                if (config.whatsapp === "94770000000") config.whatsapp = "94776216546";
+            }
+            updateLiveLinks();
+        } catch (err) {
+            console.log("Using default settings:", err.message);
+            updateLiveLinks();
+        }
+    }
 
     // Generate Auto-Incrementing Music Code (M-1001, M-1002...)
     async function generateMusicCode() {
@@ -762,7 +627,7 @@
             `<strong>👤 ගිණුම් හිමියා:</strong> ${config.accName}<br>` +
             `<strong>🔢 ගිණුම් අංකය:</strong> <strong>${config.accNo}</strong>`;
 
-        if (config.cardUrl) {
+        if (config.cardUrl && config.cardUrl.startsWith("http")) {
             document.getElementById("gatewayLinkDiv").style.display = "block";
             document.getElementById("gatewayAnchor").href = config.cardUrl;
         } else {
@@ -772,7 +637,7 @@
     };
 
     window.updateLiveLinks = () => {
-        const wa = (document.getElementById("cfgWhatsapp").value.trim() || config.whatsapp);
+        const wa = config.whatsapp || "94776216546";
 
         const buyer = document.getElementById("buyerName").value.trim() || "පාරිභෝගිකයා";
         const ref = document.getElementById("bankRef").value.trim() || "රිසිට්පත අමුණා ඇත";
@@ -859,7 +724,9 @@ ${srvLyrics}`;
         let html = "";
         filtered.forEach((s) => {
             const isSong = s.type === "song";
-            const lines = (s.lyrics || "").split("\n").filter(l => l.trim() !== "").slice(0, 4).join("\n");
+            const lines = (s.lyrics || "").split("
+").filter(l => l.trim() !== "").slice(0, 4).join("
+");
             const code = s.code || s.id.substring(0, 6).toUpperCase();
 
             html += `
@@ -911,24 +778,9 @@ ${srvLyrics}`;
         renderSongs();
     };
 
-    window.openLoginModal = () => { document.getElementById('loginModal').style.display = 'flex'; };
-    window.closeLoginModal = () => { document.getElementById('loginModal').style.display = 'none'; };
-
-    window.adminLogin = async (e) => {
-        e.preventDefault();
-        try {
-            await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
-            closeLoginModal();
-        } catch (err) {
-            alert("Login අසාර්ථකයි! Email හෝ Password පරීක්ෂා කරන්න.");
-        }
-    };
-
-    window.adminLogout = async () => { await signOut(auth); };
-
+    checkAdminStatus();
     loadSettings().then(() => loadSongs());
 </script>
-
+<script type="module" src="cheapsite-global.js"></script>
 </body>
-<script src="cheapsite-global.js"></script>
 </html>
