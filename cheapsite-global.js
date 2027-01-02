@@ -1,10 +1,10 @@
-// CheapSite.lk Global Script - Unified Navigation, Live Counter, IP Language Switcher, Voice AI Assistant & Global Footer
+// CheapSite.lk Global Script - Unified Navigation, Global Admin Panel, Live Counter, IP Language Switcher, Voice AI Assistant & Global Footer
 (function () {
-  // Prevent duplicate execution if script is included multiple times
   if (window.__CS_GLOBAL_LOADED__) return;
   window.__CS_GLOBAL_LOADED__ = true;
 
   const WORKER_URL = "https://dawn-mud-6f84.ranjikekirawa.workers.dev";
+  const ADMIN_PASS = "Anuradhapura2027";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDpK1ayTMsPVK2ujiwwEsZvtPhe63nVg6g",
@@ -17,23 +17,41 @@
     measurementId: "G-Y5YP574NBY"
   };
 
-  // Remove any previously injected elements
-  document.querySelectorAll("#cs-unified-nav, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window, #cs-unified-footer, #cs-help-bar").forEach(el => el.remove());
+  window.csIsAdmin = localStorage.getItem("cs_admin_logged") === "true";
 
-  // 1. Inject Google Font & Global CSS for Unified Navigation & Floating Widgets
+  function broadcastAdminState() {
+    window.csIsAdmin = localStorage.getItem("cs_admin_logged") === "true";
+    const btn = document.getElementById("cs-global-admin-btn");
+    if (btn) {
+      btn.innerHTML = window.csIsAdmin ? "⚙️ Admin Panel" : "🔒 Admin";
+      btn.style.background = window.csIsAdmin ? "#10b981" : "rgba(255,255,255,0.14)";
+      btn.style.color = window.csIsAdmin ? "#0f172a" : "#ffffff";
+    }
+    window.dispatchEvent(new CustomEvent("csAdminChanged", { detail: { isAdmin: window.csIsAdmin } }));
+  }
+
+  document.addEventListener("keydown", function (e) {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+    const isEditable = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable);
+    if (isEditable && (e.key === "a" || e.key === "A")) {
+      e.stopPropagation();
+    }
+  }, true);
+
+  document.querySelectorAll("#cs-unified-nav, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window, #cs-unified-footer, #cs-help-bar, #cs-admin-modal").forEach(el => el.remove());
+
   const style = document.createElement("style");
   style.textContent = `
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
 
-    /* Hide all old page navbars and top headers so ONLY the unified bar shows */
     body > nav:not(#cs-unified-nav),
     body > header:first-of-type:not(#cs-unified-nav),
     body > div > nav:not(#cs-unified-nav),
-    body > div > header:first-of-type:not(#cs-unified-nav) {
+    body > div > header:first-of-type:not(#cs-unified-nav),
+    #cs-help-bar {
       display: none !important;
     }
 
-    /* Guarantee only ONE unified nav ever displays even if cached script runs alongside */
     #cs-unified-nav ~ #cs-unified-nav {
       display: none !important;
     }
@@ -51,7 +69,7 @@
     }
 
     #cs-nav-inner {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       display: flex;
       flex-wrap: nowrap;
@@ -59,7 +77,9 @@
       justify-content: space-between;
       gap: 10px;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+    #cs-nav-inner::-webkit-scrollbar { display: none; }
 
     #cs-brand {
       font-size: 1.35rem;
@@ -73,9 +93,7 @@
       flex-shrink: 0;
     }
 
-    #cs-brand span {
-      color: #facc15;
-    }
+    #cs-brand span { color: #facc15; }
 
     #cs-nav-links {
       display: flex;
@@ -95,6 +113,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       transition: all 0.2s ease;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .cs-nav-btn:hover {
@@ -102,7 +121,6 @@
       color: #ffffff;
     }
 
-    /* Active Page Highlight in Bright Gold/Yellow */
     .cs-nav-btn.cs-active,
     .cs-nav-help.cs-active {
       background: #facc15 !important;
@@ -117,7 +135,53 @@
       color: #a7f3d0;
     }
 
-    /* Unified Global Footer */
+    #cs-global-admin-btn {
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    #cs-admin-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      font-family: 'Noto Sans Sinhala', sans-serif;
+    }
+
+    .cs-admin-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      color: #1e293b;
+    }
+
+    .cs-admin-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cs-fld { margin-bottom: 10px; }
+    .cs-fld label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .cs-fld input { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; }
+    .cs-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cs-quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+    .cs-quick-links a { background: #f1f5f9; color: #0f172a; text-decoration: none; font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 6px; text-align: center; border: 1px solid #cbd5e1; }
+    .cs-quick-links a:hover { background: #facc15; }
+
     #cs-unified-footer {
       background: #0f172a;
       color: #cbd5e1;
@@ -149,7 +213,6 @@
       text-decoration: underline;
     }
 
-    /* Bottom Left: Live Viewer & Language Bar */
     #cs-bottom-left {
       position: fixed;
       bottom: 14px;
@@ -206,7 +269,6 @@
       border-color: #14b8a6;
     }
 
-    /* Bottom Right: Floating Voice AI Chatbot */
     #cs-ai-trigger {
       position: fixed;
       bottom: 14px;
@@ -228,9 +290,7 @@
       transition: transform 0.2s;
     }
 
-    #cs-ai-trigger:hover {
-      transform: scale(1.04);
-    }
+    #cs-ai-trigger:hover { transform: scale(1.04); }
 
     #cs-ai-window {
       position: fixed;
@@ -321,18 +381,14 @@
       font-size: 14px;
     }
 
-    /* Hide Google Translate Top Banner */
     .goog-te-banner-frame.skiptranslate,
     #goog-gt-tt {
       display: none !important;
     }
-    body {
-      top: 0px !important;
-    }
+    body { top: 0px !important; }
   `;
   document.head.appendChild(style);
 
-  // 2. Build Unified Navigation Bar (All 9 Pages in One Clean Row)
   const navItems = [
     { name: "🏠 මුල් පිටුව", href: "index.html" },
     { name: "💼 රැකියා (Jobs)", href: "jobs.html" },
@@ -360,16 +416,115 @@
   nav.innerHTML = `
     <div id="cs-nav-inner">
       <a href="index.html" id="cs-brand">CheapSite<span>.lk</span></a>
-      <div id="cs-nav-links">${linksHtml}</div>
+      <div id="cs-nav-links">
+        ${linksHtml}
+        <button type="button" id="cs-global-admin-btn" class="cs-nav-btn">${window.csIsAdmin ? "⚙️ Admin Panel" : "🔒 Admin"}</button>
+      </div>
     </div>
   `;
   document.body.insertBefore(nav, document.body.firstChild);
 
-  function cleanOldHeaders() {
-    const allUnified = document.querySelectorAll("#cs-unified-nav");
-    for (let i = 1; i < allUnified.length; i++) {
-      allUnified[i].remove();
+  const adminModal = document.createElement("div");
+  adminModal.id = "cs-admin-modal";
+  adminModal.innerHTML = `
+    <div class="cs-admin-box">
+      <div class="cs-admin-hdr">
+        <h3 style="margin:0; font-size:16px;">🛡️ CheapSite.lk පොදු Admin පුවරුව</h3>
+        <span id="cs-admin-close" style="font-size:22px; cursor:pointer; font-weight:bold; color:#64748b;">&times;</span>
+      </div>
+
+      <div id="cs-admin-login-view">
+        <div class="cs-fld">
+          <label>Admin මුරපදය (Password):</label>
+          <input type="password" id="cs-global-pass" placeholder="මුරපදය ඇතුළත් කරන්න..." />
+        </div>
+        <button type="button" id="cs-global-login-submit" style="width:100%; background:#0f766e; color:white; border:none; padding:10px; border-radius:8px; font-weight:700; cursor:pointer;">🔓 Login වන්න</button>
+      </div>
+
+      <div id="cs-admin-panel-view" style="display:none;">
+        <div style="background:#ecfdf5; border:1px solid #10b981; padding:8px 12px; border-radius:8px; font-size:12px; color:#065f46; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <span>✅ Admin Mode සක්‍රීයයි (සියලුම පිටුවල Approve/Delete බටන් දැන් පෙනේ)</span>
+          <button type="button" id="cs-global-logout-btn" style="background:#ef4444; color:white; border:none; padding:4px 10px; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer;">Logout</button>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:#334155;">📂 අනුමැතියට ඇති දැන්වීම් පරීක්ෂා කිරීමට පිටුව තෝරන්න:</div>
+        <div class="cs-quick-links">
+          <a href="index.html">🏠 මුල් පිටුව</a>
+          <a href="jobs.html">💼 රැකියා</a>
+          <a href="services.html">🛠️ සේවා</a>
+          <a href="marriage.html">💍 මංගල</a>
+          <a href="books.html">📚 පොත්</a>
+          <a href="music.html">🎵 ගීත</a>
+          <a href="art.html">🎨 නිර්මාණ</a>
+          <a href="software.html">💻 Software</a>
+          <a href="help.html">🤝 උදව්</a>
+        </div>
+
+        <div style="border-top:1px solid #e2e8f0; padding-top:12px; margin-top:8px;">
+          <h4 style="font-size:14px; margin-bottom:10px; color:#0f172a;">🏦 බැංකු, PayHere සහ ගාස්තු සැකසුම් (Settings)</h4>
+          <div class="cs-grid-2">
+            <div class="cs-fld"><label>සාමාන්‍ය ගාස්තුව (Rs.):</label><input type="number" id="cs-set-fee" value="500" /></div>
+            <div class="cs-fld"><label>Featured ගාස්තුව (Rs.):</label><input type="number" id="cs-set-featured" value="1500" /></div>
+          </div>
+          <div class="cs-fld"><label>PayHere Merchant ID:</label><input type="text" id="cs-set-payhere" placeholder="උදා: 122XXXX" /></div>
+          <div class="cs-grid-2">
+            <div class="cs-fld"><label>බැංකුවේ නම:</label><input type="text" id="cs-set-bank" value="ලංකා බැංකුව (Bank of Ceylon)" /></div>
+            <div class="cs-fld"><label>ශාඛාව:</label><input type="text" id="cs-set-branch" value="අනුරාධපුර නගර ශාඛාව" /></div>
+          </div>
+          <div class="cs-grid-2">
+            <div class="cs-fld"><label>ගිණුම් හිමියාගේ නම:</label><input type="text" id="cs-set-accname" value="ඩබ්.එම්.ආර්.බී. විජේසිංහ" /></div>
+            <div class="cs-fld"><label>ගිණුම් අංකය:</label><input type="text" id="cs-set-accno" value="76747462" /></div>
+          </div>
+          <div class="cs-fld"><label>Admin WhatsApp අංකය (94 සමඟ):</label><input type="text" id="cs-set-wa" value="94776216546" /></div>
+          <button type="button" id="cs-save-settings-btn" style="width:100%; background:#facc15; color:#0f172a; border:none; padding:10px; border-radius:8px; font-weight:700; cursor:pointer;">💾 සැකසුම් සුරකින්න (Save Settings)</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(adminModal);
+
+  function updateAdminModalView() {
+    const isLogged = localStorage.getItem("cs_admin_logged") === "true";
+    document.getElementById("cs-admin-login-view").style.display = isLogged ? "none" : "block";
+    document.getElementById("cs-admin-panel-view").style.display = isLogged ? "block" : "none";
+    if (isLogged) loadGlobalPaymentSettings();
+  }
+
+  document.getElementById("cs-global-admin-btn").onclick = () => {
+    updateAdminModalView();
+    adminModal.style.display = "flex";
+  };
+
+  document.getElementById("cs-admin-close").onclick = () => {
+    adminModal.style.display = "none";
+  };
+
+  document.getElementById("cs-global-login-submit").onclick = () => {
+    const pass = document.getElementById("cs-global-pass").value.trim();
+    if (pass === ADMIN_PASS) {
+      localStorage.setItem("cs_admin_logged", "true");
+      document.getElementById("cs-global-pass").value = "";
+      broadcastAdminState();
+      updateAdminModalView();
+    } else {
+      alert("❌ මුරපදය වැරදියි!");
     }
+  };
+
+  document.getElementById("cs-global-pass").addEventListener("keypress", e => {
+    if (e.key === "Enter") document.getElementById("cs-global-login-submit").click();
+  });
+
+  document.getElementById("cs-global-logout-btn").onclick = () => {
+    localStorage.removeItem("cs_admin_logged");
+    broadcastAdminState();
+    adminModal.style.display = "none";
+  };
+
+  function cleanOldElements() {
+    const allUnified = document.querySelectorAll("#cs-unified-nav");
+    for (let i = 1; i < allUnified.length; i++) allUnified[i].remove();
+
     document.querySelectorAll("nav, header").forEach(el => {
       if (el.id !== "cs-unified-nav" && !el.closest("#cs-unified-nav")) {
         if (el.offsetTop < 250 && el.offsetHeight < 180) {
@@ -377,37 +532,34 @@
         }
       }
     });
-    // Hide old static footers so only our unified footer displays
+
     document.querySelectorAll("footer").forEach(el => {
       if (el.id !== "cs-unified-footer") {
         el.style.setProperty("display", "none", "important");
       }
     });
-    // Redirect any broken admin.html link to index.html
-    document.querySelectorAll("a[href*='admin.html'], button[onclick*='admin.html']").forEach(el => {
-      if (el.tagName === "A") {
-        el.href = "index.html";
-      } else {
-        el.setAttribute("onclick", "window.location.href='index.html'");
+
+    document.querySelectorAll("button, a").forEach(el => {
+      if (el.closest("#cs-unified-nav") || el.closest("#cs-admin-modal") || el.closest("#cs-ai-window")) return;
+      const txt = (el.innerText || "").trim();
+      const onclickAttr = el.getAttribute("onclick") || "";
+      if (
+        el.id === "adminLoginBtn" ||
+        onclickAttr.includes("openLoginModal") ||
+        onclickAttr.includes("openAdminPanel") ||
+        txt === "🔒 Admin" ||
+        txt === "🔒 Help Admin" ||
+        txt === "🔒 Service Admin" ||
+        txt === "🔒 Marriage Admin"
+      ) {
+        el.style.setProperty("display", "none", "important");
       }
     });
   }
-  cleanOldHeaders();
-  window.addEventListener("DOMContentLoaded", cleanOldHeaders);
+  cleanOldElements();
+  window.addEventListener("DOMContentLoaded", cleanOldElements);
+  setTimeout(cleanOldElements, 600);
 
-  // Only on help.html: add the missing Help Request & Help Admin buttons cleanly
-  if (rawPath === "help.html") {
-    const helpBar = document.createElement("div");
-    helpBar.id = "cs-help-bar";
-    helpBar.style.cssText = "background:#f1f5f9; border-bottom:1px solid #cbd5e1; padding:10px 16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; font-family:'Noto Sans Sinhala', sans-serif;";
-    helpBar.innerHTML = `
-      <button onclick="if(typeof openRequestModal==='function') openRequestModal();" style="background:#facc15; color:#0f172a; border:none; border-radius:9999px; padding:7px 16px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.12);">➕ නව උදව් ඉල්ලීමක් ඉදිරිපත් කරන්න</button>
-      <button onclick="if(typeof openAdminPanel==='function') openAdminPanel();" style="background:#1e293b; color:#ffffff; border:none; border-radius:9999px; padding:7px 16px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.12);">🔒 Help Admin</button>
-    `;
-    nav.insertAdjacentElement("afterend", helpBar);
-  }
-
-  // 2.5 Build Unified Global Footer (With PayHere Required Pages)
   const footer = document.createElement("footer");
   footer.id = "cs-unified-footer";
   footer.innerHTML = `
@@ -418,12 +570,11 @@
       <a href="terms.html">Terms & Refund Policy</a>
     </div>
     <div style="color: #94a3b8; font-size: 12px;">
-      © 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි. | No. 15, Pubudupura, Anuradhapura
+      © 2026 CheapSite.lk - සියලුම හිමිකම් ඇවිරිණි. | No. 15, Pubudupura, Anuradhapura | 📞 077 621 6546
     </div>
   `;
   document.body.appendChild(footer);
 
-  // 3. Build Bottom-Left Live Counter & IP Country Language Switcher
   const bottomLeft = document.createElement("div");
   bottomLeft.id = "cs-bottom-left";
   bottomLeft.innerHTML = `
@@ -435,8 +586,8 @@
     </div>
     <div class="cs-pill-box" id="cs-lang-bar">
       <span>🌐 භාෂාව:</span>
-      <button class="cs-lang-btn" onclick="csSetLang('si')">🇱🇰 සිංහල</button>
-      <button class="cs-lang-btn" onclick="csSetLang('en')">🇬🇧 English</button>
+      <button type="button" class="cs-lang-btn" onclick="csSetLang('si')">🇱🇰 සිංහල</button>
+      <button type="button" class="cs-lang-btn" onclick="csSetLang('en')">🇬🇧 English</button>
       <span id="cs-auto-country-btn"></span>
     </div>
     <div id="google_translate_element" style="display:none;"></div>
@@ -485,35 +636,36 @@
       const info = countryLangMap[data.country_code];
       if (info) {
         document.getElementById("cs-auto-country-btn").innerHTML =
-          `<button class="cs-lang-btn" onclick="csSetLang('${info.code}')">${info.label}</button>`;
+          `<button type="button" class="cs-lang-btn" onclick="csSetLang('${info.code}')">${info.label}</button>`;
       }
     })
     .catch(() => {});
 
-  // 4. Live Viewer & Total Views via Firebase Firestore
-  function initLiveCounter() {
+  let compatDb = null;
+
+  function initFirebaseCompat() {
     if (typeof firebase === "undefined") {
       const s1 = document.createElement("script");
       s1.src = "https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js";
       s1.onload = () => {
         const s2 = document.createElement("script");
         s2.src = "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js";
-        s2.onload = connectFirestoreCounter;
+        s2.onload = connectFirestoreServices;
         document.head.appendChild(s2);
       };
       document.head.appendChild(s1);
     } else {
-      connectFirestoreCounter();
+      connectFirestoreServices();
     }
   }
 
-  function connectFirestoreCounter() {
+  function connectFirestoreServices() {
     try {
       if (!firebase.apps.length) {
         firebase.initializeApp(firebaseConfig);
       }
-      const db = firebase.firestore();
-      const statsRef = db.collection("site_stats").doc("global");
+      compatDb = firebase.firestore();
+      const statsRef = compatDb.collection("site_stats").doc("global");
 
       if (!sessionStorage.getItem("cs_counted")) {
         statsRef.set({ views: firebase.firestore.FieldValue.increment(1) }, { merge: true });
@@ -528,7 +680,7 @@
 
       const sessionId = sessionStorage.getItem("cs_sid") || ("u_" + Math.random().toString(36).substr(2, 9));
       sessionStorage.setItem("cs_sid", sessionId);
-      const presenceRef = db.collection("online_users").doc(sessionId);
+      const presenceRef = compatDb.collection("online_users").doc(sessionId);
 
       function pingPresence() {
         presenceRef.set({ lastSeen: Date.now() });
@@ -536,7 +688,7 @@
       pingPresence();
       setInterval(pingPresence, 25000);
 
-      db.collection("online_users").onSnapshot(snap => {
+      compatDb.collection("online_users").onSnapshot(snap => {
         const now = Date.now();
         let active = 0;
         snap.forEach(d => {
@@ -546,12 +698,50 @@
       });
     } catch (e) {}
   }
-  initLiveCounter();
+  initFirebaseCompat();
 
-  // 5. Floating Voice AI Chatbot
+  async function loadGlobalPaymentSettings() {
+    if (!compatDb) return;
+    try {
+      const snap = await compatDb.collection("settings").doc("payment").get();
+      if (snap.exists) {
+        const d = snap.data();
+        if (d.adFeeAmount !== undefined) document.getElementById("cs-set-fee").value = d.adFeeAmount;
+        if (d.featuredFeeAmount !== undefined) document.getElementById("cs-set-featured").value = d.featuredFeeAmount;
+        if (d.payhereMerchantId !== undefined) document.getElementById("cs-set-payhere").value = d.payhereMerchantId;
+        if (d.bankName) document.getElementById("cs-set-bank").value = d.bankName;
+        if (d.branch) document.getElementById("cs-set-branch").value = d.branch;
+        if (d.accName) document.getElementById("cs-set-accname").value = d.accName;
+        if (d.accNo) document.getElementById("cs-set-accno").value = d.accNo;
+        if (d.adminWhatsapp) document.getElementById("cs-set-wa").value = d.adminWhatsapp;
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById("cs-save-settings-btn").onclick = async () => {
+    if (!compatDb) return alert("Firebase සම්බන්ධ වෙමින් පවතී. මොහොතකින් නැවත උත්සාහ කරන්න.");
+    const payload = {
+      adFeeAmount: Number(document.getElementById("cs-set-fee").value) || 500,
+      featuredFeeAmount: Number(document.getElementById("cs-set-featured").value) || 1500,
+      payhereMerchantId: document.getElementById("cs-set-payhere").value.trim(),
+      bankName: document.getElementById("cs-set-bank").value.trim(),
+      branch: document.getElementById("cs-set-branch").value.trim(),
+      accName: document.getElementById("cs-set-accname").value.trim(),
+      accNo: document.getElementById("cs-set-accno").value.trim(),
+      adminWhatsapp: document.getElementById("cs-set-wa").value.replace(/[^0-9]/g, "") || "94776216546"
+    };
+    try {
+      await compatDb.collection("settings").doc("payment").set(payload, { merge: true });
+      alert("✅ සියලුම බැංකු, PayHere සහ ගාස්තු සැකසුම් සාර්ථකව සුරැකිණි!");
+    } catch (err) {
+      alert("❌ දෝෂයකි: " + err.message);
+    }
+  };
+
   let voiceEnabled = true;
 
   const aiTrigger = document.createElement("button");
+  aiTrigger.type = "button";
   aiTrigger.id = "cs-ai-trigger";
   aiTrigger.innerHTML = `🤖 AI සහායක (Voice)`;
   document.body.appendChild(aiTrigger);
@@ -565,17 +755,17 @@
         <div style="font-size:10px; opacity:0.9;">කටහඬින් හෝ ටයිප් කර අසන්න</div>
       </div>
       <div style="display:flex; gap:6px;">
-        <button id="cs-voice-toggle" title="Voice On/Off" style="background:rgba(255,255,255,0.2); border:none; color:#fff; border-radius:6px; padding:4px 8px; cursor:pointer;">🔊</button>
-        <button id="cs-ai-close" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;">&times;</button>
+        <button type="button" id="cs-voice-toggle" title="Voice On/Off" style="background:rgba(255,255,255,0.2); border:none; color:#fff; border-radius:6px; padding:4px 8px; cursor:pointer;">🔊</button>
+        <button type="button" id="cs-ai-close" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;">&times;</button>
       </div>
     </div>
     <div id="cs-ai-messages">
       <div class="cs-msg-ai">ආයුබෝවන්! CheapSite.lk වෙත සාදරයෙන් පිළිගනිමු. රැකියා, සේවා, මංගල, පොත්, මෘදුකාංග හෝ උදව් (Help) ගැන ඕනෑම දෙයක් මගෙන් අහන්න!</div>
     </div>
     <div id="cs-ai-input-row">
-      <button id="cs-mic-btn" class="cs-icon-btn" style="background:#fee2e2; color:#dc2626;" title="කටහඬින් අසන්න">🎤</button>
+      <button type="button" id="cs-mic-btn" class="cs-icon-btn" style="background:#fee2e2; color:#dc2626;" title="කටහඬින් අසන්න">🎤</button>
       <input type="text" id="cs-ai-input" placeholder="ප්‍රශ්නය මෙතන ලියන්න..." />
-      <button id="cs-send-btn" class="cs-icon-btn" style="background:#0f766e; color:#fff;">➤</button>
+      <button type="button" id="cs-send-btn" class="cs-icon-btn" style="background:#0f766e; color:#fff;">➤</button>
     </div>
   `;
   document.body.appendChild(aiWindow);
@@ -665,4 +855,6 @@
       micBtn.style.color = "#dc2626";
     };
   }
+
+  broadcastAdminState();
 })();
