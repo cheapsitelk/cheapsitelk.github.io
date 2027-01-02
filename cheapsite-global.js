@@ -1,4 +1,4 @@
-// CheapSite.lk Global Script - Unified Navigation, Live Counter, IP Language Switcher, Voice AI Assistant & Global Footer
+// CheapSite.lk Global Script - Unified Navigation, Mobile Responsive Engine, Live Counter, IP Language Switcher, Voice AI Assistant & Global Footer
 (function () {
   // Prevent duplicate execution if script is included multiple times
   if (window.__CS_GLOBAL_LOADED__) return;
@@ -17,13 +17,36 @@
     measurementId: "G-Y5YP574NBY"
   };
 
+  // Ensure proper mobile viewport meta tag exists on every page
+  let viewportMeta = document.querySelector('meta[name="viewport"]');
+  if (!viewportMeta) {
+    viewportMeta = document.createElement("meta");
+    viewportMeta.name = "viewport";
+    viewportMeta.content = "width=device-width, initial-scale=1.0, maximum-scale=5.0";
+    document.head.appendChild(viewportMeta);
+  }
+
   // Remove any previously injected elements
   document.querySelectorAll("#cs-unified-nav, #cs-bottom-left, #cs-ai-trigger, #cs-ai-window, #cs-unified-footer").forEach(el => el.remove());
 
-  // 1. Inject Google Font & Global CSS for Unified Navigation, Footer & Floating Widgets
+  // 1. Inject Google Font & Global CSS for Unified Navigation, Mobile Responsiveness, Footer & Floating Widgets
   const style = document.createElement("style");
   style.textContent = `
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap');
+
+    /* Global Box Sizing & Prevent Horizontal Overflow on Mobile */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    img, video, iframe, table {
+      max-width: 100%;
+    }
 
     /* Hide all old page navbars and top headers so ONLY the unified bar shows */
     body > nav:not(#cs-unified-nav),
@@ -122,7 +145,7 @@
       background: #0f172a;
       color: #cbd5e1;
       text-align: center;
-      padding: 24px 16px 85px 16px;
+      padding: 24px 16px 90px 16px;
       margin-top: 40px;
       border-top: 2px solid #0f766e;
       font-family: 'Noto Sans Sinhala', sans-serif;
@@ -321,6 +344,100 @@
       font-size: 14px;
     }
 
+    /* ==========================================================
+       MOBILE RESPONSIVE ADJUSTMENTS (Phones & Small Screens)
+       ========================================================== */
+    @media (max-width: 768px) {
+      #cs-unified-nav {
+        padding: 8px 10px;
+      }
+
+      #cs-nav-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        overflow-x: visible;
+      }
+
+      #cs-brand {
+        font-size: 1.2rem;
+      }
+
+      #cs-nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+      }
+
+      .cs-nav-btn {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+      }
+
+      /* Compact Bottom Left Counter & Language Pills on Mobile */
+      #cs-bottom-left {
+        bottom: 8px;
+        left: 8px;
+        gap: 4px;
+      }
+
+      .cs-pill-box {
+        padding: 4px 8px;
+        font-size: 10px;
+        gap: 5px;
+        border-radius: 8px;
+      }
+
+      .cs-lang-label {
+        display: none;
+      }
+
+      .cs-lang-btn {
+        padding: 2px 6px;
+        font-size: 10px;
+      }
+
+      /* Compact Bottom Right AI Trigger on Mobile */
+      #cs-ai-trigger {
+        bottom: 8px;
+        right: 8px;
+        padding: 8px 12px;
+        font-size: 11px;
+        gap: 5px;
+      }
+
+      #cs-ai-window {
+        bottom: 58px;
+        right: 8px;
+        left: 8px;
+        width: auto;
+        max-width: none;
+        height: 62vh;
+      }
+
+      /* Prevent wide containers, forms, grids, and tables from cutting off */
+      .container, .main-container, main, section, form, .card, .ad-card {
+        max-width: 100% !important;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      input, select, textarea {
+        font-size: 16px !important; /* Prevents iOS auto-zoom on focus */
+        max-width: 100%;
+      }
+
+      #cs-unified-footer {
+        padding: 20px 12px 95px 12px;
+        font-size: 12px;
+      }
+    }
+
     /* Hide Google Translate Top Banner */
     .goog-te-banner-frame.skiptranslate,
     #goog-gt-tt {
@@ -332,17 +449,17 @@
   `;
   document.head.appendChild(style);
 
-  // 2. Build Unified Navigation Bar (All 9 Pages in One Clean Row)
+  // 2. Build Unified Navigation Bar (All 9 Pages in One Clean Responsive Layout)
   const navItems = [
     { name: "🏠 මුල් පිටුව", href: "index.html" },
-    { name: "💼 රැකියා (Jobs)", href: "jobs.html" },
-    { name: "🛠️ සේවා (Services)", href: "services.html" },
-    { name: "💍 මංගල (Marriage)", href: "marriage.html", alt: "matrimony.html" },
-    { name: "📚 පොත් (Books)", href: "books.html" },
-    { name: "🎵 ගීත (Music)", href: "music.html" },
-    { name: "🎨 නිර්මාණ (Art)", href: "art.html", alt: "creations.html" },
-    { name: "💻 මෘදුකාංග (Software)", href: "software.html" },
-    { name: "🤝 උදව් (Help)", href: "help.html", isHelp: true }
+    { name: "💼 රැකියා", href: "jobs.html" },
+    { name: "🛠️ සේවා", href: "services.html" },
+    { name: "💍 මංගල", href: "marriage.html", alt: "matrimony.html" },
+    { name: "📚 පොත්", href: "books.html" },
+    { name: "🎵 ගීත", href: "music.html" },
+    { name: "🎨 නිර්මාණ", href: "art.html", alt: "creations.html" },
+    { name: "💻 මෘදුකාංග", href: "software.html" },
+    { name: "🤝 උදව්", href: "help.html", isHelp: true }
   ];
 
   let rawPath = window.location.pathname.split("/").pop() || "index.html";
@@ -366,7 +483,6 @@
   document.body.insertBefore(nav, document.body.firstChild);
 
   function cleanOldHeadersAndFooters() {
-    // Keep only the first unified nav if duplicates ever exist
     const allUnified = document.querySelectorAll("#cs-unified-nav");
     for (let i = 1; i < allUnified.length; i++) {
       allUnified[i].remove();
@@ -378,7 +494,6 @@
         }
       }
     });
-    // Hide old static footers so only our unified footer displays
     document.querySelectorAll("footer").forEach(el => {
       if (el.id !== "cs-unified-footer") {
         el.style.setProperty("display", "none", "important");
@@ -415,7 +530,7 @@
       <span>Views: <strong id="cs-views-count">1</strong></span>
     </div>
     <div class="cs-pill-box" id="cs-lang-bar">
-      <span>🌐 භාෂාව:</span>
+      <span class="cs-lang-label">🌐 භාෂාව:</span>
       <button class="cs-lang-btn" onclick="csSetLang('si')">🇱🇰 සිංහල</button>
       <button class="cs-lang-btn" onclick="csSetLang('en')">🇬🇧 English</button>
       <span id="cs-auto-country-btn"></span>
@@ -534,7 +649,7 @@
 
   const aiTrigger = document.createElement("button");
   aiTrigger.id = "cs-ai-trigger";
-  aiTrigger.innerHTML = `🤖 AI සහායක (Voice)`;
+  aiTrigger.innerHTML = `🤖 AI සහායක`;
   document.body.appendChild(aiTrigger);
 
   const aiWindow = document.createElement("div");
@@ -579,7 +694,7 @@
     window.speechSynthesis.cancel();
     const cleanText = text.replace(/[*#_`]/g, "");
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    const hasSinhala = /[඀-෿]/.test(cleanText);
+    const hasSinhala = /[\u0D80-\u0DFF]/.test(cleanText);
     utterance.lang = hasSinhala ? "si-LK" : "en-US";
     utterance.rate = 1.0;
     window.speechSynthesis.speak(utterance);
