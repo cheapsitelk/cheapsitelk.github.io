@@ -38,7 +38,7 @@
       display: none !important;
     }
 
-    /* Fix input focus & modal z-index across all pages (including services.html) */
+    /* Fix input focus & modal z-index across all pages */
     .modal, [id*="Modal"], [id*="modal"] {
       z-index: 10050 !important;
     }
@@ -154,11 +154,6 @@
 
     .cs-act-btn:hover {
       transform: translateY(-1px);
-    }
-
-    .cs-act-primary {
-      background: #0f766e;
-      color: #ffffff;
     }
 
     .cs-act-gold {
@@ -376,7 +371,6 @@
       font-size: 14px;
     }
 
-    /* Mobile Responsive Rules */
     @media (max-width: 768px) {
       #cs-unified-nav {
         padding: 8px 10px;
@@ -430,6 +424,21 @@
   `;
   document.head.appendChild(style);
 
+  // Stop any keydown/input propagation stealers on password or text inputs
+  document.addEventListener("keydown", function (e) {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA") {
+      e.stopPropagation();
+    }
+  }, true);
+
+  document.addEventListener("input", function (e) {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA") {
+      e.stopPropagation();
+    }
+  }, true);
+
   // 2. Build Unified Navigation Bar
   const navItems = [
     { name: "🏠 මුල් පිටුව", href: "index.html" },
@@ -463,14 +472,12 @@
   `;
   document.body.insertBefore(nav, document.body.firstChild);
 
-  // 2.2 Restore Hidden Header Buttons & Fix Broken admin.html Links & Local Mode Badges
   function fixPageElements() {
     const allUnified = document.querySelectorAll("#cs-unified-nav");
     for (let i = 1; i < allUnified.length; i++) {
       allUnified[i].remove();
     }
 
-    // Redirect any broken admin.html links/buttons to index.html
     document.querySelectorAll("a[href*='admin.html'], button[onclick*='admin.html']").forEach(el => {
       if (el.tagName === "A") {
         el.href = "index.html";
@@ -479,14 +486,12 @@
       }
     });
 
-    // Hide "Local Mode (Firebase Config දමන්න)" badge if present
     document.querySelectorAll("span, div, badge, p").forEach(el => {
       if (el.children.length === 0 && el.textContent && el.textContent.includes("Local Mode")) {
         el.style.setProperty("display", "none", "important");
       }
     });
 
-    // Clarify books.html button wording if present
     if (rawPath === "books.html") {
       document.querySelectorAll("button, a").forEach(btn => {
         const txt = btn.textContent || "";
@@ -498,7 +503,6 @@
       });
     }
 
-    // Extract important buttons from hidden headers (Post Ad, Help Request, Admin)
     const extractedButtons = [];
     const seenLabels = new Set();
 
@@ -522,7 +526,6 @@
       }
     });
 
-    // Special fallback for help.html if buttons weren't inside a top header
     if (rawPath === "help.html") {
       if (!Array.from(seenLabels).some(l => l.includes("උදව්"))) {
         extractedButtons.unshift({ label: "➕ නව උදව් ඉල්ලීමක් ඉදිරිපත් කරන්න", fn: "openRequestModal" });
@@ -554,7 +557,6 @@
       nav.insertAdjacentElement("afterend", actionBar);
     }
 
-    // Hide old static footers
     document.querySelectorAll("footer").forEach(el => {
       if (el.id !== "cs-unified-footer") {
         el.style.setProperty("display", "none", "important");
